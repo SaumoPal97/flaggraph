@@ -384,9 +384,19 @@ class Indexer:
             exported=exported,
             node=n,
             params=params,
-            body_hash=hashlib.sha1(n.text).hexdigest()[:12],
+            body_hash=self._body_hash(n),
         )
         self._add_fn(fn)
+
+    @staticmethod
+    def _body_hash(n: Node) -> str:
+        """Hash of parameters + body only, so renaming a function does not change it."""
+        params, body = (
+            n.child_by_field_name("parameters") or n.child_by_field_name("parameter"),
+            n.child_by_field_name("body"),
+        )
+        text = (params.text if params is not None else b"") + b"|" + (body.text if body is not None else n.text)
+        return hashlib.sha1(text).hexdigest()[:12]
 
     def _add_fn(self, fn: Fn) -> None:
         self.fns[fn.id] = fn

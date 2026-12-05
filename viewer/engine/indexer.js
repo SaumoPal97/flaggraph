@@ -291,7 +291,7 @@ export class Indexer {
       }
     }
     this.addFn({ id: `${rel}::${name}`, name, file: rel, start: line(n), end: endLine(n), exported, node: n,
-      params, bodyHash: hash(n.text), isModule: false });
+      params, bodyHash: hash(`${text(field(n, "parameters") || field(n, "parameter"))}|${field(n, "body") ? text(field(n, "body")) : n.text}`), isModule: false });
   }
 
   addFn(fn) {

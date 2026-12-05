@@ -92,13 +92,20 @@ def verify(before_db, after_db, after_repo: str | Path | None, key: str, assume:
     fb, fa = _fns(before_db), _fns(after_db)
     changed = [i for i in fb if i in fa and fb[i]["h"] != fa[i]["h"]]
     deleted = [i for i in fb if i not in fa]
+    # a function whose body reappears unchanged under another name was renamed, not deleted
+    # (NewEditChange -> EditChange once the flag wrapper is gone)
+    after_hashes = {fa[i]["h"] for i in fa if i not in fb or fb[i]["h"] != fa[i]["h"]}
+    renamed = [i for i in deleted if fb[i]["h"] in after_hashes]
     out_of_scope = [
-        i for i in changed + deleted if i not in allowed and not (fb[i]["test"] and fb[i]["file"] in allowed_test_files)
+        i
+        for i in changed + deleted
+        if i not in allowed and i not in renamed and not (fb[i]["test"] and fb[i]["file"] in allowed_test_files)
     ]
+    renames = f", {len(renamed)} renamed" if renamed else ""
     check(
         "stays_in_scope",
         not out_of_scope,
-        f"{len(changed)} changed, {len(deleted)} deleted, all inside the blast radius"
+        f"{len(changed)} changed, {len(deleted) - len(renamed)} deleted{renames}, all inside the blast radius"
         if not out_of_scope
         else "changed outside the flag's blast radius: " + ", ".join(out_of_scope),
     )

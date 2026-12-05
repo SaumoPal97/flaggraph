@@ -37,8 +37,12 @@ export function verify(bq, aq, _afterText, key, assume = null) {
   const fb = fns(bq), fa = fns(aq);
   const changed = [...fb.keys()].filter((i) => fa.has(i) && fb.get(i).h !== fa.get(i).h);
   const deleted = [...fb.keys()].filter((i) => !fa.has(i));
-  const outOfScope = [...changed, ...deleted].filter((i) => !allowed.has(i) && !(fb.get(i).test && allowedTests.has(fb.get(i).file)));
-  check("stays_in_scope", !outOfScope.length, !outOfScope.length ? `${changed.length} changed, ${deleted.length} deleted, all inside the blast radius`
+  // a function whose body reappears unchanged under another name was renamed, not deleted
+  const afterHashes = new Set([...fa.keys()].filter((i) => !fb.has(i) || fb.get(i).h !== fa.get(i).h).map((i) => fa.get(i).h));
+  const renamed = new Set(deleted.filter((i) => afterHashes.has(fb.get(i).h)));
+  const outOfScope = [...changed, ...deleted].filter((i) => !allowed.has(i) && !renamed.has(i) && !(fb.get(i).test && allowedTests.has(fb.get(i).file)));
+  const renames = renamed.size ? `, ${renamed.size} renamed` : "";
+  check("stays_in_scope", !outOfScope.length, !outOfScope.length ? `${changed.length} changed, ${deleted.length - renamed.size} deleted${renames}, all inside the blast radius`
     : `changed outside the flag's blast radius: ${outOfScope.join(", ")}`);
 
   const added = [...fa.keys()].filter((i) => !fb.has(i));

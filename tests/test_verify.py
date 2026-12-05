@@ -73,3 +73,18 @@ def test_unused_local_after_inlining_fails(demo_copy, demo_db, tmp_path):
     (demo_copy / "src/checkout/order.ts").write_text(fixed.replace('import { loadConfig } from "../config";\n', ""))
     res = verify(demo_db, index(demo_copy, tmp_path, "after2.rl"), demo_copy, "new-checkout-pipeline")
     assert res["passed"], res
+
+
+def test_rename_is_not_out_of_scope(demo_copy, demo_db, tmp_path):
+    """Dropping a flag wrapper and renaming the new implementation into its place is in scope."""
+    tax = (demo_copy / "src/tax/calculate.ts").read_text()
+    (demo_copy / "src/tax/calculate.ts").write_text(
+        tax + "\nexport function unrelatedHelper(n: number): number {\n  return n * 2;\n}\n"
+    )
+    before = index(demo_copy, tmp_path, "before2.rl")
+    (demo_copy / "src/tax/calculate.ts").write_text(
+        tax + "\nexport function renamedHelper(n: number): number {\n  return n * 2;\n}\n"
+    )
+    res = verify(before, index(demo_copy, tmp_path, "after3.rl"), demo_copy, "legacy-tax-engine")
+    scope = next(c for c in res["checks"] if c["check"] == "stays_in_scope")
+    assert scope["ok"] and "1 renamed" in scope["detail"]
