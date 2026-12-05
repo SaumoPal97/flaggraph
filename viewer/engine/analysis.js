@@ -60,7 +60,9 @@ export function plan(q, key, assume = null) {
 
   const v = Boolean(flag.served_value);
   const reads = q(`MATCH (fn:Function)-[r:READS_FLAG]->(:Flag {id: $id})
-                   RETURN fn.id AS fn, fn.file AS file, r.line AS line, r.expr AS expr`, { id: fid(key) });
+                   RETURN fn.id AS fn, fn.name AS name, fn.file AS file, r.line AS line, r.expr AS expr,
+                          r.wrapper AS wrapper
+                   ORDER BY file, line, fn`, { id: fid(key) });
   if (!reads.length) {
     Object.assign(out, {
       verdict: "no references in the indexed code",
@@ -77,7 +79,8 @@ export function plan(q, key, assume = null) {
     MATCH (x)-[r:FLOWS_TO]->(y)
     RETURN x.id AS s, y.id AS t, labels(y) AS tl, r.neg AS neg, r.line AS line, r.file AS file, r.fn AS fn,
            y.name AS name, y.fn AS param_fn, y.callsites AS callsites, y.test_callsites AS test_callsites,
-           y.arg_kinds AS arg_kinds`, { id: fid(key) });
+           y.arg_kinds AS arg_kinds
+    ORDER BY s, t, line`, { id: fid(key) });
   const nodes = new Map(flows.map((r) => [r.t, r]));
 
   // 2. which of them now hold a constant (pinned) value
@@ -111,7 +114,8 @@ export function plan(q, key, assume = null) {
     MATCH (s:Entity {id: sid})-[g:GUARDS]->(b:Branch)-[:IN]->(fn:Function)
     RETURN sid, g.neg AS neg, b.id AS branch, b.file AS file, b.line AS line, b.kind AS kind,
            b.simple AS simple, b.condition AS condition, b.then_start AS ts, b.then_end AS te,
-           b.else_start AS es, b.else_end AS ee, fn.id AS fn, fn.name AS fn_name`, { srcs: [...values.keys()] });
+           b.else_start AS es, b.else_end AS ee, fn.id AS fn, fn.name AS fn_name
+    ORDER BY file, line, branch, sid`, { srcs: [...values.keys()] });
   const deadArms = new Set();
   const deadRanges = new Map(); // fn -> [[start, end]]
   const decidedLines = new Set(); // `${fn}|${line}` of conditions that disappear
@@ -120,7 +124,10 @@ export function plan(q, key, assume = null) {
   let deadLines = 0;
   const touched = new Set();
   for (const r of reads) {
-    steps.push({ kind: "inline_flag", file: r.file, line: r.line, fn: r.fn, text: `Replace \`${r.expr}\` with \`${lower(v)}\`.` });
+    const text = r.wrapper
+      ? `\`${r.name}\` only returns this flag: once its callers are inlined, delete it (or regenerate the file it lives in).`
+      : `Replace \`${r.expr}\` with \`${lower(v)}\`.`;
+    steps.push({ kind: "inline_flag", file: r.file, line: r.line, fn: r.fn, text });
     touched.add(r.fn);
   }
   for (const [t, info] of nodes) {
@@ -208,7 +215,8 @@ export function plan(q, key, assume = null) {
       WITH g, collect({caller: c.id, arms: k.arms}) AS calls
       WHERE all(x IN calls WHERE x.caller IN $dead_callers
                 OR any(a IN x.arms WHERE a IN $dead_arms))
-      RETURN g.id AS id, g.name AS name, g.file AS file, g.loc AS loc, g.start AS start, g.end AS end`,
+      RETURN g.id AS id, g.name AS name, g.file AS file, g.loc AS loc, g.start AS start, g.end AS end
+      ORDER BY id`,
     { dead_callers: [...deadCallers], dead_arms: [...deadArms] });
     const fresh = cands.filter((c) => !deadCallers.has(c.id));
     if (!fresh.length) break;

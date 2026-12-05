@@ -190,6 +190,11 @@ class Indexer:
         flag_objects: list[str] | None = None,
     ):
         self.flag_objects = set(flag_objects or [])
+        self.key_consts: dict[str, str] = {}  # "FlagKeys.NewNav" -> "newNav" (object-literal constants and enums)
+        self.wrappers: dict[
+            str, tuple[str, bool]
+        ] = {}  # fn id -> flag it returns (useFlagNewNav = () => useFlag("newNav"))
+        self._cur_file: str | None = None
         self.repo = repo
         self.code_only = code_only  # no flag-state export: flags found in code get status "unknown"
         self.include = include or ["."]
@@ -254,11 +259,41 @@ class Indexer:
             self._add_fn(module)
             for child in root.named_children:
                 self._collect_top(rel, child, exported=False)
+        for fn in self.fns.values():  # functions whose whole body returns a flag read are accessors too
+            expr = self._returned_expr(fn.node)
+            fc = self._flag_call(expr) if expr is not None else None
+            if fc:
+                self.wrappers[fn.id] = fc
+        for _rel, (_src, root, _is_test) in self.files.items():
             for n in self._walk(root):
                 if n.type == "pair":
                     key, value = n.child_by_field_name("key"), n.child_by_field_name("value")
                     if key is not None and value is not None and self._flag_call(value):
                         self.config_fields.add(_text(key))
+
+    def _returned_expr(self, fn: Node | None) -> Node | None:
+        """The single expression a function returns: `() => x` or `{ return x; }`."""
+        body = fn.child_by_field_name("body") if fn is not None else None
+        if body is None:
+            return None
+        if body.type != "statement_block":
+            return body
+        stmts = [c for c in body.named_children if c.type != "comment"]
+        if len(stmts) == 1 and stmts[0].type == "return_statement" and stmts[0].named_children:
+            return stmts[0].named_children[0]
+        return None
+
+    def _record_consts(self, name: str, value: Node | None) -> None:
+        """const FlagKeys = { NewNav: "newNav" } (optionally `as const` / `satisfies`)"""
+        while value is not None and value.type in ("as_expression", "satisfies_expression", "parenthesized_expression"):
+            value = value.named_children[0] if value.named_children else None
+        if value is None or value.type != "object":
+            return
+        for pr in value.named_children:
+            if pr.type == "pair":
+                k, v = pr.child_by_field_name("key"), _string_value(pr.child_by_field_name("value"))
+                if k is not None and v is not None:
+                    self.key_consts[f"{name}.{_string_value(k) or _text(k)}"] = v
 
     def _collect_top(self, rel: str, n: Node, exported: bool) -> None:
         if n.type == "export_statement":
@@ -287,10 +322,21 @@ class Indexer:
                         self.imports[rel][_text(name)] = (target, orig == "default")
         elif n.type in ("function_declaration", "generator_function_declaration"):
             self._fn_from(rel, _text(n.child_by_field_name("name")), n, exported)
+        elif n.type == "enum_declaration":
+            body = n.child_by_field_name("body")
+            for m in body.named_children if body is not None else []:
+                if m.type == "enum_assignment":
+                    v = _string_value(m.child_by_field_name("value"))
+                    if v is not None:
+                        self.key_consts[
+                            f"{_text(n.child_by_field_name('name'))}.{_text(m.child_by_field_name('name'))}"
+                        ] = v
         elif n.type == "lexical_declaration":
             for d in n.named_children:
                 if d.type == "variable_declarator":
                     v = d.child_by_field_name("value")
+                    if d.child_by_field_name("name") is not None:
+                        self._record_consts(_text(d.child_by_field_name("name")), v)
                     if v is not None and v.type in ("arrow_function", "function_expression", "function"):
                         self._fn_from(rel, _text(d.child_by_field_name("name")), v, exported)
                     elif v is not None and v.type == "call_expression" and self._callee_name(v) == "lazy":
@@ -455,7 +501,27 @@ class Indexer:
         member = self._flag_member(n)
         if member is not None:
             return member, False
-        return self._accessor_call(n)
+        if n.type == "member_expression" and _text(n.child_by_field_name("property")) == "value":
+            inner = n.child_by_field_name("object")  # useFlag("k", false).value
+            if inner is not None and inner.type == "call_expression":
+                return self._accessor_call(inner) or self._wrapper_call(inner)
+        return self._accessor_call(n) or self._wrapper_call(n)
+
+    def _wrapper_call(self, n: Node) -> tuple[str, bool] | None:
+        """useFlagNewNav() where useFlagNewNav only returns a flag read"""
+        if n.type != "call_expression" or self._cur_file is None or not self.wrappers:
+            return None
+        target = self.resolve_call(self._cur_file, self._callee_name(n))
+        return self.wrappers.get(target) if target else None
+
+    def _key_value(self, n: Node | None) -> str | None:
+        """A flag key argument: "newNav", or a constant such as FlagKeys.NewNav"""
+        if n is None:
+            return None
+        v = _string_value(n)
+        if v is None and n.type == "member_expression":
+            v = self.key_consts.get(_text(n))
+        return v
 
     def _accessor_call(self, n: Node) -> tuple[str, bool] | None:
         """isEnabled("key", fallback) -> (key, fallback)"""
@@ -463,7 +529,7 @@ class Indexer:
             return None
         args = n.child_by_field_name("arguments")
         a = args.named_children if args else []
-        key = _string_value(a[0]) if a else None
+        key = self._key_value(a[0]) if a else None
         if key is None:
             return None
         fallback = len(a) > 1 and a[1].type == "true"
@@ -472,6 +538,7 @@ class Indexer:
     # -- pass 2: data flow inside each function
     def analyze(self) -> None:
         for rel, (_src, root, _) in self.files.items():
+            self._cur_file = rel
             module_id = f"{rel}::<module>"
             for child in root.named_children:
                 if self._is_decl(child):
@@ -734,7 +801,7 @@ class Indexer:
                     obj=_text(obj) if obj is not None and obj.type == "identifier" else None,
                 )
         if t == "call_expression":
-            fc = self._accessor_call(n)
+            fc = self._accessor_call(n) or self._wrapper_call(n)
             if fc:
                 key, fallback = fc
                 self.seen_flags.setdefault(key, fallback)
@@ -746,6 +813,7 @@ class Indexer:
                     expr=_text(n)[:120],
                     fallback=fallback,
                     arms=list(arms),
+                    wrapper=fn_id in self.wrappers,
                 )
             else:
                 callee = self.resolve_call(file, self._callee_name(n))

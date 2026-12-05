@@ -88,7 +88,9 @@ def plan(db, key: str, assume: bool | None = None) -> dict:
     reads = rows(
         db,
         """MATCH (fn:Function)-[r:READS_FLAG]->(:Flag {id: $id})
-                        RETURN fn.id AS fn, fn.file AS file, r.line AS line, r.expr AS expr""",
+                        RETURN fn.id AS fn, fn.name AS name, fn.file AS file, r.line AS line, r.expr AS expr,
+                               r.wrapper AS wrapper
+                        ORDER BY file, line, fn""",
         {"id": _fid(key)},
     )
     if not reads:
@@ -111,7 +113,8 @@ def plan(db, key: str, assume: bool | None = None) -> dict:
         MATCH (x)-[r:FLOWS_TO]->(y)
         RETURN x.id AS s, y.id AS t, labels(y) AS tl, r.neg AS neg, r.line AS line, r.file AS file, r.fn AS fn,
                y.name AS name, y.fn AS param_fn, y.callsites AS callsites, y.test_callsites AS test_callsites,
-               y.arg_kinds AS arg_kinds""",
+               y.arg_kinds AS arg_kinds
+        ORDER BY s, t, line""",
         {"id": _fid(key)},
     )
     nodes = {r["t"]: r for r in flows}
@@ -152,7 +155,8 @@ def plan(db, key: str, assume: bool | None = None) -> dict:
         MATCH (s:Entity {id: sid})-[g:GUARDS]->(b:Branch)-[:IN]->(fn:Function)
         RETURN sid, g.neg AS neg, b.id AS branch, b.file AS file, b.line AS line, b.kind AS kind,
                b.simple AS simple, b.condition AS condition, b.then_start AS ts, b.then_end AS te,
-               b.else_start AS es, b.else_end AS ee, fn.id AS fn, fn.name AS fn_name""",
+               b.else_start AS es, b.else_end AS ee, fn.id AS fn, fn.name AS fn_name
+        ORDER BY file, line, branch, sid""",
         {"srcs": list(values)},
     )
     dead_arms: set[str] = set()
@@ -162,15 +166,13 @@ def plan(db, key: str, assume: bool | None = None) -> dict:
     dead_lines = 0
     touched_fns: set[str] = set()
     for r in reads:
-        steps.append(
-            {
-                "kind": "inline_flag",
-                "file": r["file"],
-                "line": r["line"],
-                "fn": r["fn"],
-                "text": f"Replace `{r['expr']}` with `{str(v).lower()}`.",
-            }
+        text = (
+            f"`{r['name']}` only returns this flag: once its callers are inlined, delete it "
+            "(or regenerate the file it lives in)."
+            if r.get("wrapper")
+            else f"Replace `{r['expr']}` with `{str(v).lower()}`."
         )
+        steps.append({"kind": "inline_flag", "file": r["file"], "line": r["line"], "fn": r["fn"], "text": text})
         touched_fns.add(r["fn"])
     for t, info in nodes.items():
         if t not in values and "Param" in info["tl"]:
@@ -328,7 +330,8 @@ def plan(db, key: str, assume: bool | None = None) -> dict:
             WITH g, collect({caller: c.id, arms: k.arms}) AS calls
             WHERE all(x IN calls WHERE x.caller IN $dead_callers
                       OR any(a IN x.arms WHERE a IN $dead_arms))
-            RETURN g.id AS id, g.name AS name, g.file AS file, g.loc AS loc, g.start AS start, g.end AS end""",
+            RETURN g.id AS id, g.name AS name, g.file AS file, g.loc AS loc, g.start AS start, g.end AS end
+            ORDER BY id""",
             {"dead_callers": list(dead_callers), "dead_arms": list(dead_arms)},
         )
         new = [c for c in cands if c["id"] not in dead_callers]

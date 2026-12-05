@@ -1,0 +1,4569 @@
+{
+  "source": "grafana (production)",
+  "exported_at": "2026-12-06",
+  "flags": [
+    {
+      "key": "adaptivelogs.enableTimeMachine",
+      "description": "Enables multiple points of integration for Adaptive Logs Time Machine. [experimental, owner @grafana/adaptive-telemetry]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-11-25",
+      "created": "2026-11-25"
+    },
+    {
+      "key": "alertEnrichment",
+      "description": "Enable configuration of alert enrichments in Grafana Cloud. [experimental, owner @grafana/alerting-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2025-06-06",
+      "created": "2025-06-06"
+    },
+    {
+      "key": "alertEnrichmentConditional",
+      "description": "Enable conditional alert enrichment steps. [experimental, owner @grafana/alerting-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2025-07-31",
+      "created": "2025-07-31"
+    },
+    {
+      "key": "alertEnrichmentMultiStep",
+      "description": "Allow multiple steps per enrichment. [experimental, owner @grafana/alerting-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2025-07-31",
+      "created": "2025-07-31"
+    },
+    {
+      "key": "alertEnrichmentPreview",
+      "description": "Enable alert enrichment preview (notification-history-based) in view and edit drawers. [experimental, owner @grafana/alerting-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-03-13",
+      "created": "2026-03-13"
+    },
+    {
+      "key": "alertRuleRestore",
+      "description": "Enables the alert rule restore feature [preview, owner @grafana/alerting-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2025-03-05",
+      "created": "2025-03-05"
+    },
+    {
+      "key": "alerting.dataSourceManagedRouteProxy",
+      "description": "Hand data source managed alerting URLs over to the grafana-prometheusalerting-app plugin [experimental, owner @grafana/alerting-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-09-18",
+      "created": "2026-09-18"
+    },
+    {
+      "key": "alerting.folderHasRulesLabel",
+      "description": "Maintain the alerting.grafana.app/has-rules label on folders that contain Grafana-managed alert or recording rules, so folders holding rules can be queried by label selector [experimental, owner @grafana/alerting-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-09-11",
+      "created": "2026-09-11"
+    },
+    {
+      "key": "alerting.gmaOnlyListView",
+      "description": "Enables the separate Grafana-managed Alert rules and Recording rules list pages, replacing the combined rule list [experimental, owner @grafana/alerting-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-10-20",
+      "created": "2026-10-20"
+    },
+    {
+      "key": "alerting.hybridSearch",
+      "description": "Enables hybrid (lexical and semantic) search for alert rules in unified storage [experimental, owner @grafana/grafana-search-and-storage]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-10-06",
+      "created": "2026-10-06"
+    },
+    {
+      "key": "alerting.legacyGroupsMigration",
+      "description": "Adds a Legacy groups tab to the Grafana-managed rule list pages, for converting evaluation groups into subfolders. Needs alerting.gmaOnlyListView [experimental, owner @grafana/alerting-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-11-23",
+      "created": "2026-11-23"
+    },
+    {
+      "key": "alerting.manualAssistantInvestigation",
+      "description": "Enable manually starting an Assistant investigation from the alert instance drawer. [experimental, owner @grafana/alerting-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-07-28",
+      "created": "2026-07-28"
+    },
+    {
+      "key": "alerting.notificationsAPIV1Beta1",
+      "description": "Switch the Grafana Alerting UI from notifications.alerting.grafana.app/v0alpha1 to v1beta1 [experimental, owner @grafana/alerting-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-05-12",
+      "created": "2026-05-12"
+    },
+    {
+      "key": "alerting.remoteSmtpDisabled",
+      "description": "Send the [smtp] enabled setting to the remote Alertmanager so it stops sending emails when SMTP is disabled [experimental, owner @grafana/alerting-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-12-01",
+      "created": "2026-12-01"
+    },
+    {
+      "key": "alerting.ruleQuality",
+      "description": "Enable the alert quality tab, which surfaces the health of your alert rules and recommends actions to improve them. [experimental, owner @grafana/alerting-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-07-14",
+      "created": "2026-07-14"
+    },
+    {
+      "key": "alerting.ruleQualityFix",
+      "description": "Enable fixing alert rule quality issues with Grafana Assistant on the alert quality page. [experimental, owner @grafana/alerting-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-10-16",
+      "created": "2026-10-16"
+    },
+    {
+      "key": "alerting.ruleQualityFixAll",
+      "description": "Enable bulk fixes for alert rule quality issues on the alert quality page. [experimental, owner @grafana/alerting-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-11-20",
+      "created": "2026-11-20"
+    },
+    {
+      "key": "alerting.ruleQualityTeamPolicies",
+      "description": "Enable team-scoped alert rule quality policies, one per team, alongside the org policy. [experimental, owner @grafana/alerting-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-11-13",
+      "created": "2026-11-13"
+    },
+    {
+      "key": "alerting.ruleReviews",
+      "description": "Enable assistant reviews on the alert quality page. [experimental, owner @grafana/alerting-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-10-07",
+      "created": "2026-10-07"
+    },
+    {
+      "key": "alerting.ruleStatusSync",
+      "description": "Periodically syncs alert and recording rule status onto the k8s AlertRule/RecordingRule resources [experimental, owner @grafana/alerting-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-09-11",
+      "created": "2026-09-11"
+    },
+    {
+      "key": "alerting.rulesAPIV2",
+      "description": "Enables the new Rules API v2 UI with evaluation chains and groupless rule creation [experimental, owner @grafana/alerting-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-04-23",
+      "created": "2026-04-23"
+    },
+    {
+      "key": "alerting.stateManagerRequireWarm",
+      "description": "Hold back alert state writes until the state cache has been warmed. For rulers that warm asynchronously, such as the multi-tenant ruler. [experimental, owner @grafana/alerting-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-08-04",
+      "created": "2026-08-04"
+    },
+    {
+      "key": "alerting.syncExternalAlertmanager",
+      "description": "Automatically keeps imported notification configuration up to date with a Mimir or Cortex Alertmanager data source [GA, owner @grafana/alerting-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-05-12",
+      "created": "2026-05-12"
+    },
+    {
+      "key": "alerting.watchersBanner",
+      "description": "Show the Assistant Watchers banner on the alert rule list. Watchers are only available in Grafana Cloud. [experimental, owner @grafana/alerting-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-11-04",
+      "created": "2026-11-04"
+    },
+    {
+      "key": "alertingAIAnalyzeCentralStateHistory",
+      "description": "Enable AI-analyze central state history. [experimental, owner @grafana/alerting-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2025-07-16",
+      "created": "2025-07-16"
+    },
+    {
+      "key": "alertingAIFeedback",
+      "description": "Enable AI-generated feedback from the Grafana UI. [experimental, owner @grafana/alerting-squad, marked for deletion 2026-10-16]",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-10-16",
+      "created": "2025-07-23"
+    },
+    {
+      "key": "alertingAIGenAlertRules",
+      "description": "Enable AI-generated alert rules. [experimental, owner @grafana/alerting-squad, marked for deletion 2026-10-16]",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-10-16",
+      "created": "2025-07-16"
+    },
+    {
+      "key": "alertingAIGenTemplates",
+      "description": "Enable AI-generated alerting templates. [experimental, owner @grafana/alerting-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2025-07-16",
+      "created": "2025-07-16"
+    },
+    {
+      "key": "alertingAIImproveAlertRules",
+      "description": "Enable AI-improve alert rules labels and annotations. [experimental, owner @grafana/alerting-squad, marked for deletion 2026-10-16]",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-10-16",
+      "created": "2025-07-16"
+    },
+    {
+      "key": "alertingAlertListPanelEnhancements",
+      "description": "Enables enhanced stat mode for the Alert List panel with thresholds, value mappings, and linking [experimental, owner @grafana/alerting-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-03-05",
+      "created": "2026-03-05"
+    },
+    {
+      "key": "alertingBacktesting",
+      "description": "Rule backtesting API for alerting [experimental, owner @grafana/alerting-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2022-12-14",
+      "created": "2022-12-14"
+    },
+    {
+      "key": "alertingBulkActionsInUI",
+      "description": "Enables the alerting bulk actions in the UI [GA, owner @grafana/alerting-squad, marked for deletion 2026-10-07]",
+      "on": true,
+      "rollout_percent": 100,
+      "served_value": true,
+      "last_changed": "2026-10-07",
+      "created": "2025-04-24"
+    },
+    {
+      "key": "alertingDisableDMAinUI",
+      "description": "Disables the DMA feature in the UI [experimental, owner @grafana/alerting-squad, marked for deletion 2026-09-23]",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-09-23",
+      "created": "2026-01-27"
+    },
+    {
+      "key": "alertingDisableSendAlertsExternal",
+      "description": "Disables the ability to send alerts to an external Alertmanager datasource. [experimental, owner @grafana/alerting-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2024-05-23",
+      "created": "2024-05-23"
+    },
+    {
+      "key": "alertingEnrichmentAssistantInvestigations",
+      "description": "Enable Assistant Investigations enrichment type. [experimental, owner @grafana/alerting-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2025-08-29",
+      "created": "2025-08-29"
+    },
+    {
+      "key": "alertingEnrichmentPerRule",
+      "description": "Enable enrichment per rule in the alerting UI. [experimental, owner @grafana/alerting-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2025-07-31",
+      "created": "2025-07-31"
+    },
+    {
+      "key": "alertingIgnorePendingForNoDataAndError",
+      "description": "Makes NoData and Error alerts fire immediately, without 'pending' stage [experimental, owner @grafana/alerting-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-02-12",
+      "created": "2026-02-12"
+    },
+    {
+      "key": "alertingImportAlertmanagerAPI",
+      "description": "Enables the API to import Alertmanager configuration [GA, owner @grafana/alerting-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2025-06-10",
+      "created": "2025-06-10"
+    },
+    {
+      "key": "alertingImportYAMLUI",
+      "description": "Enables a UI feature for importing rules from a Prometheus file to Grafana-managed rules [GA, owner @grafana/alerting-squad, marked for deletion 2026-09-29]",
+      "on": true,
+      "rollout_percent": 100,
+      "served_value": true,
+      "last_changed": "2026-09-29",
+      "created": "2025-05-21"
+    },
+    {
+      "key": "alertingJiraIntegration",
+      "description": "Enables the new Jira integration for contact points in cloud alert managers. [experimental, owner @grafana/alerting-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2025-02-14",
+      "created": "2025-02-14"
+    },
+    {
+      "key": "alertingListViewV2",
+      "description": "Enables the new alert list view design [GA, owner @grafana/alerting-squad]",
+      "on": true,
+      "rollout_percent": 100,
+      "served_value": true,
+      "last_changed": "2024-05-24",
+      "created": "2024-05-24"
+    },
+    {
+      "key": "alertingListViewV2PreviewToggle",
+      "description": "Enables the alerting list view v2 preview toggle [preview, owner @grafana/alerting-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2025-04-22",
+      "created": "2025-04-22"
+    },
+    {
+      "key": "alertingMigrationUI",
+      "description": "Enables the alerting migration UI, to migrate data source-managed rules to Grafana-managed rules [GA, owner @grafana/alerting-squad, marked for deletion 2026-10-07]",
+      "on": true,
+      "rollout_percent": 100,
+      "served_value": true,
+      "last_changed": "2026-10-07",
+      "created": "2025-03-14"
+    },
+    {
+      "key": "alertingMigrationWizardUI",
+      "description": "Enables the migration wizard UI to migrate alert rules and notification resources from external sources to Grafana Alerting [preview, owner @grafana/alerting-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-02-04",
+      "created": "2026-02-04"
+    },
+    {
+      "key": "alertingNavigationV2",
+      "description": "Enables the new Alerting navigation structure with improved menu grouping [GA, owner @grafana/alerting-squad]",
+      "on": true,
+      "rollout_percent": 100,
+      "served_value": true,
+      "last_changed": "2026-01-14",
+      "created": "2026-01-14"
+    },
+    {
+      "key": "alertingNotificationHistory",
+      "description": "Enables the notification history feature [GA, owner @grafana/alerting-squad]",
+      "on": true,
+      "rollout_percent": 100,
+      "served_value": true,
+      "last_changed": "2025-07-17",
+      "created": "2025-07-17"
+    },
+    {
+      "key": "alertingNotificationHistoryDetail",
+      "description": "Enables the notification history detail page [GA, owner @grafana/alerting-squad, marked for deletion 2026-10-08]",
+      "on": true,
+      "rollout_percent": 100,
+      "served_value": true,
+      "last_changed": "2026-10-08",
+      "created": "2026-03-17"
+    },
+    {
+      "key": "alertingNotificationHistoryGlobal",
+      "description": "Enables the notification history global menu item viewer [GA, owner @grafana/alerting-squad, marked for deletion 2026-10-08]",
+      "on": true,
+      "rollout_percent": 100,
+      "served_value": true,
+      "last_changed": "2026-10-08",
+      "created": "2026-02-13"
+    },
+    {
+      "key": "alertingNotificationHistoryRuleViewer",
+      "description": "Enables the notification history tab in the rule viewer [GA, owner @grafana/alerting-squad, marked for deletion 2026-10-08]",
+      "on": true,
+      "rollout_percent": 100,
+      "served_value": true,
+      "last_changed": "2026-10-08",
+      "created": "2026-02-13"
+    },
+    {
+      "key": "alertingNotificationHistoryTriage",
+      "description": "Enables the notification history timeline in the triage instance details drawer [GA, owner @grafana/alerting-squad, marked for deletion 2026-10-08]",
+      "on": true,
+      "rollout_percent": 100,
+      "served_value": true,
+      "last_changed": "2026-10-08",
+      "created": "2026-03-05"
+    },
+    {
+      "key": "alertingNotificationsStepMode",
+      "description": "Enables simplified step mode in the notifications section [GA, owner @grafana/alerting-squad, marked for deletion 2026-10-07]",
+      "on": true,
+      "rollout_percent": 100,
+      "served_value": true,
+      "last_changed": "2026-10-07",
+      "created": "2024-11-22"
+    },
+    {
+      "key": "alertingPolicyRoutingSettings",
+      "description": "Use notification settings policy field instead of labels for named policy routing in alert rules [experimental, owner @grafana/alerting-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-03-17",
+      "created": "2026-03-17"
+    },
+    {
+      "key": "alertingPrometheusRulesPrimary",
+      "description": "Uses Prometheus rules as the primary source of truth for ruler-enabled data sources [experimental, owner @grafana/alerting-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2024-09-27",
+      "created": "2024-09-27"
+    },
+    {
+      "key": "alertingProvenanceLockWrites",
+      "description": "Enables a feature to avoid issues with concurrent writes to the alerting provenance table in MySQL [experimental, owner @grafana/alerting-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2025-07-23",
+      "created": "2025-07-23"
+    },
+    {
+      "key": "alertingQueryOptimization",
+      "description": "Optimizes eligible queries in order to reduce load on datasources [GA, owner @grafana/alerting-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2024-01-10",
+      "created": "2024-01-10"
+    },
+    {
+      "key": "alertingRemoteSmtpDisabled",
+      "description": "Send the [smtp] enabled setting to the remote Alertmanager so it stops sending emails when SMTP is disabled [experimental, owner @grafana/alerting-squad, marked for deletion 2026-12-01]",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-12-01",
+      "created": "2026-12-01"
+    },
+    {
+      "key": "alertingRuleGroupSortByFolderFullpath",
+      "description": "Sort alert rule groups by folder full path in the Prometheus rules API [experimental, owner @grafana/alerting-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-02-27",
+      "created": "2026-02-27"
+    },
+    {
+      "key": "alertingRulePermanentlyDelete",
+      "description": "Enables UI functionality to permanently delete alert rules [GA, owner @grafana/alerting-squad, marked for deletion 2026-10-07]",
+      "on": true,
+      "rollout_percent": 100,
+      "served_value": true,
+      "last_changed": "2026-10-07",
+      "created": "2025-04-03"
+    },
+    {
+      "key": "alertingRuleRecoverDeleted",
+      "description": "Enables the UI functionality to recover and view deleted alert rules [GA, owner @grafana/alerting-squad]",
+      "on": true,
+      "rollout_percent": 100,
+      "served_value": true,
+      "last_changed": "2025-03-27",
+      "created": "2025-03-27"
+    },
+    {
+      "key": "alertingRuleVersionHistoryRestore",
+      "description": "Enables the alert rule version history restore feature [GA, owner @grafana/alerting-squad, marked for deletion 2026-10-07]",
+      "on": true,
+      "rollout_percent": 100,
+      "served_value": true,
+      "last_changed": "2026-10-07",
+      "created": "2025-02-17"
+    },
+    {
+      "key": "alertingSaveStatePeriodic",
+      "description": "Writes the state periodically to the database, asynchronous to rule evaluation [privatePreview, owner @grafana/alerting-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2024-01-23",
+      "created": "2024-01-23"
+    },
+    {
+      "key": "alertingSyncDispatchTimer",
+      "description": "Use synchronized dispatch timer to minimize duplicate notifications across alertmanager HA pods [experimental, owner @grafana/alerting-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-01-14",
+      "created": "2026-01-14"
+    },
+    {
+      "key": "alertingSyncNotifiersApiMigration",
+      "description": "Use the new k8s API for fetching integration type schemas [experimental, owner @grafana/alerting-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-02-12",
+      "created": "2026-02-12"
+    },
+    {
+      "key": "alertingTriage",
+      "description": "Deprecated. The alert activity page is shown when alert state history is written to Prometheus. Set to false to hide it. [deprecated, owner @grafana/alerting-squad]",
+      "on": true,
+      "rollout_percent": 100,
+      "served_value": true,
+      "last_changed": "2025-07-31",
+      "created": "2025-07-31"
+    },
+    {
+      "key": "alertingUIOptimizeReducer",
+      "description": "Enables removing the reducer from the alerting UI when creating a new alert rule and using instant query [GA, owner @grafana/alerting-squad, marked for deletion 2026-10-07]",
+      "on": true,
+      "rollout_percent": 100,
+      "served_value": true,
+      "last_changed": "2026-10-07",
+      "created": "2024-11-18"
+    },
+    {
+      "key": "alertingUIUseBackendFilters",
+      "description": "Enables the UI to use certain backend-side filters [preview, owner @grafana/alerting-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2025-11-13",
+      "created": "2025-11-13"
+    },
+    {
+      "key": "alertingUIUseFullyCompatBackendFilters",
+      "description": "Enables the UI to use rules backend-side filters 100% compatible with the frontend filters [preview, owner @grafana/alerting-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2025-11-24",
+      "created": "2025-11-24"
+    },
+    {
+      "key": "alertingUseNewSimplifiedRoutingHashAlgorithm",
+      "description": " [preview, owner @grafana/alerting-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2025-08-29",
+      "created": "2025-08-29"
+    },
+    {
+      "key": "alertmanagerRemotePrimary",
+      "description": "Enable Grafana to have a remote Alertmanager instance as the primary Alertmanager. [experimental, owner @grafana/alerting-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2023-10-30",
+      "created": "2023-10-30"
+    },
+    {
+      "key": "alertmanagerRemoteSecondary",
+      "description": "Enable Grafana to sync configuration and state with a remote Alertmanager. [experimental, owner @grafana/alerting-squad, marked for deletion 2026-10-29]",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-10-29",
+      "created": "2023-10-30"
+    },
+    {
+      "key": "alertmanagerRemoteSecondaryWithRemoteState",
+      "description": "Starts Grafana in remote secondary mode pulling the latest state from the remote Alertmanager to avoid duplicate notifications. [experimental, owner @grafana/alerting-squad, marked for deletion 2026-10-29]",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-10-29",
+      "created": "2025-07-25"
+    },
+    {
+      "key": "analyticsFramework",
+      "description": "Enables new analytics framework [experimental, owner @grafana/grafana-frontend-platform]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-02-27",
+      "created": "2026-02-27"
+    },
+    {
+      "key": "annotationPermissionUpdate",
+      "description": "Change the way annotation permissions work by scoping them to folders and dashboards. [GA, owner @grafana/identity-access-team]",
+      "on": true,
+      "rollout_percent": 100,
+      "served_value": true,
+      "last_changed": "2023-10-31",
+      "created": "2023-10-31"
+    },
+    {
+      "key": "appPlatform.sdkNatsInformers",
+      "description": "Use Grafana App SDK informers for supported controllers [experimental, owner @grafana/grafana-app-platform-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-11-30",
+      "created": "2026-11-30"
+    },
+    {
+      "key": "appPlatformGrpcClientAuth",
+      "description": "Enables the gRPC client to authenticate with the App Platform by using ID & access tokens [experimental, owner @grafana/identity-access-team]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2024-10-14",
+      "created": "2024-10-14"
+    },
+    {
+      "key": "appplugins.handleProxyRequests",
+      "description": "Register the proxy endpoints [experimental, owner @grafana/grafana-catalog]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-05-06",
+      "created": "2026-05-06"
+    },
+    {
+      "key": "appplugins.loadAppManifest",
+      "description": "Load app manifest when loading plugin definitions [experimental, owner @grafana/grafana-app-platform-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-08-19",
+      "created": "2026-08-19"
+    },
+    {
+      "key": "appplugins.loadAppManifestAndKeepSettings",
+      "description": "Continue to expose settings when a manifest exists [experimental, owner @grafana/grafana-app-platform-squad, marked for deletion 2026-10-22]",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-10-22",
+      "created": "2026-09-17"
+    },
+    {
+      "key": "appplugins.registerAPIServer",
+      "description": "Registers an API server for each backend app plugin exposing a settings endpoint [experimental, owner @grafana/grafana-catalog]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-05-06",
+      "created": "2026-05-06"
+    },
+    {
+      "key": "assistant.dashboard.artifacts",
+      "description": "Previews the dashboard changes a plugin such as Grafana Assistant proposes, and lets plugins reload and embed dashboards with them [experimental, owner @grafana/dashboards-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-10-21",
+      "created": "2026-10-21"
+    },
+    {
+      "key": "assistant.dashboardPlanBuildingScreen",
+      "description": "Shows a loading screen on the dashboard while the assistant prepares to build an approved dashboard plan [experimental, owner @grafana/dashboards-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-10-15",
+      "created": "2026-10-15"
+    },
+    {
+      "key": "assistant.dashboardPlanEditing",
+      "description": "Lets users rearrange and edit an assistant dashboard plan in its preview before it is built [experimental, owner @grafana/dashboards-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-11-05",
+      "created": "2026-11-05"
+    },
+    {
+      "key": "assistant.dashboardPlanning",
+      "description": "Enables the assistant-powered Generate dashboard prompt and the plan card that approves the dashboard before it is built [experimental, owner @grafana/dashboards-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-08-05",
+      "created": "2026-08-05"
+    },
+    {
+      "key": "assistant.frontend.tools.dashboardTemplates",
+      "description": "Enables the template dashboard assistant [experimental, owner @grafana/sharing-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-04-27",
+      "created": "2026-04-27"
+    },
+    {
+      "key": "assistant.fullscreenWorkspace",
+      "description": "Shows the Grafana Assistant Chat and Workspace buttons in the top bar, and Exit Workspace on the Assistant Workspace page [experimental, owner @grafana/grafana-frontend-platform]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-07-16",
+      "created": "2026-07-16"
+    },
+    {
+      "key": "auditLoggingAppPlatform",
+      "description": "Enable audit logging with Kubernetes under app platform [preview, owner @grafana/grafana-operator-experience-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2025-12-29",
+      "created": "2025-12-29"
+    },
+    {
+      "key": "auth.tokenRotationGracePeriod",
+      "description": "Keeps a recently rotated previous session token valid instead of forcing an urgent re-rotation, which should prevent multi-tab race-condition logouts [experimental, owner @grafana/identity-access-team]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-06-30",
+      "created": "2026-06-30"
+    },
+    {
+      "key": "authZGRPCServer",
+      "description": "Enables the gRPC server for authorization [experimental, owner @grafana/identity-access-team]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2024-06-13",
+      "created": "2024-06-13"
+    },
+    {
+      "key": "authz.legacyUserPermissions",
+      "description": "Load legacy Access Control permissions through embedded AuthZ. [experimental, owner @grafana/identity-access-team]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-10-06",
+      "created": "2026-10-06"
+    },
+    {
+      "key": "authz.legacyUserPermissionsSearch",
+      "description": "Route user permission searches through embedded AuthZ. [experimental, owner @grafana/identity-access-team]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-11-24",
+      "created": "2026-11-24"
+    },
+    {
+      "key": "authz.legacyUserPermissionsShadow",
+      "description": "Compare local permissions with embedded AuthZ in the background when authz.legacyUserPermissions is enabled. [experimental, owner @grafana/identity-access-team]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-10-27",
+      "created": "2026-10-27"
+    },
+    {
+      "key": "authz.listFoldersViaSearch",
+      "description": "Build the access-control folder tree by listing folders via the unified-storage search index (lightweight UID+parent refs) instead of a full object list, avoiding paged object-list round-trips. [experimental, owner @grafana/identity-access-team]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-07-28",
+      "created": "2026-07-28"
+    },
+    {
+      "key": "authz.useLegacyCheck",
+      "description": "Route legacy access-control evaluations through the AuthZ LegacyCheck RPC. [experimental, owner @grafana/identity-access-team]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-10-08",
+      "created": "2026-10-08"
+    },
+    {
+      "key": "authz.useLegacyCheckShadow",
+      "description": "Compare local access-control evaluations with the AuthZ LegacyCheck RPC in the background. [experimental, owner @grafana/identity-access-team]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-11-03",
+      "created": "2026-11-03"
+    },
+    {
+      "key": "authz.userPermissions",
+      "description": "Route user permission snapshots through the AuthZ service. [experimental, owner @grafana/identity-access-team]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-08-20",
+      "created": "2026-08-20"
+    },
+    {
+      "key": "authzDelegationChecks",
+      "description": "Use AuthZ Check and LegacyCheck for single-org IAM delegation checks (resolved at startup) [experimental, owner @grafana/identity-access-team]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-11-02",
+      "created": "2026-11-02"
+    },
+    {
+      "key": "awsAssumeRolePerDatasourceExternalId",
+      "description": "Generate a per-datasource external ID for Grafana Assume Role (jsonData.grafanaExternalId). When disabled, new datasources keep using the stack-level external ID. [experimental, owner @grafana/data-sources-plugins]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-07-15",
+      "created": "2026-07-15"
+    },
+    {
+      "key": "awsAsyncQueryCaching",
+      "description": "Enable caching for async queries for Redshift and Athena. Requires that the data source has caching and async query support enabled [GA, owner @grafana/data-sources-plugins]",
+      "on": true,
+      "rollout_percent": 100,
+      "served_value": true,
+      "last_changed": "2023-07-21",
+      "created": "2023-07-21"
+    },
+    {
+      "key": "awsDatasourcesHttpProxy",
+      "description": "Enables http proxy settings for aws datasources [experimental, owner @grafana/data-sources-plugins]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2025-11-12",
+      "created": "2025-11-12"
+    },
+    {
+      "key": "awsDatasourcesTempCredentials",
+      "description": "Support temporary security credentials in AWS plugins for Grafana Cloud customers [GA, owner @grafana/data-sources-plugins]",
+      "on": true,
+      "rollout_percent": 100,
+      "served_value": true,
+      "last_changed": "2023-07-06",
+      "created": "2023-07-06"
+    },
+    {
+      "key": "azureMonitorDisableLogLimit",
+      "description": "Disables the log limit restriction for Azure Monitor when true. The limit is enabled by default. [GA, owner @grafana/data-sources-plugins]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2024-10-24",
+      "created": "2024-10-24"
+    },
+    {
+      "key": "azureMonitorEnableUserAuth",
+      "description": "Enables user auth for Azure Monitor datasource only [GA, owner @grafana/data-sources-plugins]",
+      "on": true,
+      "rollout_percent": 100,
+      "served_value": true,
+      "last_changed": "2024-11-27",
+      "created": "2024-11-27"
+    },
+    {
+      "key": "azureMonitorLogsBuilderEditor",
+      "description": "Enables the logs builder mode for the Azure Monitor data source [preview, owner @grafana/data-sources-plugins]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2025-04-02",
+      "created": "2025-04-02"
+    },
+    {
+      "key": "azureMonitorPrometheusExemplars",
+      "description": "Allows configuration of Azure Monitor as a data source that can provide Prometheus exemplars [GA, owner @grafana/data-sources-plugins]",
+      "on": true,
+      "rollout_percent": 100,
+      "served_value": true,
+      "last_changed": "2024-06-06",
+      "created": "2024-06-06"
+    },
+    {
+      "key": "azureResourcePickerUpdates",
+      "description": "Enables the updated Azure Monitor resource picker [GA, owner @grafana/data-sources-plugins]",
+      "on": true,
+      "rollout_percent": 100,
+      "served_value": true,
+      "last_changed": "2025-07-31",
+      "created": "2025-07-31"
+    },
+    {
+      "key": "cacheConfigUnifiedStorageMigration",
+      "description": "Enables cache configs data migration to unified storage [experimental, owner @grafana/grafana-operator-experience-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-04-06",
+      "created": "2026-04-06"
+    },
+    {
+      "key": "canvasPanelNesting",
+      "description": "Allow elements nesting [experimental, owner @grafana/dataviz-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2022-05-31",
+      "created": "2022-05-31"
+    },
+    {
+      "key": "canvasPanelPanZoom",
+      "description": "Allow pan and zoom in canvas panel [preview, owner @grafana/dataviz-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2024-01-02",
+      "created": "2024-01-02"
+    },
+    {
+      "key": "cdnPluginsLoadFirst",
+      "description": "Prioritize loading plugins from the CDN before other sources [experimental, owner @grafana/grafana-catalog]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2025-08-29",
+      "created": "2025-08-29"
+    },
+    {
+      "key": "cdnPluginsUrls",
+      "description": "Enable loading plugins via declarative URLs [experimental, owner @grafana/grafana-catalog, marked for deletion 2026-11-05]",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-11-05",
+      "created": "2025-08-29"
+    },
+    {
+      "key": "clickHouseConfigValidation",
+      "description": "Enables validation on the ClickHouse data source configuration page [experimental, owner @grafana/data-sources-plugins]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-04-09",
+      "created": "2026-04-09"
+    },
+    {
+      "key": "cloudRBACRoles",
+      "description": "Enabled grafana cloud specific RBAC roles [preview, owner @grafana/identity-access-team]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2024-01-10",
+      "created": "2024-01-10"
+    },
+    {
+      "key": "cloudWatchBatchQueries",
+      "description": "Runs CloudWatch metrics queries as separate batches [GA, owner @grafana/data-sources-plugins]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2023-10-20",
+      "created": "2023-10-20"
+    },
+    {
+      "key": "cloudWatchCrossAccountQuerying",
+      "description": "Enables cross-account querying in CloudWatch datasources [GA, owner @grafana/data-sources-plugins]",
+      "on": true,
+      "rollout_percent": 100,
+      "served_value": true,
+      "last_changed": "2022-11-28",
+      "created": "2022-11-28"
+    },
+    {
+      "key": "cloudWatchNewLabelParsing",
+      "description": "Updates CloudWatch label parsing to be more accurate [GA, owner @grafana/data-sources-plugins]",
+      "on": true,
+      "rollout_percent": 100,
+      "served_value": true,
+      "last_changed": "2024-04-05",
+      "created": "2024-04-05"
+    },
+    {
+      "key": "cloudWatchRoundUpEndTime",
+      "description": "Round up end time for metric queries to the next minute to avoid missing data [GA, owner @grafana/data-sources-plugins]",
+      "on": true,
+      "rollout_percent": 100,
+      "served_value": true,
+      "last_changed": "2024-06-27",
+      "created": "2024-06-27"
+    },
+    {
+      "key": "configurableSchedulerTick",
+      "description": "Enable changing the scheduler base interval via configuration option unified_alerting.scheduler_tick_interval [experimental, owner @grafana/alerting-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2023-07-26",
+      "created": "2023-07-26"
+    },
+    {
+      "key": "connectionsFilterSidebar",
+      "description": "Enables the new sidebar filter panel in the Add new connection page [experimental, owner @grafana/grafana-catalog]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-07-14",
+      "created": "2026-07-14"
+    },
+    {
+      "key": "crashDetection",
+      "description": "Enables browser crash detection reporting to Faro. [experimental, owner @grafana/observability-traces-and-profiling]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2024-11-12",
+      "created": "2024-11-12"
+    },
+    {
+      "key": "createAlertRuleFromPanel",
+      "description": "Enables creating alert rules from a panel using a drawer UI [experimental, owner @grafana/alerting-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-03-17",
+      "created": "2026-03-17"
+    },
+    {
+      "key": "cujTracking",
+      "description": "Enables Critical User Journey (CUJ) tracking [experimental, owner @grafana/dashboards-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-07-01",
+      "created": "2026-07-01"
+    },
+    {
+      "key": "dashboard.apiSearchFieldValueResults",
+      "description": "Uses field-value results for requests from the /api/search endpoint [experimental, owner @grafana/search-and-storage, marked for deletion 2026-09-30]",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-09-30",
+      "created": "2026-09-10"
+    },
+    {
+      "key": "dashboard.notebookAnnotations",
+      "description": "Copies the annotations a dashboard panel shows into a notebook when the panel is added to it [experimental, owner @grafana/sharing-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-11-26",
+      "created": "2026-11-26"
+    },
+    {
+      "key": "dashboard.notebookComments",
+      "description": "Enables commenting on Notebook cells [experimental, owner @grafana/sharing-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-11-02",
+      "created": "2026-11-02"
+    },
+    {
+      "key": "dashboard.notebooks",
+      "description": "Enable notebooks, a resource in the dashboard API group for mixing text cells, code cells, and visualization panels [preview, owner @grafana/sharing-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-07-09",
+      "created": "2026-07-09"
+    },
+    {
+      "key": "dashboard.recentlyDeletedViaTrash",
+      "description": "Load the Recently deleted dashboard list from the search API trash endpoint, instead of listing every deleted dashboard and filtering in the browser [GA, owner @grafana/search-and-storage, marked for deletion 2026-10-26]",
+      "on": true,
+      "rollout_percent": 100,
+      "served_value": true,
+      "last_changed": "2026-10-26",
+      "created": "2026-08-26"
+    },
+    {
+      "key": "dashboard.searchFieldValueResults",
+      "description": "Uses field-value results for dashboard search requests [experimental, owner @grafana/search-and-storage, marked for deletion 2026-09-30]",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-09-30",
+      "created": "2026-09-09"
+    },
+    {
+      "key": "dashboard.vectorSearch",
+      "description": "Exposes the semantic (vector) search endpoint for dashboards under the dashboard API [experimental, owner @grafana/grafana-search-and-storage]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-06-17",
+      "created": "2026-06-17"
+    },
+    {
+      "key": "dashboardLevelTimeMacros",
+      "description": "Supports __from and __to macros that always use the dashboard level time range [experimental, owner @grafana/dashboards-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2025-07-31",
+      "created": "2025-07-31"
+    },
+    {
+      "key": "dashboardLibrary",
+      "description": "Displays datasource provisioned dashboards in dashboard empty page, only when coming from datasource configuration page [experimental, owner @grafana/sharing-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2025-08-29",
+      "created": "2025-08-29"
+    },
+    {
+      "key": "dashboardNewLayouts",
+      "description": "Enables new dashboard layouts [GA, owner @grafana/dashboards-squad]",
+      "on": true,
+      "rollout_percent": 100,
+      "served_value": true,
+      "last_changed": "2024-10-23",
+      "created": "2024-10-23"
+    },
+    {
+      "key": "dashboardTemplates",
+      "description": "Enables a flow to get started with a new dashboard from a template [preview, owner @grafana/sharing-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2025-10-28",
+      "created": "2025-10-28"
+    },
+    {
+      "key": "dashboardTemplatesAssistantButton",
+      "description": "Enables the Assistant button in the dashboard templates card [experimental, owner @grafana/sharing-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-02-19",
+      "created": "2026-02-19"
+    },
+    {
+      "key": "dashboardUndoRedo",
+      "description": "Enables undo/redo in dynamic dashboards [GA, owner @grafana/dashboards-squad]",
+      "on": true,
+      "rollout_percent": 100,
+      "served_value": true,
+      "last_changed": "2025-08-29",
+      "created": "2025-08-29"
+    },
+    {
+      "key": "dashboardUnifiedDrilldownControls",
+      "description": "Renders ad hoc filters and group by in a single unified control [GA, owner @grafana/dashboards-squad, marked for deletion 2026-10-15]",
+      "on": true,
+      "rollout_percent": 100,
+      "served_value": true,
+      "last_changed": "2026-10-15",
+      "created": "2026-03-11"
+    },
+    {
+      "key": "dashboardValidatorApp",
+      "description": "Enables dashboard validator app to run compatibility checks between a dashboard and data source [experimental, owner @grafana/sharing-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-01-22",
+      "created": "2026-01-22"
+    },
+    {
+      "key": "dashboards.disableLiveSaveNotices",
+      "description": "Stops an open dashboard from subscribing to Grafana Live save notices [experimental, owner @grafana/grafana-backend-services-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-10-29",
+      "created": "2026-10-29"
+    },
+    {
+      "key": "dashboards.disablePublicDashboards",
+      "description": "Disables public dashboards for the stack [experimental, owner @grafana/grafana-backend-services-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-10-23",
+      "created": "2026-10-23"
+    },
+    {
+      "key": "dashboards.libraryPanelHorizontalRepeatFullWidth",
+      "description": "Expands a horizontal repeat copied from a library panel definition to the full grid width, matching how horizontal repeats on dashboard panels are laid out [experimental, owner @grafana/dashboards-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-10-08",
+      "created": "2026-10-08"
+    },
+    {
+      "key": "dashboards.libraryPanelRepeatFromServerResolution",
+      "description": "Migrates a library panel repeat on the frontend only when the server did not already resolve it, instead of deciding from dashboard sharing state [experimental, owner @grafana/dashboards-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-10-06",
+      "created": "2026-10-06"
+    },
+    {
+      "key": "dashboards.publicDashboardBadgeFromApi",
+      "description": "Resolves the dashboard toolbar public-share badge from the public dashboards API instead of the access.isPublic field on /dto [experimental, owner @grafana/dashboards-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-10-06",
+      "created": "2026-10-06"
+    },
+    {
+      "key": "datasource.useNewCRUDAPIs",
+      "description": "Use the new datasource API groups for datasource CRUD requests, backend flag [experimental, owner @grafana/grafana-datasources-core-services]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-04-17",
+      "created": "2026-04-17"
+    },
+    {
+      "key": "datasourceConnectionsTab",
+      "description": "Shows defined connections for a data source in the plugins detail page [privatePreview, owner @grafana/grafana-catalog]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2025-01-21",
+      "created": "2025-01-21"
+    },
+    {
+      "key": "datasourceLegacyIdApi",
+      "description": "Register legacy datasource apis that use the numeric id [experimental, owner @grafana/grafana-datasources-core-services]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-03-12",
+      "created": "2026-03-12"
+    },
+    {
+      "key": "datasources.apiServerConnectToHostedGrafanaDatabases",
+      "description": "Connect to hosted grafana databases from datasource API servers [experimental, owner @grafana/data-sources-plugins]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-10-07",
+      "created": "2026-10-07"
+    },
+    {
+      "key": "datasources.apiserver.useNewAPIsForDatasourceResources",
+      "description": "Use the new datasource API groups for datasource resource requests, frontend flag [experimental, owner @grafana/grafana-datasources-core-services, marked for deletion 2026-10-09]",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-10-09",
+      "created": "2026-04-27"
+    },
+    {
+      "key": "datasources.azureMonitorBatchAPI",
+      "description": "Enables the Metrics Batch API for the Azure Monitor data source, allowing up to 50 resources to be queried in a single request [preview, owner @grafana/data-sources-plugins]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-08-12",
+      "created": "2026-08-12"
+    },
+    {
+      "key": "datasources.chunkedQueries",
+      "description": "Use QueryChunkedData instead of QueryData for backend plugin queries, falling back to QueryData when unsupported [experimental, owner @grafana/grafana-datasources-core-services]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-12-01",
+      "created": "2026-12-01"
+    },
+    {
+      "key": "datasources.chunkedQueryStreaming",
+      "description": "Allow requesting query results as chunked jsonl rather than single json blob [experimental, owner @grafana/grafana-datasources-core-services]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-04-13",
+      "created": "2026-04-13"
+    },
+    {
+      "key": "datasources.config.ui.useNewDatasourceCRUDAPIs",
+      "description": "Use the new datasource API groups for datasource CRUD requests, frontend flag [experimental, owner @grafana/grafana-datasources-core-services]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-04-27",
+      "created": "2026-04-27"
+    },
+    {
+      "key": "datasources.gatewayAuditPolicy",
+      "description": "Enable support for the query gateway audit policies [experimental, owner @grafana/data-sources-plugins]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-10-14",
+      "created": "2026-10-14"
+    },
+    {
+      "key": "datasources.gatewayGuardrails",
+      "description": "Data source query gateway guardrails [experimental, owner @grafana/data-sources-plugins]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-09-10",
+      "created": "2026-09-10"
+    },
+    {
+      "key": "datasources.gatewayQueryUsage",
+      "description": "Record billed query usage (Mimir samples read, Loki bytes processed) in query gateway audit events [experimental, owner @grafana/data-sources-plugins]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-11-18",
+      "created": "2026-11-18"
+    },
+    {
+      "key": "datasources.gatewayRateLimits",
+      "description": "Enable support for query gateway rate limits [experimental, owner @grafana/data-sources-plugins]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-11-09",
+      "created": "2026-11-09"
+    },
+    {
+      "key": "datasources.loadOpenAPI",
+      "description": "Load the openapi spec from spec.{version}.openapi.{yaml|json} [experimental, owner @grafana/grafana-app-platform-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-04-13",
+      "created": "2026-04-13"
+    },
+    {
+      "key": "datasources.querier.newName",
+      "description": "Data source query service, use the new name [experimental, owner @grafana/grafana-datasources-core-services]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-09-09",
+      "created": "2026-09-09"
+    },
+    {
+      "key": "datasources.queryGateway",
+      "description": "Data source query gateway [experimental, owner @grafana/data-sources-plugins]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-08-14",
+      "created": "2026-08-14"
+    },
+    {
+      "key": "datasources.queryGatewaySlimAudit",
+      "description": "Only attach query payloads to query gateway audit events when a guardrail fires [experimental, owner @grafana/data-sources-plugins, marked for deletion 2026-11-04]",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-11-04",
+      "created": "2026-10-01"
+    },
+    {
+      "key": "datasources.queryTypes",
+      "description": "Load Query types from spec.{version}.query.{yaml|json} [experimental, owner @grafana/grafana-app-platform-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-04-13",
+      "created": "2026-04-13"
+    },
+    {
+      "key": "datasources.rejectProvisionedLBACRules",
+      "description": "Reject embedded LBAC rules in data source provisioning files [GA, owner @grafana/identity-access-team]",
+      "on": true,
+      "rollout_percent": 100,
+      "served_value": true,
+      "last_changed": "2026-11-09",
+      "created": "2026-11-09"
+    },
+    {
+      "key": "datasources.teamHttpHeadersFromAppPlatformMT",
+      "description": "Use the IAM TeamLBACRule rules-for-subject API for team HTTP headers in multi-tenant datasource services [experimental, owner @grafana/identity-access-team]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-09-02",
+      "created": "2026-09-02"
+    },
+    {
+      "key": "datasources.teamHttpHeadersFromAppPlatformST",
+      "description": "Use the IAM TeamLBACRule rules-for-subject API for team HTTP headers in single-tenant Grafana [experimental, owner @grafana/identity-access-team]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-09-02",
+      "created": "2026-09-02"
+    },
+    {
+      "key": "datasources.teamHttpHeadersWriteGuard",
+      "description": "Guard embedded Team LBAC rules against external datasource Kubernetes API writes [experimental, owner @grafana/identity-access-team]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-10-05",
+      "created": "2026-10-05"
+    },
+    {
+      "key": "datasources.useNewStackInfoToSettingsCache",
+      "description": "Use the new cache for datasource.StackInfoToSettings, backend flag [GA, owner @grafana/grafana-datasources-core-services]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-04-30",
+      "created": "2026-04-30"
+    },
+    {
+      "key": "datasourcesApiServerEnableHealthEndpoint",
+      "description": "Handle datasource health requests to the legacy API routes by querying the new datasource api group endpoints behind the scenes. [experimental, owner @grafana/grafana-datasources-core-services]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-03-09",
+      "created": "2026-03-09"
+    },
+    {
+      "key": "datasourcesApiServerEnableHealthEndpointFrontend",
+      "description": "Send Datsource health requests to /apis/ API routes instead of the legacy /api/datasources/uid/{uid}/health route. [experimental, owner @grafana/grafana-datasources-core-services, marked for deletion 2026-10-09]",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-10-09",
+      "created": "2026-03-11"
+    },
+    {
+      "key": "datasourcesApiServerEnableHealthEndpointRedirect",
+      "description": "Redirect datasource health requests from the legacy API routes to the new datasource api group endpoints. [experimental, owner @grafana/grafana-datasources-core-services]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-04-09",
+      "created": "2026-04-09"
+    },
+    {
+      "key": "datasourcesApiServerEnableProxyEndpoint",
+      "description": "Handle datasource proxy requests through the datasource API group endpoint. [experimental, owner @grafana/grafana-datasources-core-services]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-09-15",
+      "created": "2026-09-15"
+    },
+    {
+      "key": "datasourcesApiServerEnableResourceEndpoint",
+      "description": "Handle datasource resource requests to the legacy API routes by querying the new datasource api group endpoints behind the scenes. [experimental, owner @grafana/grafana-datasources-core-services]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-02-18",
+      "created": "2026-02-18"
+    },
+    {
+      "key": "datasourcesApiserverEnableResourceEndpointRedirect",
+      "description": "redirect datasource resource requests from the legacy API routes to the new datasource api group endpoints. [experimental, owner @grafana/grafana-datasources-core-services]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-03-25",
+      "created": "2026-03-25"
+    },
+    {
+      "key": "datasourcesRerouteLegacyCRUDAPIs",
+      "description": "Handle datasource CRUD requests to the legacy API routes by querying the new datasource api group endpoints behind the scenes. [experimental, owner @grafana/grafana-datasources-core-services]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-02-12",
+      "created": "2026-02-12"
+    },
+    {
+      "key": "dataviz.colorByValue",
+      "description": "Enable the option to color categorical palettes by value [experimental, owner @grafana/dataviz-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-11-22",
+      "created": "2026-11-22"
+    },
+    {
+      "key": "dataviz.experimentalColorSchemes",
+      "description": "Enables additional experimental color schemes for visualizations. [experimental, owner @grafana/dataviz-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-06-23",
+      "created": "2026-06-23"
+    },
+    {
+      "key": "dataviz.reverseColorScheme",
+      "description": "Enable the option to reverse by value color schemes [experimental, owner @grafana/dataviz-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-11-12",
+      "created": "2026-11-12"
+    },
+    {
+      "key": "dataviz.statRefresh",
+      "description": "Enables the new stat panel [experimental, owner @grafana/dataviz-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-11-24",
+      "created": "2026-11-24"
+    },
+    {
+      "key": "dataviz.tabularNums",
+      "description": "Enables tabular numerals for visualization legend values [preview, owner @grafana/dataviz-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-10-02",
+      "created": "2026-10-02"
+    },
+    {
+      "key": "datetime.useLuxon",
+      "description": "Uses the Luxon-backed compatibility implementation for Grafana date and time APIs [GA, owner @grafana/grafana-frontend-platform, marked for deletion 2026-12-01]",
+      "on": true,
+      "rollout_percent": 100,
+      "served_value": true,
+      "last_changed": "2026-12-01",
+      "created": "2026-08-05"
+    },
+    {
+      "key": "deletedFolderResourceCleanup",
+      "description": "Periodically deletes resources (alert rules, library panels) whose folder no longer exists in the folder API server. Library panel cleanup additionally requires libraryElementFolderUIDRepair [experimental, owner @grafana/grafana-search-and-storage]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-07-14",
+      "created": "2026-07-14"
+    },
+    {
+      "key": "disableNumericMetricsSortingInExpressions",
+      "description": "In server-side expressions, disable the sorting of numeric-kind metrics by their metric name or labels. [experimental, owner @grafana/data-sources-plugins]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2024-04-16",
+      "created": "2024-04-16"
+    },
+    {
+      "key": "disableSSEDataplane",
+      "description": "Disables dataplane specific processing in server side expressions. [experimental, owner @grafana/grafana-datasources-core-services]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2023-04-12",
+      "created": "2023-04-12"
+    },
+    {
+      "key": "disableScriptedDashboards",
+      "description": "Disables legacy scripted dashboards, which are deprecated and will be removed in Grafana 14. Set to false to temporarily restore them. [deprecated, owner @grafana/dashboards-squad]",
+      "on": true,
+      "rollout_percent": 100,
+      "served_value": true,
+      "last_changed": "2026-08-05",
+      "created": "2026-08-05"
+    },
+    {
+      "key": "elasticsearchImprovedParsing",
+      "description": "Enables less memory intensive Elasticsearch result parsing [experimental, owner @grafana/data-sources-plugins]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2025-01-15",
+      "created": "2025-01-15"
+    },
+    {
+      "key": "enableAppChromeExtensions",
+      "description": "Set this to true to enable all app chrome extensions registered by plugins. [experimental, owner @grafana/grafana-catalog, marked for deletion 2026-10-19]",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-10-19",
+      "created": "2025-06-30"
+    },
+    {
+      "key": "enableColorblindSafePanelOptions",
+      "description": "Enables new colorblind safe palette and line fill patterns for panels [experimental, owner @grafana/dataviz-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-04-02",
+      "created": "2026-04-02"
+    },
+    {
+      "key": "enableDashboardEmptyExtensions",
+      "description": "Set this to true to enable all dashboard empty state extensions registered by plugins. [experimental, owner @grafana/dashboards-squad, marked for deletion 2026-10-15]",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-10-15",
+      "created": "2025-10-13"
+    },
+    {
+      "key": "enableExtensionsAdminPage",
+      "description": "Enables the extension admin page regardless of development mode [experimental, owner @grafana/grafana-catalog]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2024-11-05",
+      "created": "2024-11-05"
+    },
+    {
+      "key": "enableSCIM",
+      "description": "Enables SCIM support for user and group management [GA, owner @grafana/identity-access-team]",
+      "on": true,
+      "rollout_percent": 100,
+      "served_value": true,
+      "last_changed": "2024-11-07",
+      "created": "2024-11-07"
+    },
+    {
+      "key": "enableScopesInMetricsExplore",
+      "description": "Enables the scopes usage in Metrics Explore [experimental, owner @grafana/grafana-operator-experience-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2024-11-06",
+      "created": "2024-11-06"
+    },
+    {
+      "key": "excludeRedundantManagedPermissions",
+      "description": "Exclude redundant individual dashboard/folder permissions from managed roles at query time [experimental, owner @grafana/identity-access-team]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-02-09",
+      "created": "2026-02-09"
+    },
+    {
+      "key": "experimentRecentlyViewedDashboards",
+      "description": "A/A test for recently viewed dashboards feature [experimental, owner @grafana/grafana-frontend-navigation, marked for deletion 2026-10-08]",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-10-08",
+      "created": "2026-01-13"
+    },
+    {
+      "key": "exploreLogsAggregatedMetrics",
+      "description": "Used in Logs Drilldown to query by aggregated metrics [experimental, owner @grafana/observability-logs]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2024-08-29",
+      "created": "2024-08-29"
+    },
+    {
+      "key": "exploreLogsShardSplitting",
+      "description": "Deprecated. Replace with lokiShardSplitting. Used in Logs Drilldown to split queries into multiple queries based on the number of shards [experimental, owner @grafana/observability-logs]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2024-08-29",
+      "created": "2024-08-29"
+    },
+    {
+      "key": "externalServiceAccounts",
+      "description": "Automatic service account and token setup for plugins [preview, owner @grafana/identity-access-team]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2023-09-28",
+      "created": "2023-09-28"
+    },
+    {
+      "key": "externalSnapshotsK8SAPIPush",
+      "description": "When kubernetesSnapshots is enabled, push/delete external snapshots via the K8s API. When off, the K8s snapshots handler falls back to the legacy /api/snapshots endpoint on the external instance. [experimental, owner @grafana/sharing-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-06-29",
+      "created": "2026-06-29"
+    },
+    {
+      "key": "externalSnapshotsSupportLegacyAPI",
+      "description": "On a SnapshotPublicMode instance with kubernetesSnapshots enabled, keep accepting anonymous /api/snapshots pushes by routing them through CreateDashboardSnapshotPublic instead of the authenticated k8s create endpoint. Default off: the migrated end state rejects anonymous legacy pushes. Turn on as a temporary backward-compat lever while senders migrate to the authenticated k8s API push, then turn off once migration completes. Not compatible with snapshot dual-write Mode5 (k8s-only storage), where the k8s create API is mandatory. [experimental, owner @grafana/sharing-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-06-29",
+      "created": "2026-06-29"
+    },
+    {
+      "key": "faroDatasourceSelector",
+      "description": "Enable the data source selector within the Frontend Apps section of the Frontend Observability [preview, owner @grafana/app-o11y]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2023-05-05",
+      "created": "2023-05-05"
+    },
+    {
+      "key": "faroSessionReplay",
+      "description": "Enable Faro session replay for Grafana [experimental, owner @grafana/session-replay]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-02-10",
+      "created": "2026-02-10"
+    },
+    {
+      "key": "favoriteDatasources",
+      "description": "Enable favorite datasources [experimental, owner @grafana/grafana-catalog]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2025-07-31",
+      "created": "2025-07-31"
+    },
+    {
+      "key": "featureHighlights",
+      "description": "Highlight Grafana Enterprise features [GA, owner @grafana/grafana-operator-experience-squad, marked for deletion 2026-09-22]",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-09-22",
+      "created": "2022-02-03"
+    },
+    {
+      "key": "features.bulkFlagEvalFiltering",
+      "description": "Filters bulk OFREP flag evaluations to public-metadata flags only [experimental, owner @grafana/grafana-backend-services-squad, marked for deletion 2026-10-15]",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-10-15",
+      "created": "2026-07-17"
+    },
+    {
+      "key": "features.legacyOverrideLookupBypass",
+      "description": "Skips checking for flag overrides. [experimental, owner @grafana/grafana-backend-services-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-09-16",
+      "created": "2026-09-16"
+    },
+    {
+      "key": "feedbackButton",
+      "description": "Enables the feedback button in the dashboard edit sidebar [preview, owner @grafana/dashboards-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2024-12-02",
+      "created": "2024-12-02"
+    },
+    {
+      "key": "fetchRulesInCompactMode",
+      "description": "Add compact=true when fetching rules [experimental, owner @grafana/alerting-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2025-12-18",
+      "created": "2025-12-18"
+    },
+    {
+      "key": "fetchRulesUsingPost",
+      "description": "Use a POST request to list rules by passing down the namespaces user has access to [experimental, owner @grafana/alerting-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2025-01-29",
+      "created": "2025-01-29"
+    },
+    {
+      "key": "flameGraph.tableNg",
+      "description": "Renders the flame graph's top table using TableNG instead of the legacy Table [GA, owner @grafana/observability-traces-and-profiling]",
+      "on": true,
+      "rollout_percent": 100,
+      "served_value": true,
+      "last_changed": "2026-08-13",
+      "created": "2026-08-13"
+    },
+    {
+      "key": "folder.asyncCascadeDeleteThroughController",
+      "description": "Enable finalizer-driven asynchronous cascade deletion of folder.grafana.app folders: deleting a folder marks it terminating and a controller removes its descendants, reporting progress in status.cascadeDelete [experimental, owner @grafana/grafana-search-and-storage]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-10-28",
+      "created": "2026-10-28"
+    },
+    {
+      "key": "folder.pendingDeletionWrites",
+      "description": "Record durable pending folder deletions before sending folder deletes to storage [experimental, owner @grafana/grafana-search-and-storage]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-11-11",
+      "created": "2026-11-11"
+    },
+    {
+      "key": "folderPickerCreatePermission",
+      "description": "Allow searching folders by dashboards:create (permission=create). When off, permission=create is treated as edit [experimental, owner @grafana/grafana-search-and-storage]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-10-14",
+      "created": "2026-10-14"
+    },
+    {
+      "key": "folders.parallelDashboardDeleteConcurrency",
+      "description": "Maximum number of dashboard deletes in flight per folder deletion. 1 or less deletes the dashboards sequentially [experimental, owner @grafana/grafana-search-and-storage]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-10-28",
+      "created": "2026-10-28"
+    },
+    {
+      "key": "foldersAppPlatformAPI",
+      "description": "Enables use of app platform API for folders [GA, owner @grafana/grafana-frontend-navigation, marked for deletion 2026-11-04]",
+      "on": true,
+      "rollout_percent": 100,
+      "served_value": true,
+      "last_changed": "2026-11-04",
+      "created": "2025-07-03"
+    },
+    {
+      "key": "frontend.disableGrafanaLive",
+      "description": "Disable the Grafana Live functionality [experimental, owner @grafana/grafana-datasources-core-services]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-11-09",
+      "created": "2026-11-09"
+    },
+    {
+      "key": "frontendService.reducedBootDataAPI",
+      "description": "Frontend Service doesn't rely on the /bootdata API, instead loads configuration as needed [experimental, owner @grafana/grafana-frontend-platform]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-05-21",
+      "created": "2026-05-21"
+    },
+    {
+      "key": "globalDashboardVariables",
+      "description": "Enables global and folder-scoped dashboard variables via dashboard.grafana.app [experimental, owner @grafana/dashboards-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-05-15",
+      "created": "2026-05-15"
+    },
+    {
+      "key": "grafana.announcementBannerDismissible",
+      "description": "Allow admins to make announcement banners dismissible by users [GA, owner @grafana/grafana-frontend-navigation]",
+      "on": true,
+      "rollout_percent": 100,
+      "served_value": true,
+      "last_changed": "2026-10-16",
+      "created": "2026-10-16"
+    },
+    {
+      "key": "grafana.assistantPageCanvas",
+      "description": "Lets Grafana Assistant show a conversation's canvas as tabs above the page [experimental, owner @grafana/dashboards-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-11-16",
+      "created": "2026-11-16"
+    },
+    {
+      "key": "grafana.bootdataAnalytics",
+      "description": "Enable tracking of bootdata property access [experimental, owner @grafana/grafana-frontend-platform]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-11-24",
+      "created": "2026-11-24"
+    },
+    {
+      "key": "grafana.bootdataMetrics",
+      "description": "Enable tracking of bootdata access [experimental, owner @grafana/grafana-frontend-platform, marked for deletion 2026-11-24]",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-11-24",
+      "created": "2026-11-24"
+    },
+    {
+      "key": "grafana.cmdkDashboardTags",
+      "description": "Shows dashboard tags in the command palette [experimental, owner @grafana/grafana-frontend-navigation]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-10-29",
+      "created": "2026-10-29"
+    },
+    {
+      "key": "grafana.cmdkHybridSearch",
+      "description": "Uses the hybrid (lexical + semantic) search endpoint as the dashboard search backend in the command palette [experimental, owner @grafana/grafana-frontend-navigation]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-08-20",
+      "created": "2026-08-20"
+    },
+    {
+      "key": "grafana.cmdkHybridSearchSkipRerank",
+      "description": "Skips reranking in command palette hybrid dashboard search [experimental, owner @grafana/grafana-frontend-navigation]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-11-16",
+      "created": "2026-11-16"
+    },
+    {
+      "key": "grafana.configFromQueryDynamicName",
+      "description": "Enables using the Config From Query Results transformation's Dynamic Field Name option [experimental, owner @grafana/grafana-dashboards-edit]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-09-17",
+      "created": "2026-09-17"
+    },
+    {
+      "key": "grafana.correlationsSkipLegacy",
+      "description": "Route any calls to legacy correlations endpoints to call through to app platform [experimental, owner @grafana/dataviz-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-04-27",
+      "created": "2026-04-27"
+    },
+    {
+      "key": "grafana.customDashboardTemplates",
+      "description": "Enables custom dashboard templates for enterprise [preview, owner @grafana/sharing-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-06-24",
+      "created": "2026-06-24"
+    },
+    {
+      "key": "grafana.customizableMegaMenu",
+      "description": "Allows users to customise the mega menu by hiding top-level navigation items they are not interested in [experimental, owner @grafana/grafana-frontend-navigation]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-06-25",
+      "created": "2026-06-25"
+    },
+    {
+      "key": "grafana.dashboardAutoGridDefault",
+      "description": "Uses auto grid as the default layout for new dashboards [GA, owner @grafana/dashboards-squad]",
+      "on": true,
+      "rollout_percent": 100,
+      "served_value": true,
+      "last_changed": "2026-08-25",
+      "created": "2026-08-25"
+    },
+    {
+      "key": "grafana.dashboardComposer",
+      "description": "Enables Composer mode for editing dashboards with Grafana Assistant [experimental, owner @grafana/dashboards-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-10-19",
+      "created": "2026-10-19"
+    },
+    {
+      "key": "grafana.dashboardGlobalVariables",
+      "description": "Enables global and folder-scoped dashboard variables via dashboard.grafana.app [GA, owner @grafana/dashboards-squad]",
+      "on": true,
+      "rollout_percent": 100,
+      "served_value": true,
+      "last_changed": "2026-08-05",
+      "created": "2026-08-05"
+    },
+    {
+      "key": "grafana.dashboardPreferences",
+      "description": "Enables org, folder and user preferences for new dashboards and panels (DashboardPreferences in dashboard.grafana.app) [experimental, owner @grafana/dashboards-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-10-28",
+      "created": "2026-10-28"
+    },
+    {
+      "key": "grafana.dashboardPreviewMode",
+      "description": "Enables Viewing and Editing modes for dynamic dashboards [experimental, owner @grafana/dashboards-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-09-23",
+      "created": "2026-09-23"
+    },
+    {
+      "key": "grafana.dashboardQuestions",
+      "description": "Lets editors save questions on dashboards, rows, and tabs, which plugins offer to viewers in the dashboard controls [experimental, owner @grafana/dashboards-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-11-11",
+      "created": "2026-11-11"
+    },
+    {
+      "key": "grafana.dashboardSettingsRedesign",
+      "description": "Redesigns dashboard settings page into Advanced Settings in a modal window [GA, owner @grafana/dashboards-squad]",
+      "on": true,
+      "rollout_percent": 100,
+      "served_value": true,
+      "last_changed": "2026-07-03",
+      "created": "2026-07-03"
+    },
+    {
+      "key": "grafana.dashboardSidebarExplicitOpen",
+      "description": "In dashboard edit mode, opens the sidebar only through explicit user actions and keeps it closed until explicitly reopened [experimental, owner @grafana/dashboards-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-11-09",
+      "created": "2026-11-09"
+    },
+    {
+      "key": "grafana.dashboardVariablesMigration",
+      "description": "Enables the tool that finds identical local variables across dashboards and promotes them to shared variables. Requires grafana.dashboardGlobalVariables [experimental, owner @grafana/dashboards-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-10-15",
+      "created": "2026-10-15"
+    },
+    {
+      "key": "grafana.dashboardsAutoHeightPanels",
+      "description": "Enables the auto-height feature for dashboard panels [preview, owner @grafana/dashboards-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-08-19",
+      "created": "2026-08-19"
+    },
+    {
+      "key": "grafana.dedicatedGrafanaComProxyAPIToken",
+      "description": "Use a dedicated auth token for Grafana.com proxy requests and plugin installs [experimental, owner @grafana/grafana-catalog]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-05-05",
+      "created": "2026-05-05"
+    },
+    {
+      "key": "grafana.draftDashboards",
+      "description": "Enables the draft dashboard lifecycle: new dashboards can be created as drafts that stay hidden from list and search until they are published [experimental, owner @grafana/dashboards-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-11-09",
+      "created": "2026-11-09"
+    },
+    {
+      "key": "grafana.dynamicTraceToLogs",
+      "description": "Check for the existence of logs when linking from the Trace View [preview, owner @grafana/observability-logs]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-07-24",
+      "created": "2026-07-24"
+    },
+    {
+      "key": "grafana.enableScopesFirstMode",
+      "description": "Enables UI changes for integrations that require a scope to always be selected (for example, hides the scope selector's Remove all button) [experimental, owner @grafana/grafana-operator-experience-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-05-13",
+      "created": "2026-05-13"
+    },
+    {
+      "key": "grafana.exploreMetricsSidebar",
+      "description": "Enables the sidebar in Explore metrics (Metrics Drilldown) [experimental, owner @grafana/sharing-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-07-20",
+      "created": "2026-07-20"
+    },
+    {
+      "key": "grafana.extensionSidebarFloating",
+      "description": "Lets Grafana Assistant float the extension sidebar over the page instead of docking it [experimental, owner @grafana/dashboards-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-10-14",
+      "created": "2026-10-14"
+    },
+    {
+      "key": "grafana.extensionSidebarPlacements",
+      "description": "Lets Grafana Assistant dock the extension sidebar on the left or at the bottom, or pop it up, from the Chat button's menu, its shortcuts and its own layout menu. Needs grafana.extensionSidebarFloating [experimental, owner @grafana/dashboards-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-11-17",
+      "created": "2026-11-17"
+    },
+    {
+      "key": "grafana.filterablePanels",
+      "description": "Enables interactive grouped-label filtering through the tooltip in state timeline, status history and histogram panels [GA, owner @grafana/dashboards-squad]",
+      "on": true,
+      "rollout_percent": 100,
+      "served_value": true,
+      "last_changed": "2026-07-21",
+      "created": "2026-07-21"
+    },
+    {
+      "key": "grafana.folderPickerFolderEditAccess",
+      "description": "Shows folders the user cannot edit as read only in the folder picker, instead of hiding them [experimental, owner @grafana/grafana-frontend-navigation]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-11-06",
+      "created": "2026-11-06"
+    },
+    {
+      "key": "grafana.folderPickerSearchFullPath",
+      "description": "Shows the full path of each folder in the folder picker search results, instead of only its immediate parent [experimental, owner @grafana/grafana-frontend-navigation]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-11-13",
+      "created": "2026-11-13"
+    },
+    {
+      "key": "grafana.frontendLegacyAPIHandling",
+      "description": "Controls how the frontend handles calls to legacy /api/ endpoints. One of \"off\", \"log\" (warn on each call) or \"block\" (reject before sending). [experimental, owner @grafana/grafana-frontend-platform]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-07-08",
+      "created": "2026-07-08"
+    },
+    {
+      "key": "grafana.frontendLegacyFeatureToggleHandling",
+      "description": "Controls how the frontend handles reads of the legacy config.featureToggles map. One of \"off\", \"log\" (warn in the console once per toggle), \"alert\" (also raise a warning alert) or \"block\" (console only, and resolve every toggle to undefined). [experimental, owner @grafana/grafana-frontend-platform]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-09-16",
+      "created": "2026-09-16"
+    },
+    {
+      "key": "grafana.geomapProtomapsBasemap",
+      "description": "Adds an experimental Protomaps vector basemap to the geomap panel [experimental, owner @grafana/dataviz-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-10-21",
+      "created": "2026-10-21"
+    },
+    {
+      "key": "grafana.globalHomePreference",
+      "description": "Offers the reserved Grafana home option in the home dashboard preference [experimental, owner @grafana/grafana-frontend-navigation, marked for deletion 2026-10-28]",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-10-28",
+      "created": "2026-10-07"
+    },
+    {
+      "key": "grafana.growthHomepage",
+      "description": "Enables PLG-focused growth redesign of the unified homepage [experimental, owner @grafana/grafana-frontend-navigation, marked for deletion 2026-10-28]",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-10-28",
+      "created": "2026-07-02"
+    },
+    {
+      "key": "grafana.kubernetesAnnotationsClient",
+      "description": "Enables usage of the new annotations API client [experimental, owner @grafana/dashboards-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-05-26",
+      "created": "2026-05-26"
+    },
+    {
+      "key": "grafana.logDetailsDisplayedFieldControls",
+      "description": "Deprecated: Toggle displayed fields from Log Details [deprecated, owner @grafana/observability-logs, marked for deletion 2026-10-28]",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-10-28",
+      "created": "2026-09-16"
+    },
+    {
+      "key": "grafana.logLevelInference",
+      "description": "Enables log level inference from log line contents when level is not defined as a field or a label [deprecated, owner @grafana/observability-logs]",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-05-15",
+      "created": "2026-05-15"
+    },
+    {
+      "key": "grafana.logsInfiniteScrollTop",
+      "description": "Enable infinite scroll for logs when scrolling top [preview, owner @grafana/observability-logs]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-11-17",
+      "created": "2026-11-17"
+    },
+    {
+      "key": "grafana.megaMenuPeekAndDock",
+      "description": "Opens the mega menu over the page while the pointer rests on its toggle, and docks it when the toggle is clicked on wide screens. The toggle in the docked menu's header closes it, in place of the footer's dock button [experimental, owner @grafana/grafana-frontend-navigation]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-11-17",
+      "created": "2026-11-17"
+    },
+    {
+      "key": "grafana.meticulousAIMode",
+      "description": "Controls the Meticulous AI session recorder. One of \"off\", \"on-prod-env\" (recorder enabled, production-environment behaviour), or \"on-dev-env\" (recorder enabled, high-volume/development behaviour). [experimental, owner @grafana/dataviz-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-05-21",
+      "created": "2026-05-21"
+    },
+    {
+      "key": "grafana.mobileEditDeprecation",
+      "description": "Disables dashboard edit mode (manual and assistant-driven) on mobile/small-screen viewports [preview, owner @grafana/dashboards-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-10-21",
+      "created": "2026-10-21"
+    },
+    {
+      "key": "grafana.mtFallback",
+      "description": "Enables multi-tenant fallback behavior [experimental, owner @grafana/grafana-frontend-platform]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-09-16",
+      "created": "2026-09-16"
+    },
+    {
+      "key": "grafana.multiTenantHomepage",
+      "description": "Hides homepage sections whose only backend is a legacy /api endpoint (firing alerts, IRM incidents and on-call, plugin offers) and skips the legacy datasource health probe, for multi-tenant stacks that do not serve /api [experimental, owner @grafana/grafana-frontend-navigation]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-10-27",
+      "created": "2026-10-27"
+    },
+    {
+      "key": "grafana.multiTenantNavTree",
+      "description": "Builds the navigation tree client-side instead of reading it from /bootdata [experimental, owner @grafana/grafana-frontend-navigation]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-07-15",
+      "created": "2026-07-15"
+    },
+    {
+      "key": "grafana.multiTenantUserPermissions",
+      "description": "Read the current user's permissions from the IAM app platform API instead of /api/access-control/user/actions [experimental, owner @grafana/identity-access-team]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-09-07",
+      "created": "2026-09-07"
+    },
+    {
+      "key": "grafana.navigationAdminSubNav",
+      "description": "Shows Administration as a single row in the mega menu, with its destinations in the section nav [experimental, owner @grafana/grafana-frontend-navigation]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-10-28",
+      "created": "2026-10-28"
+    },
+    {
+      "key": "grafana.navigationInfoArchRefresh",
+      "description": "Enables the refreshed information architecture for Grafana's navigation [experimental, owner @grafana/grafana-frontend-navigation]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-10-14",
+      "created": "2026-10-14"
+    },
+    {
+      "key": "grafana.newPanelQueryErrorsUI",
+      "description": "Enables a new UI for query errors and notices [GA, owner @grafana/dashboards-squad]",
+      "on": true,
+      "rollout_percent": 100,
+      "served_value": true,
+      "last_changed": "2026-06-19",
+      "created": "2026-06-19"
+    },
+    {
+      "key": "grafana.newTextPanel",
+      "description": "Enables the new text panel [preview, owner @grafana/dataviz-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-07-20",
+      "created": "2026-07-20"
+    },
+    {
+      "key": "grafana.ofrepRootUrl",
+      "description": "Controls whether the frontend OFREP client and the OpenFeature provider config use the root /ofrep/v1 route instead of the namespaced route [experimental, owner @grafana/grafana-backend-services-squad, marked for deletion 2026-10-22]",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-10-22",
+      "created": "2026-08-07"
+    },
+    {
+      "key": "grafana.onDemandDiagnostics",
+      "description": "Adds a 'Download diagnostics' action that bundles diagnostic artifacts such as HTTP traffic (HAR), server log, dashboard and panel JSONs, and more [experimental, owner @grafana/data-sources]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-07-03",
+      "created": "2026-07-03"
+    },
+    {
+      "key": "grafana.otelLogDetails",
+      "description": "Enables a new version of log details optimized for displaying OTel logs [experimental, owner @grafana/observability-logs]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-10-07",
+      "created": "2026-10-07"
+    },
+    {
+      "key": "grafana.panelActionsPopover",
+      "description": "Replaces the dashboard panel menu button and hover widget with a panel actions popover in view and edit mode [experimental, owner @grafana/dashboards-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-10-20",
+      "created": "2026-10-20"
+    },
+    {
+      "key": "grafana.panelEditNextFeedbackEvent",
+      "description": "Enables firing an event for PanelEditNext feedback that triggers an in-house survey [experimental, owner @grafana/grafana-dashboards-edit]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-05-28",
+      "created": "2026-05-28"
+    },
+    {
+      "key": "grafana.panelOptionInterpolation",
+      "description": "Enables setting panel field config options from dashboard variable expressions on v2 dashboards [experimental, owner @grafana/dashboards-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-10-21",
+      "created": "2026-10-21"
+    },
+    {
+      "key": "grafana.panelPluginTransformations",
+      "description": "Let panel plugins register system transformations [experimental, owner @grafana/dataviz-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-08-18",
+      "created": "2026-08-18"
+    },
+    {
+      "key": "grafana.panelQuickEdits",
+      "description": "Adds quick edits for a panel's most-changed options to the panel edit popover in dashboard edit mode [experimental, owner @grafana/dashboards-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-11-19",
+      "created": "2026-11-19"
+    },
+    {
+      "key": "grafana.pluginExtensionReactElementProps",
+      "description": "Pass React elements in plugin extension props by reference [experimental, owner @grafana/grafana-frontend-navigation]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-09-15",
+      "created": "2026-09-15"
+    },
+    {
+      "key": "grafana.pluginPathNesting",
+      "description": "Nest app plugin navigation items in the mega menu based on their URL path hierarchy [experimental, owner @grafana/grafana-frontend-navigation]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-08-12",
+      "created": "2026-08-12"
+    },
+    {
+      "key": "grafana.preserveDashboardLoginTabTitle",
+      "description": "Preserves dashboard names in login tab titles when grafana.preserveLoginTabTitle is enabled [experimental, owner @grafana/grafana-frontend-navigation]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-10-19",
+      "created": "2026-10-19"
+    },
+    {
+      "key": "grafana.preserveLoginTabTitle",
+      "description": "Preserves the navigation section label in the browser tab title after session expiry [experimental, owner @grafana/grafana-frontend-navigation]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-10-05",
+      "created": "2026-10-05"
+    },
+    {
+      "key": "grafana.publishLegacySQLEvents",
+      "description": "Publish watch events when values are saved to legacy SQL tables [experimental, owner @grafana/grafana-app-platform-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-10-07",
+      "created": "2026-10-07"
+    },
+    {
+      "key": "grafana.queryVarEditorRedesign",
+      "description": "Enables a redesigned query variable editor with split-pane preview and a spreadsheet for managing static options [GA, owner @grafana/dashboards-squad, marked for deletion 2026-11-11]",
+      "on": true,
+      "rollout_percent": 100,
+      "served_value": true,
+      "last_changed": "2026-11-11",
+      "created": "2026-07-13"
+    },
+    {
+      "key": "grafana.recordedQueriesDisableCreate",
+      "description": "Disables creating new recorded queries while preserving access to existing queries [preview, owner @grafana/grafana-datasources-core-services]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-10-16",
+      "created": "2026-10-16"
+    },
+    {
+      "key": "grafana.responsiveTimePickerTabs",
+      "description": "Enable tabs and an inline calendar in the compact time range picker [experimental, owner @grafana/grafana-frontend-navigation]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-11-19",
+      "created": "2026-11-19"
+    },
+    {
+      "key": "grafana.restrictWatchToServiceIdentities",
+      "description": "Restrict API watches to service accounts, service identities, and privileged loopback clients [experimental, owner @grafana/grafana-search-and-storage]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-10-26",
+      "created": "2026-10-26"
+    },
+    {
+      "key": "grafana.rspackBuild",
+      "description": "Switches the backend to load frontend assets built with rspack instead of webpack [experimental, owner @grafana/grafana-frontend-platform, marked for deletion 2026-10-09]",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-10-09",
+      "created": "2026-08-10"
+    },
+    {
+      "key": "grafana.savedDashboardViews",
+      "description": "Enables Saved Dashboard Views: per-dashboard saved variable, filter and time range state [experimental, owner @grafana/sharing-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-10-22",
+      "created": "2026-10-22"
+    },
+    {
+      "key": "grafana.savedQueriesPage",
+      "description": "Enables the dedicated Saved queries page and its navigation entry [experimental, owner @grafana/sharing-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-07-15",
+      "created": "2026-07-15"
+    },
+    {
+      "key": "grafana.savedQueriesSearch",
+      "description": "Enables unified search for saved queries [experimental, owner @grafana/sharing-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-09-25",
+      "created": "2026-09-25"
+    },
+    {
+      "key": "grafana.scenesFlickeringFix",
+      "description": "Prevents flickering in dashboards [GA, owner @grafana/dashboards-squad]",
+      "on": true,
+      "rollout_percent": 100,
+      "served_value": true,
+      "last_changed": "2026-05-06",
+      "created": "2026-05-06"
+    },
+    {
+      "key": "grafana.scopesDashboardsMegaMenu",
+      "description": "Renders the scopes-suggested dashboards tree inside the navigation mega menu instead of the standalone docked drawer [experimental, owner @grafana/grafana-operator-experience-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-10-07",
+      "created": "2026-10-07"
+    },
+    {
+      "key": "grafana.secretsReferenceValueUI",
+      "description": "Enable referencing an existing secret in an active keeper when creating a secure value [preview, owner @grafana/grafana-operator-experience-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-07-01",
+      "created": "2026-07-01"
+    },
+    {
+      "key": "grafana.smtpSettingsPage",
+      "description": "Enables the SMTP settings admin page, which edits a stack's SMTP config through the settings service [privatePreview, owner @grafana/grafana-backend-services-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-10-13",
+      "created": "2026-10-13"
+    },
+    {
+      "key": "grafana.ssoSettingsToMTSettings",
+      "description": "Enables reading and writing SSO settings through the MT-Settings service [experimental, owner @grafana/identity-access-team]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-07-13",
+      "created": "2026-07-13"
+    },
+    {
+      "key": "grafana.starredFolders",
+      "description": "Enables starring folders and a virtual Starred folders folder in the dashboards list and folder picker [experimental, owner @grafana/grafana-frontend-navigation, marked for deletion 2026-11-02]",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-11-02",
+      "created": "2026-06-24"
+    },
+    {
+      "key": "grafana.thresholdsInterpolation",
+      "description": "Enables using dashboard variables in panel threshold values [GA, owner @grafana/dashboards-squad]",
+      "on": true,
+      "rollout_percent": 100,
+      "served_value": true,
+      "last_changed": "2026-07-28",
+      "created": "2026-07-28"
+    },
+    {
+      "key": "grafana.unifiedDataSourcePicker",
+      "description": "Render the core Grafana data source picker behind the DataSourcePicker that @grafana/runtime exposes to plugins [GA, owner @grafana/grafana-datasources-core-services, marked for deletion 2026-10-26]",
+      "on": true,
+      "rollout_percent": 100,
+      "served_value": true,
+      "last_changed": "2026-10-26",
+      "created": "2026-08-11"
+    },
+    {
+      "key": "grafana.useDefaultScopesEndpoint",
+      "description": "Use the find default scope endpoint to seed the initial scope selection when none is set. [experimental, owner @grafana/grafana-operator-experience-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-07-03",
+      "created": "2026-07-03"
+    },
+    {
+      "key": "grafana.useRouterMiddleware",
+      "description": "intercept /apis/... and /openapi/v3/... requests in middleware. [experimental, owner @grafana/grafana-app-platform-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-09-10",
+      "created": "2026-09-10"
+    },
+    {
+      "key": "grafana.vectorSearchCmdk",
+      "description": "Enables semantic (vector) dashboard search in the command palette [experimental, owner @grafana/grafana-frontend-navigation, marked for deletion 2026-11-03]",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-11-03",
+      "created": "2026-07-01"
+    },
+    {
+      "key": "grafana.viewPanelPane",
+      "description": "Enables the sidebar pane with new toggles and options in panel view mode [preview, owner @grafana/dashboards-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-06-17",
+      "created": "2026-06-17"
+    },
+    {
+      "key": "grafana.visualDesignRefresh",
+      "description": "Enables the new visual design refresh for the Grafana UI [preview, owner @grafana/grafana-frontend-platform]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-06-12",
+      "created": "2026-06-12"
+    },
+    {
+      "key": "grafanaAPIServerWithExperimentalAPIs",
+      "description": "Register experimental APIs with the k8s API server, including all datasources [experimental, owner @grafana/grafana-app-platform-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2023-10-06",
+      "created": "2023-10-06"
+    },
+    {
+      "key": "grafanaAssistantInProfilesDrilldown",
+      "description": "Enables integration with Grafana Assistant in Profiles Drilldown [GA, owner @grafana/observability-traces-and-profiling]",
+      "on": true,
+      "rollout_percent": 100,
+      "served_value": true,
+      "last_changed": "2025-07-31",
+      "created": "2025-07-31"
+    },
+    {
+      "key": "grafanaManagedRecordingRules",
+      "description": "Enables Grafana-managed recording rules. [experimental, owner @grafana/alerting-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2024-04-22",
+      "created": "2024-04-22"
+    },
+    {
+      "key": "graphiteBackendMode",
+      "description": "Enables the Graphite data source full backend mode [privatePreview, owner @grafana/data-sources-plugins]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2025-07-31",
+      "created": "2025-07-31"
+    },
+    {
+      "key": "groupAttributeSync",
+      "description": "Enable the groupsync extension for managing Group Attribute Sync feature [privatePreview, owner @grafana/identity-access-team]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2024-09-09",
+      "created": "2024-09-09"
+    },
+    {
+      "key": "groupByVariable",
+      "description": "Enable groupBy variable support in scenes dashboards [experimental, owner @grafana/dashboards-squad, marked for deletion 2026-10-20]",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-10-20",
+      "created": "2024-02-14"
+    },
+    {
+      "key": "heatmapNegativeLogBuckets",
+      "description": "Render native histogram (exponential and NHCB) zero and negative heatmap buckets on a symlog y-axis [experimental, owner @grafana/dataviz-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-07-01",
+      "created": "2026-07-01"
+    },
+    {
+      "key": "iam.onlyStoreDatasourceActionSets",
+      "description": "When storing datasource resource permissions, only store action sets and not the full list of underlying permissions [experimental, owner @grafana/identity-access-team]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-06-30",
+      "created": "2026-06-30"
+    },
+    {
+      "key": "iam.useKubernetesUsersReadApi",
+      "description": "Routes read-only user requests in the frontend from /api to the /apis endpoint. Depends on kubernetesUsersReadApi [experimental, owner @grafana/identity-access-team]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-11-26",
+      "created": "2026-11-26"
+    },
+    {
+      "key": "idTokenCacheDisabled",
+      "description": "Disables the remote cache for signed ID tokens; a new token is signed on every authentication [experimental, owner @grafana/identity-access-team]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-11-03",
+      "created": "2026-11-03"
+    },
+    {
+      "key": "infinityRunQueriesInParallel",
+      "description": "Enables running Infinity queries in parallel [privatePreview, owner @grafana/data-sources-plugins]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2025-03-14",
+      "created": "2025-03-14"
+    },
+    {
+      "key": "influxDBConfigValidation",
+      "description": "Enables validation on the InfluxDB data source configuration page [experimental, owner @grafana/data-sources-plugins]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-04-09",
+      "created": "2026-04-09"
+    },
+    {
+      "key": "influxdbRunQueriesInParallel",
+      "description": "Enables running InfluxDB Influxql queries in parallel [privatePreview, owner @grafana/data-sources-plugins]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2024-02-01",
+      "created": "2024-02-01"
+    },
+    {
+      "key": "influxqlStreamingParser",
+      "description": "Enable streaming JSON parser for InfluxDB datasource InfluxQL query language [experimental, owner @grafana/data-sources-plugins]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2023-11-29",
+      "created": "2023-11-29"
+    },
+    {
+      "key": "inlineLogDetailsNoScrolls",
+      "description": "Enables an inline version of Log Details that creates no new scrolls [GA, owner @grafana/observability-logs]",
+      "on": true,
+      "rollout_percent": 100,
+      "served_value": true,
+      "last_changed": "2026-03-11",
+      "created": "2026-03-11"
+    },
+    {
+      "key": "interactiveLearning",
+      "description": "Enables the interactive learning app [preview, owner @grafana/pathfinder]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2025-10-22",
+      "created": "2025-10-22"
+    },
+    {
+      "key": "jaegerEnableGrpcEndpoint",
+      "description": "Enable querying trace data through Jaeger's gRPC endpoint (HTTP) [experimental, owner @grafana/data-sources-plugins]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2025-10-31",
+      "created": "2025-10-31"
+    },
+    {
+      "key": "jitterAlertRulesWithinGroups",
+      "description": "Distributes alert rule evaluations more evenly over time, including spreading out rules within the same group. Disables sequential evaluation if enabled. [preview, owner @grafana/alerting-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2024-01-18",
+      "created": "2024-01-18"
+    },
+    {
+      "key": "kubernetesAggregator",
+      "description": "Enable grafana's embedded kube-aggregator [experimental, owner @grafana/grafana-app-platform-squad, marked for deletion 2026-11-03]",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-11-03",
+      "created": "2024-02-12"
+    },
+    {
+      "key": "kubernetesAggregatorCapTokenAuth",
+      "description": "Enable CAP token based authentication in grafana's embedded kube-aggregator [experimental, owner @grafana/grafana-app-platform-squad, marked for deletion 2026-11-03]",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-11-03",
+      "created": "2025-05-15"
+    },
+    {
+      "key": "kubernetesAlertingHistorian",
+      "description": "Adds support for Kubernetes alerting historian APIs [GA, owner @grafana/alerting-squad, marked for deletion 2026-10-08]",
+      "on": true,
+      "rollout_percent": 100,
+      "served_value": true,
+      "last_changed": "2026-10-08",
+      "created": "2025-11-27"
+    },
+    {
+      "key": "kubernetesAuthInfoApi",
+      "description": "Enables auth info APIs in the app platform [experimental, owner @grafana/identity-access-team]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-08-20",
+      "created": "2026-08-20"
+    },
+    {
+      "key": "kubernetesAuthInfoRedirect",
+      "description": "Redirects the requests of the auth info service to the app platform APIs [experimental, owner @grafana/identity-access-team]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-08-20",
+      "created": "2026-08-20"
+    },
+    {
+      "key": "kubernetesAuthZResourcePermissionsRedirect",
+      "description": "Redirects the traffic from the legacy resource permissions endpoints to the new K8s AuthZ endpoints [experimental, owner @grafana/identity-access-team]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-02-05",
+      "created": "2026-02-05"
+    },
+    {
+      "key": "kubernetesAuthzDatasourceResourcePermissions",
+      "description": "Enables datasource resource permissions via the K8s IAM resource permission APIs [experimental, owner @grafana/identity-access-team]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-03-18",
+      "created": "2026-03-18"
+    },
+    {
+      "key": "kubernetesAuthzGlobalRolesApi",
+      "description": "Registers AuthZ Global Roles /apis endpoint [experimental, owner @grafana/identity-access-team]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-01-15",
+      "created": "2026-01-15"
+    },
+    {
+      "key": "kubernetesAuthzResourcePermissionApis",
+      "description": "Registers AuthZ resource permission /apis endpoints [experimental, owner @grafana/identity-access-team]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2025-07-31",
+      "created": "2025-07-31"
+    },
+    {
+      "key": "kubernetesAuthzRoleBindingsApi",
+      "description": "Registers AuthZ Role Bindings /apis endpoint [experimental, owner @grafana/identity-access-team]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-01-12",
+      "created": "2026-01-12"
+    },
+    {
+      "key": "kubernetesAuthzRolesAndRoleBindingsRedirect",
+      "description": "Redirects the traffic from the legacy roles and role bindings endpoints to the new K8s AuthZ endpoints [experimental, owner @grafana/identity-access-team]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-03-16",
+      "created": "2026-03-16"
+    },
+    {
+      "key": "kubernetesAuthzRolesApi",
+      "description": "Registers AuthZ Roles /apis endpoint [experimental, owner @grafana/identity-access-team]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-01-12",
+      "created": "2026-01-12"
+    },
+    {
+      "key": "kubernetesAuthzServiceAccountResourcePermissions",
+      "description": "Enables service account resource permissions via the K8s IAM resource permission APIs [experimental, owner @grafana/identity-access-team]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-05-13",
+      "created": "2026-05-13"
+    },
+    {
+      "key": "kubernetesAuthzTeamLBACRuleApi",
+      "description": "Registers AuthZ TeamLBACRule /apis endpoint [preview, owner @grafana/identity-access-team]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-01-20",
+      "created": "2026-01-20"
+    },
+    {
+      "key": "kubernetesAuthzZanzanaSync",
+      "description": "Enable sync of Zanzana authorization store on AuthZ CRD mutations [experimental, owner @grafana/identity-access-team]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2025-10-13",
+      "created": "2025-10-13"
+    },
+    {
+      "key": "kubernetesCorrelations",
+      "description": "Adds support for Kubernetes correlations [experimental, owner @grafana/dataviz-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2025-08-29",
+      "created": "2025-08-29"
+    },
+    {
+      "key": "kubernetesExternalGroupMappingsApi",
+      "description": "Enables external group mapping APIs in the app platform [experimental, owner @grafana/identity-access-team]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-02-19",
+      "created": "2026-02-19"
+    },
+    {
+      "key": "kubernetesExternalGroupMappingsRedirect",
+      "description": "Redirects the request of the external group mapping endpoints to the app platform APIs [experimental, owner @grafana/identity-access-team]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-02-19",
+      "created": "2026-02-19"
+    },
+    {
+      "key": "kubernetesFolderCascadeDelete",
+      "description": "Enable folder.grafana.app cascade deletion: opt-in non-empty delete via gracePeriodSeconds=0. Until cascade reconciliation exists, deleting a non-empty folder removes only the folder and leaves child dashboards, nested folders, and other contained resources orphaned [experimental, owner @grafana/grafana-search-and-storage]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-05-21",
+      "created": "2026-05-21"
+    },
+    {
+      "key": "kubernetesFolderCountsLegacyStorage",
+      "description": "Enable folder.grafana.app /counts joining a stack's legacy database that lives outside unified storage. Requires --database.servers to be configured for the standalone folder apiserver; only enable once that connection is verified reachable, since the apiserver fails to start otherwise [experimental, owner @grafana/grafana-search-and-storage, marked for deletion 2026-11-06]",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-11-06",
+      "created": "2026-09-11"
+    },
+    {
+      "key": "kubernetesLogsDrilldown",
+      "description": "Adds support for Kubernetes logs drilldown [experimental, owner @grafana/observability-logs]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2025-10-16",
+      "created": "2025-10-16"
+    },
+    {
+      "key": "kubernetesQueryCaching",
+      "description": "Adds support for Kubernetes querycaching [experimental, owner @grafana/grafana-operator-experience-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2025-10-20",
+      "created": "2025-10-20"
+    },
+    {
+      "key": "kubernetesReporting",
+      "description": "Add support for Kubernetes reporting new APIs [experimental, owner @grafana/grafana-operator-experience-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-07-02",
+      "created": "2026-07-02"
+    },
+    {
+      "key": "kubernetesServiceAccountTokensApi",
+      "description": "Enables service account token APIs in the app platform [experimental, owner @grafana/identity-access-team]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-03-09",
+      "created": "2026-03-09"
+    },
+    {
+      "key": "kubernetesServiceAccountsApi",
+      "description": "Enables service account APIs in the app platform [experimental, owner @grafana/identity-access-team]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-03-09",
+      "created": "2026-03-09"
+    },
+    {
+      "key": "kubernetesSsoSettingsApi",
+      "description": "Enables SSO settings APIs in the app platform [experimental, owner @grafana/identity-access-team]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-03-16",
+      "created": "2026-03-16"
+    },
+    {
+      "key": "kubernetesTeamSync",
+      "description": "Use the new APIs for syncing users to teams [experimental, owner @grafana/identity-access-team]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-02-12",
+      "created": "2026-02-12"
+    },
+    {
+      "key": "kubernetesTeamsApi",
+      "description": "Enables team APIs in the app platform [experimental, owner @grafana/identity-access-team]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-03-10",
+      "created": "2026-03-10"
+    },
+    {
+      "key": "kubernetesTeamsRedirect",
+      "description": "Redirects the request of the team endpoints to the app platform APIs [experimental, owner @grafana/identity-access-team]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-03-17",
+      "created": "2026-03-17"
+    },
+    {
+      "key": "kubernetesUsersApi",
+      "description": "Enables user APIs in the app platform [experimental, owner @grafana/identity-access-team]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-02-26",
+      "created": "2026-02-26"
+    },
+    {
+      "key": "kubernetesUsersDeterministicUID",
+      "description": "Derives a new k8s user UID from a hash of its namespace, email, and login instead of a random value [experimental, owner @grafana/identity-access-team]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-10-06",
+      "created": "2026-10-06"
+    },
+    {
+      "key": "kubernetesUsersReadApi",
+      "description": "Enables read-only user APIs in the app platform [experimental, owner @grafana/identity-access-team]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-10-08",
+      "created": "2026-10-08"
+    },
+    {
+      "key": "kubernetesUsersRedirect",
+      "description": "Redirects the requests of the user service to the app platform APIs [experimental, owner @grafana/identity-access-team]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-03-17",
+      "created": "2026-03-17"
+    },
+    {
+      "key": "kubernetesUsersRedirectNoFallback",
+      "description": "Disables legacy fallback for the user service k8s redirect; failures surface as errors instead of falling back [experimental, owner @grafana/identity-access-team]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-08-13",
+      "created": "2026-08-13"
+    },
+    {
+      "key": "libraryElementFolderUIDRepair",
+      "description": "Repairs library_element rows whose folder_uid drifted from folder_id, once per org at startup [experimental, owner @grafana/grafana-search-and-storage]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-08-13",
+      "created": "2026-08-13"
+    },
+    {
+      "key": "libraryElements.folderTreeViaSearch",
+      "description": "Build the library-elements folder tree by listing folders via the unified-storage search index (lightweight UID+parent refs) instead of a full object list, avoiding paged object-list round-trips on GET /api/library-elements. [experimental, owner @grafana/identity-access-team]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-07-28",
+      "created": "2026-07-28"
+    },
+    {
+      "key": "libraryelements.kubernetesLibraryPanels",
+      "description": "Routes library panel requests from /api to the /apis endpoint [experimental, owner @grafana/grafana-app-platform-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-07-24",
+      "created": "2026-07-24"
+    },
+    {
+      "key": "live.keepHAPrefixInCloud",
+      "description": "keep the prefix (just in case) [experimental, owner @grafana/grafana-app-platform-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-05-14",
+      "created": "2026-05-14"
+    },
+    {
+      "key": "live.runAPIServer",
+      "description": "Registers a live apiserver [experimental, owner @grafana/grafana-app-platform-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-05-14",
+      "created": "2026-05-14"
+    },
+    {
+      "key": "live.useAPIServerWebsocket",
+      "description": "Connects Grafana Live to the live.grafana.app websocket instead of /api/live/ws [experimental, owner @grafana/grafana-app-platform-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-11-23",
+      "created": "2026-11-23"
+    },
+    {
+      "key": "logQLScope",
+      "description": "In-development feature that will allow injection of labels into loki queries. [privatePreview, owner @grafana/data-sources-plugins]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2024-11-11",
+      "created": "2024-11-11"
+    },
+    {
+      "key": "logsTablePanelNG",
+      "description": "Enables the logs tableNG panel to replace existing tableRT [GA, owner @grafana/observability-logs]",
+      "on": true,
+      "rollout_percent": 100,
+      "served_value": true,
+      "last_changed": "2026-03-24",
+      "created": "2026-03-24"
+    },
+    {
+      "key": "lokiAlignedQuerySplitting",
+      "description": "Aligns query splitting chunks with UTC midnight [GA, owner @grafana/observability-logs]",
+      "on": true,
+      "rollout_percent": 100,
+      "served_value": true,
+      "last_changed": "2026-03-26",
+      "created": "2026-03-26"
+    },
+    {
+      "key": "lokiExperimentalStreaming",
+      "description": "Support new streaming approach for loki (prototype, needs special loki build) [experimental, owner @grafana/data-sources-plugins]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2023-06-19",
+      "created": "2023-06-19"
+    },
+    {
+      "key": "lokiLabelNamesQueryApi",
+      "description": "Defaults to using the Loki `/labels` API instead of `/series` [GA, owner @grafana/data-sources-plugins]",
+      "on": true,
+      "rollout_percent": 100,
+      "served_value": true,
+      "last_changed": "2024-12-13",
+      "created": "2024-12-13"
+    },
+    {
+      "key": "lokiLogsDataplane",
+      "description": "Changes logs responses from Loki to be compliant with the dataplane specification. [experimental, owner @grafana/data-sources-plugins]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2023-07-13",
+      "created": "2023-07-13"
+    },
+    {
+      "key": "lokiQueryLimitsContext",
+      "description": "Send X-Loki-Query-Limits-Context header to Loki on first split request [experimental, owner @grafana/observability-logs]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2025-11-21",
+      "created": "2025-11-21"
+    },
+    {
+      "key": "lokiQuerySplitting",
+      "description": "Split large interval queries into subqueries with smaller time intervals [GA, owner @grafana/observability-logs]",
+      "on": true,
+      "rollout_percent": 100,
+      "served_value": true,
+      "last_changed": "2023-02-09",
+      "created": "2023-02-09"
+    },
+    {
+      "key": "lokiRunQueriesInParallel",
+      "description": "Enables running Loki queries in parallel [privatePreview, owner @grafana/data-sources-plugins]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2023-09-19",
+      "created": "2023-09-19"
+    },
+    {
+      "key": "lokiShardSplitting",
+      "description": "Use stream shards to split queries into smaller subqueries [experimental, owner @grafana/observability-logs]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2024-10-23",
+      "created": "2024-10-23"
+    },
+    {
+      "key": "managedPluginsV2",
+      "description": "Enables managed plugins v2 (expanded rollout, community plugin coverage) [experimental, owner @grafana/grafana-catalog]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-02-25",
+      "created": "2026-02-25"
+    },
+    {
+      "key": "metricsFromProfiles",
+      "description": "Enables creating metrics from profiles and storing them as recording rules [privatePreview, owner @grafana/observability-traces-and-profiling]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2025-04-09",
+      "created": "2025-04-09"
+    },
+    {
+      "key": "mlExpressions",
+      "description": "Enable support for Machine Learning in server-side expressions [experimental, owner @grafana/alerting-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2023-07-13",
+      "created": "2023-07-13"
+    },
+    {
+      "key": "multiTenantTempCredentials",
+      "description": "use multi-tenant path for awsTempCredentials [experimental, owner @grafana/data-sources-plugins]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2025-04-02",
+      "created": "2025-04-02"
+    },
+    {
+      "key": "newClickhouseConfigPageDesign",
+      "description": "Enables new design for the Clickhouse data source configuration page [GA, owner @grafana/data-sources-plugins]",
+      "on": true,
+      "rollout_percent": 100,
+      "served_value": true,
+      "last_changed": "2025-07-31",
+      "created": "2025-07-31"
+    },
+    {
+      "key": "newDashboardWithFiltersAndGroupBy",
+      "description": "Enables filters and group by variables on all new dashboards. Variables are added only if default data source supports filtering. [experimental, owner @grafana/dashboards-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2024-04-04",
+      "created": "2024-04-04"
+    },
+    {
+      "key": "newInfluxDSConfigPageDesign",
+      "description": "Enables new design for the InfluxDB data source configuration page [privatePreview, owner @grafana/data-sources-plugins]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2025-06-25",
+      "created": "2025-06-25"
+    },
+    {
+      "key": "newSavedQueriesExperience",
+      "description": "Enables the new Saved queries (query library) modal experience [GA, owner @grafana/sharing-squad, marked for deletion 2026-11-02]",
+      "on": true,
+      "rollout_percent": 100,
+      "served_value": true,
+      "last_changed": "2026-11-02",
+      "created": "2026-03-16"
+    },
+    {
+      "key": "newShareReportDrawer",
+      "description": "Enables the report creation drawer in a dashboard [preview, owner @grafana/grafana-operator-experience-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2025-02-17",
+      "created": "2025-02-17"
+    },
+    {
+      "key": "oauthRequireSubClaim",
+      "description": "Require that sub claims is present in oauth tokens. [experimental, owner @grafana/identity-access-team]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2024-03-25",
+      "created": "2024-03-25"
+    },
+    {
+      "key": "onlyStoreActionSets",
+      "description": "When storing dashboard and folder resource permissions, only store action sets and not the full list of underlying permission [GA, owner @grafana/identity-access-team]",
+      "on": true,
+      "rollout_percent": 100,
+      "served_value": true,
+      "last_changed": "2025-10-20",
+      "created": "2025-10-20"
+    },
+    {
+      "key": "onlyStoreServiceAccountActionSets",
+      "description": "When storing service account resource permissions, only store action sets and not the full list of underlying permissions [experimental, owner @grafana/identity-access-team]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-04-16",
+      "created": "2026-04-16"
+    },
+    {
+      "key": "otelLogsFormatting",
+      "description": "Applies OTel formatting templates to displayed logs [GA, owner @grafana/observability-logs]",
+      "on": true,
+      "rollout_percent": 100,
+      "served_value": true,
+      "last_changed": "2025-07-16",
+      "created": "2025-07-16"
+    },
+    {
+      "key": "panelTimeSettings",
+      "description": "Enables a new panel time settings drawer [GA, owner @grafana/dashboards-squad, marked for deletion 2026-10-28]",
+      "on": true,
+      "rollout_percent": 100,
+      "served_value": true,
+      "last_changed": "2026-10-28",
+      "created": "2025-10-29"
+    },
+    {
+      "key": "panelTitleSearch",
+      "description": "Search for dashboards using panel title [preview, owner @grafana/grafana-search-and-storage]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2022-02-15",
+      "created": "2022-02-15"
+    },
+    {
+      "key": "paneledit.buttonLabels",
+      "description": "Shows text labels on the add and stacked view buttons in PanelEditNext [experimental, owner @grafana/grafana-dashboards-edit]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-08-05",
+      "created": "2026-08-05"
+    },
+    {
+      "key": "pdfTables",
+      "description": "Enables generating table data as PDF in reporting [preview, owner @grafana/grafana-operator-experience-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2023-11-06",
+      "created": "2023-11-06"
+    },
+    {
+      "key": "perPanelNonApplicableDrilldowns",
+      "description": "Enables viewing non-applicable drilldowns on a panel level [experimental, owner @grafana/dashboards-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2025-11-21",
+      "created": "2025-11-21"
+    },
+    {
+      "key": "pieChartGradientColorScheme",
+      "description": "Enable gradient color scheme option for the pie chart panel [experimental, owner @grafana/dataviz-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-03-30",
+      "created": "2026-03-30"
+    },
+    {
+      "key": "playlistsRBAC",
+      "description": "Enables RBAC for playlists [GA, owner @grafana/sharing-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-03-19",
+      "created": "2026-03-19"
+    },
+    {
+      "key": "pluginInsights",
+      "description": "Show insights for plugins in the plugin details page [experimental, owner @grafana/grafana-catalog]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2025-12-16",
+      "created": "2025-12-16"
+    },
+    {
+      "key": "pluginInstallAPISync",
+      "description": "Enable syncing plugin installations to the installs API [experimental, owner @grafana/grafana-catalog]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2025-10-24",
+      "created": "2025-10-24"
+    },
+    {
+      "key": "pluginProxyPreserveTrailingSlash",
+      "description": "Preserve plugin proxy trailing slash. [GA, owner @grafana/grafana-catalog]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2024-06-05",
+      "created": "2024-06-05"
+    },
+    {
+      "key": "pluginStoreServiceLoading",
+      "description": "Load plugins on store service startup instead of wire provider, and call RegisterFixedRoles after all plugins are loaded [experimental, owner @grafana/grafana-catalog]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2025-10-17",
+      "created": "2025-10-17"
+    },
+    {
+      "key": "plugins.disableMTPluginsFallback",
+      "description": "Disables the ST fallback for multi-tenant plugin api calls [experimental, owner @grafana/grafana-frontend-platform]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-11-11",
+      "created": "2026-11-11"
+    },
+    {
+      "key": "plugins.initDataSourcesAsync",
+      "description": "Initializes data source instance settings asynchronously from the API instead of synchronously from boot data [experimental, owner @grafana/grafana-catalog]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-05-27",
+      "created": "2026-05-27"
+    },
+    {
+      "key": "plugins.marketplaceLicensing",
+      "description": "Enables marketplace plugin licensing [experimental, owner @grafana/grafana-catalog]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-05-07",
+      "created": "2026-05-07"
+    },
+    {
+      "key": "plugins.useMTPluginInstall",
+      "description": "Installs, updates and uninstalls plugins through the plugins API only, and falls back to the legacy API if that call fails [experimental, owner @grafana/grafana-catalog]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-11-23",
+      "created": "2026-11-23"
+    },
+    {
+      "key": "plugins.useMTPluginSettings",
+      "description": "Enables plugins setting from new apis [experimental, owner @grafana/grafana-frontend-platform]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-05-08",
+      "created": "2026-05-08"
+    },
+    {
+      "key": "plugins.useMTPlugins",
+      "description": "Enables plugins decoupling from bootdata [GA, owner @grafana/grafana-catalog]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-05-08",
+      "created": "2026-05-08"
+    },
+    {
+      "key": "pluginsAutoUpdate",
+      "description": "Enables auto-updating of users installed plugins [experimental, owner @grafana/grafana-catalog]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2025-04-16",
+      "created": "2025-04-16"
+    },
+    {
+      "key": "pluginsForceTls13",
+      "description": "Forces the plugin HTTP client to use TLS 1.3 - if the plugin is using the SDK client [experimental, owner @grafana/data-sources-plugins]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-08-10",
+      "created": "2026-08-10"
+    },
+    {
+      "key": "pluginsSriChecks",
+      "description": "Enables SRI checks for plugin assets [GA, owner @grafana/grafana-catalog, marked for deletion 2026-10-07]",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-10-07",
+      "created": "2024-10-04"
+    },
+    {
+      "key": "preferLibraryPanelTitle",
+      "description": "Prefer library panel title over viz panel title. [privatePreview, owner @grafana/dashboards-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2025-06-17",
+      "created": "2025-06-17"
+    },
+    {
+      "key": "preserveDashboardStateWhenNavigating",
+      "description": "Enables possibility to preserve dashboard variables and time range when navigating between dashboards [experimental, owner @grafana/dashboards-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2024-05-27",
+      "created": "2024-05-27"
+    },
+    {
+      "key": "profilesExemplars",
+      "description": "Enables profiles exemplars support in profiles drilldown [GA, owner @grafana/observability-traces-and-profiling, marked for deletion 2026-09-24]",
+      "on": true,
+      "rollout_percent": 100,
+      "served_value": true,
+      "last_changed": "2026-09-24",
+      "created": "2026-01-07"
+    },
+    {
+      "key": "profilesHeatmap",
+      "description": "Enables heatmap visualization support for Pyroscope profiles [GA, owner @grafana/observability-traces-and-profiling]",
+      "on": true,
+      "rollout_percent": 100,
+      "served_value": true,
+      "last_changed": "2026-04-16",
+      "created": "2026-04-16"
+    },
+    {
+      "key": "prometheusAzureOverrideAudience",
+      "description": "Deprecated. Allow override default AAD audience for Azure Prometheus endpoint. Enabled by default. This feature should no longer be used and will be removed in the future. [deprecated, owner @grafana/data-sources-plugins]",
+      "on": true,
+      "rollout_percent": 100,
+      "served_value": true,
+      "last_changed": "2022-05-30",
+      "created": "2022-05-30"
+    },
+    {
+      "key": "prometheusSpecialCharsInLabelValues",
+      "description": "Adds support for quotes and special characters in label values for Prometheus queries [experimental, owner @grafana/data-sources-plugins]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2024-12-18",
+      "created": "2024-12-18"
+    },
+    {
+      "key": "prometheusTypeMigration",
+      "description": "Checks for deprecated Prometheus authentication methods (SigV4 and Azure), installs the relevant data source, and migrates the Prometheus data sources [deprecated, owner @grafana/data-sources-plugins]",
+      "on": true,
+      "rollout_percent": 100,
+      "served_value": true,
+      "last_changed": "2025-07-31",
+      "created": "2025-07-31"
+    },
+    {
+      "key": "provisioning.gitConventions",
+      "description": "Enable configurable commit message, branch name, and pull request title conventions for Git Sync [preview, owner @grafana/grafana-app-platform-squad, marked for deletion 2026-10-08]",
+      "on": true,
+      "rollout_percent": 100,
+      "served_value": true,
+      "last_changed": "2026-10-08",
+      "created": "2026-06-09"
+    },
+    {
+      "key": "provisioning.performance",
+      "description": "Enables the synthetic 'test' provisioning job type for load and performance testing of the job queue and controllers [experimental, owner @grafana/grafana-app-platform-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-07-16",
+      "created": "2026-07-16"
+    },
+    {
+      "key": "provisioning.readmes",
+      "description": "Render the README.md of a Git Sync provisioned folder inline below its dashboards list [preview, owner @grafana/grafana-app-platform-squad, marked for deletion 2026-10-08]",
+      "on": true,
+      "rollout_percent": 100,
+      "served_value": true,
+      "last_changed": "2026-10-08",
+      "created": "2026-05-08"
+    },
+    {
+      "key": "provisioning.userAttribution",
+      "description": "Author Git Sync commits as the acting Grafana user [preview, owner @grafana/grafana-app-platform-squad, marked for deletion 2026-10-12]",
+      "on": true,
+      "rollout_percent": 100,
+      "served_value": true,
+      "last_changed": "2026-10-12",
+      "created": "2026-07-10"
+    },
+    {
+      "key": "provisioningExport",
+      "description": "Enable export functionality for provisioned resources [experimental, owner @grafana/grafana-app-platform-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-02-23",
+      "created": "2026-02-23"
+    },
+    {
+      "key": "provisioningFolderMetadata",
+      "description": "Allow setting folder metadata for provisioned folders [GA, owner @grafana/grafana-app-platform-squad, marked for deletion 2026-10-12]",
+      "on": true,
+      "rollout_percent": 100,
+      "served_value": true,
+      "last_changed": "2026-10-12",
+      "created": "2026-02-23"
+    },
+    {
+      "key": "publicDashboardsEmailSharing",
+      "description": "Enables public dashboard sharing to be restricted to only allowed emails [preview, owner @grafana/grafana-operator-experience-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2023-01-03",
+      "created": "2023-01-03"
+    },
+    {
+      "key": "pyroscopeUTF8LabelNames",
+      "description": "Enables support for UTF-8 label names in Pyroscope label selectors [preview, owner @grafana/observability-traces-and-profiling]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-05-08",
+      "created": "2026-05-08"
+    },
+    {
+      "key": "queryEditorNext",
+      "description": "Enables next generation query editor experience [GA, owner @grafana/grafana-dashboards-edit]",
+      "on": true,
+      "rollout_percent": 100,
+      "served_value": true,
+      "last_changed": "2026-01-23",
+      "created": "2026-01-23"
+    },
+    {
+      "key": "queryFetchConfigFromSettingsService",
+      "description": "Enables the query service to fetch the configuration from the settings service [experimental, owner @grafana/grafana-datasources-core-services, marked for deletion 2026-09-17]",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-09-17",
+      "created": "2026-03-26"
+    },
+    {
+      "key": "queryHistory.localOnly",
+      "description": "Store query history in browser IndexedDB instead of server-side [experimental, owner @grafana/sharing-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-05-29",
+      "created": "2026-05-29"
+    },
+    {
+      "key": "queryHistory.recentQueriesUI",
+      "description": "Replace the Query History drawer with a new Recent Queries modal UI [experimental, owner @grafana/sharing-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-05-29",
+      "created": "2026-05-29"
+    },
+    {
+      "key": "queryLibrary",
+      "description": "Enables Saved queries (query library) feature [GA, owner @grafana/sharing-squad, marked for deletion 2026-10-26]",
+      "on": true,
+      "rollout_percent": 100,
+      "served_value": true,
+      "last_changed": "2026-10-26",
+      "created": "2022-10-07"
+    },
+    {
+      "key": "queryService",
+      "description": "Register /apis/query.grafana.app/ -- will eventually replace /api/ds/query [experimental, owner @grafana/grafana-datasources-core-services]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2024-04-19",
+      "created": "2024-04-19"
+    },
+    {
+      "key": "queryServiceFromUI",
+      "description": "Routes requests to the new query service [experimental, owner @grafana/grafana-datasources-core-services, marked for deletion 2026-10-12]",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-10-12",
+      "created": "2024-04-19"
+    },
+    {
+      "key": "queryServiceRewrite",
+      "description": "Rewrite requests targeting /ds/query to the query service [experimental, owner @grafana/grafana-datasources-core-services]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2024-04-19",
+      "created": "2024-04-19"
+    },
+    {
+      "key": "queryServiceWithConnections",
+      "description": "Adds datasource connections to the query service [experimental, owner @grafana/grafana-datasources-core-services]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2025-08-28",
+      "created": "2025-08-28"
+    },
+    {
+      "key": "queryWithAssistant",
+      "description": "Enables the Query with Assistant button in the query editor [experimental, owner @grafana/data-sources-plugins]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-01-19",
+      "created": "2026-01-19"
+    },
+    {
+      "key": "querycaching.enableConnectionsClient",
+      "description": "Use connections client instead of storage to resolve datasource plugin ID in query caching [experimental, owner @grafana/grafana-operator-experience-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-04-13",
+      "created": "2026-04-13"
+    },
+    {
+      "key": "querycaching.redirectToK8SApi",
+      "description": "Redirect caching service cache config reads from legacy storage to K8s API [experimental, owner @grafana/grafana-operator-experience-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-04-10",
+      "created": "2026-04-10"
+    },
+    {
+      "key": "querycaching.useInQueryService",
+      "description": "Enables the query service to do query caching [experimental, owner @grafana/grafana-operator-experience-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-04-20",
+      "created": "2026-04-20"
+    },
+    {
+      "key": "queryeditor.coauthoringUi",
+      "description": "Enables AI-assisted coauthoring in code query editors [experimental, owner @grafana/grafana-dashboards-edit]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-08-27",
+      "created": "2026-08-27"
+    },
+    {
+      "key": "rawPrometheus.tableNg",
+      "description": "Renders the raw Prometheus query results table using TableNG instead of the legacy Table [GA, owner @grafana/data-sources-plugins]",
+      "on": true,
+      "rollout_percent": 100,
+      "served_value": true,
+      "last_changed": "2026-08-13",
+      "created": "2026-08-13"
+    },
+    {
+      "key": "react19",
+      "description": "Whether to use the new React 19 runtime [GA, owner @grafana/grafana-frontend-platform, marked for deletion 2026-09-23]",
+      "on": true,
+      "rollout_percent": 100,
+      "served_value": true,
+      "last_changed": "2026-09-23",
+      "created": "2026-02-18"
+    },
+    {
+      "key": "recentlyViewedDashboards",
+      "description": "Enables recently viewed dashboards section in the browsing dashboard page [experimental, owner @grafana/grafana-frontend-navigation]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2025-12-10",
+      "created": "2025-12-10"
+    },
+    {
+      "key": "recordedQueriesDisableCreate",
+      "description": "Disables creating new recorded queries while preserving access to existing queries [experimental, owner @grafana/grafana-datasources-core-services, marked for deletion 2026-10-16]",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-10-16",
+      "created": "2026-10-08"
+    },
+    {
+      "key": "refreshTokenRequired",
+      "description": "Require that refresh tokens are present in oauth tokens. [experimental, owner @grafana/identity-access-team]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2025-11-19",
+      "created": "2025-11-19"
+    },
+    {
+      "key": "reloadDashboardsOnParamsChange",
+      "description": "Enables reload of dashboards on scopes, time range and variables changes [experimental, owner @grafana/dashboards-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2024-10-25",
+      "created": "2024-10-25"
+    },
+    {
+      "key": "rememberUserOrgForSso",
+      "description": "Remember the last viewed organization for users using SSO [GA, owner @grafana/identity-access-team]",
+      "on": true,
+      "rollout_percent": 100,
+      "served_value": true,
+      "last_changed": "2026-02-25",
+      "created": "2026-02-25"
+    },
+    {
+      "key": "renderAuthJWT",
+      "description": "Uses JWT-based auth for rendering instead of relying on remote cache [GA, owner @grafana/grafana-operator-experience-squad]",
+      "on": true,
+      "rollout_percent": 100,
+      "served_value": true,
+      "last_changed": "2023-04-03",
+      "created": "2023-04-03"
+    },
+    {
+      "key": "reportRenderBinding",
+      "description": "Enables render binding support for report rendering [experimental, owner @grafana/grafana-operator-experience-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-03-06",
+      "created": "2026-03-06"
+    },
+    {
+      "key": "reporting.anyPageReporting",
+      "description": "Enables reporting for any page in Grafana [experimental, owner @grafana/sharing-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-04-20",
+      "created": "2026-04-20"
+    },
+    {
+      "key": "reporting.legacyServiceUsesK8SClient",
+      "description": "Redirect legacy report service to use the Kubernetes client wrapper [experimental, owner @grafana/grafana-operator-experience-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-09-17",
+      "created": "2026-09-17"
+    },
+    {
+      "key": "reporting.legacySettingServiceUsesK8SClient",
+      "description": "Redirect legacy report setting service to use the Kubernetes client wrapper [experimental, owner @grafana/grafana-operator-experience-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-10-02",
+      "created": "2026-10-02"
+    },
+    {
+      "key": "reporting.pdfTablesFrontend",
+      "description": "Enables frontend-rendered table appendix pages in PDF reports [experimental, owner @grafana/grafana-operator-experience-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-04-22",
+      "created": "2026-04-22"
+    },
+    {
+      "key": "reporting.redirectReportSettingsToK8SApi",
+      "description": "Redirect legacy report settings API endpoints to the Kubernetes reporting API [experimental, owner @grafana/grafana-operator-experience-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-09-08",
+      "created": "2026-09-08"
+    },
+    {
+      "key": "reporting.redirectReportsToK8SApi",
+      "description": "Redirect legacy report CRUD API endpoints to the Kubernetes reporting API [experimental, owner @grafana/grafana-operator-experience-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-07-28",
+      "created": "2026-07-28"
+    },
+    {
+      "key": "reporting.removeLogoUrlField",
+      "description": "Removes the URL option for report and email logo fields in reporting settings, leaving image upload as the only option [experimental, owner @grafana/grafana-operator-experience-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-10-22",
+      "created": "2026-10-22"
+    },
+    {
+      "key": "reporting.sunsetLogoUrlField",
+      "description": "Removes the URL option for report and email logo fields in reporting settings, leaving image upload as the only option [experimental, owner @grafana/grafana-operator-experience-squad, marked for deletion 2026-10-22]",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-10-22",
+      "created": "2026-10-22"
+    },
+    {
+      "key": "reportingFooterSettings",
+      "description": "Enables the configurable footer settings for PDF reports [GA, owner @grafana/grafana-operator-experience-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-04-03",
+      "created": "2026-04-03"
+    },
+    {
+      "key": "reportingHeaderSettings",
+      "description": "Enables configuration of PDF report settings [GA, owner @grafana/grafana-operator-experience-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-03-25",
+      "created": "2026-03-25"
+    },
+    {
+      "key": "reportingV2Layouts",
+      "description": "Enable v2 dashboard layout support in reports (auto-grid, tabs, rows) [experimental, owner @grafana/grafana-operator-experience-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-02-16",
+      "created": "2026-02-16"
+    },
+    {
+      "key": "resourcePermissionsBulkUserValidation",
+      "description": "Resolves and validates users in bulk when setting permissions for many users at once, such as SCIM team membership sync [experimental, owner @grafana/identity-access-team]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-11-26",
+      "created": "2026-11-26"
+    },
+    {
+      "key": "resourcePermissionsBulkUserWrites",
+      "description": "Writes managed permissions and team memberships for many users in bulk instead of one user at a time, such as for SCIM team membership sync [experimental, owner @grafana/identity-access-team]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-11-25",
+      "created": "2026-11-25"
+    },
+    {
+      "key": "restrictedPluginApis",
+      "description": "Enables sharing a list of APIs with a list of plugins [GA, owner @grafana/grafana-catalog, marked for deletion 2026-10-16]",
+      "on": true,
+      "rollout_percent": 100,
+      "served_value": true,
+      "last_changed": "2026-10-16",
+      "created": "2025-07-31"
+    },
+    {
+      "key": "rolePickerDrawer",
+      "description": "Enables the new role picker drawer design [experimental, owner @grafana/identity-access-team]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2024-09-26",
+      "created": "2024-09-26"
+    },
+    {
+      "key": "router.registerCoreAPIs",
+      "description": "register the wired-in core APIs with the router [experimental, owner @grafana/grafana-app-platform-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-11-12",
+      "created": "2026-11-12"
+    },
+    {
+      "key": "saml.gosaml2Provider",
+      "description": "Use the gosaml2 library instead of the crewjam SAML library for SAML authentication [experimental, owner @grafana/identity-access-team]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-09-10",
+      "created": "2026-09-10"
+    },
+    {
+      "key": "savedQueriesRBAC",
+      "description": "Enables Saved queries (query library) RBAC permissions [GA, owner @grafana/sharing-squad, marked for deletion 2026-11-02]",
+      "on": true,
+      "rollout_percent": 100,
+      "served_value": true,
+      "last_changed": "2026-11-02",
+      "created": "2026-01-27"
+    },
+    {
+      "key": "scopeApi",
+      "description": "In-development feature flag for the scope api using the app platform. [experimental, owner @grafana/grafana-app-platform-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2024-11-27",
+      "created": "2024-11-27"
+    },
+    {
+      "key": "scopeFilters",
+      "description": "Enables the use of scope filters in Grafana [experimental, owner @grafana/grafana-operator-experience-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2024-03-05",
+      "created": "2024-03-05"
+    },
+    {
+      "key": "scopeSearchAllLevels",
+      "description": "Enable scope search to include all levels of the scope node tree [experimental, owner @grafana/grafana-operator-experience-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2025-04-14",
+      "created": "2025-04-14"
+    },
+    {
+      "key": "search.apiFieldValueResults",
+      "description": "Uses field-value results for generic resource search API requests [experimental, owner @grafana/search-and-storage, marked for deletion 2026-09-30]",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-09-30",
+      "created": "2026-09-10"
+    },
+    {
+      "key": "search.elasticsearchPilot",
+      "description": "Use the configured Elasticsearch search adapter for the pilot dashboard namespace [experimental, owner @grafana/grafana-search-and-storage]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-11-30",
+      "created": "2026-11-30"
+    },
+    {
+      "key": "search.perResourceFolderTree",
+      "description": "Allow recursive folder filters in per-resource search APIs [experimental, owner @grafana/grafana-search-and-storage]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-10-22",
+      "created": "2026-10-22"
+    },
+    {
+      "key": "secretsKeeperUI",
+      "description": "Enable the Secrets Keeper management UI for configuring external secret storage [preview, owner @grafana/grafana-operator-experience-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-02-11",
+      "created": "2026-02-11"
+    },
+    {
+      "key": "secretsManagementAppPlatformAwsKeeper",
+      "description": "Enables the creation of keepers that manage secrets stored on AWS secrets manager [preview, owner @grafana/grafana-operator-experience-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-01-06",
+      "created": "2026-01-06"
+    },
+    {
+      "key": "secretsManagementAppPlatformUI",
+      "description": "Enable the secrets management app platform UI [preview, owner @grafana/grafana-operator-experience-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2025-07-31",
+      "created": "2025-07-31"
+    },
+    {
+      "key": "smoothingTransformation",
+      "description": "Enables the ASAP smoothing transformation for time series data [experimental, owner @grafana/grafana-dashboards-edit]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-01-05",
+      "created": "2026-01-05"
+    },
+    {
+      "key": "snapshots.kubernetesSnapshots",
+      "description": "Routes snapshot requests from /api to the /apis endpoint [experimental, owner @grafana/sharing-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-08-12",
+      "created": "2026-08-12"
+    },
+    {
+      "key": "splashScreen",
+      "description": "Enables the splash screen modal for introducing new Grafana features on first session [preview, owner @grafana/grafana-frontend-platform]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-03-27",
+      "created": "2026-03-27"
+    },
+    {
+      "key": "splunk.useLegacyResultsApi",
+      "description": "Makes the Splunk data source use the deprecated REST API v1 search result endpoints instead of v2 [experimental, owner @grafana/data-sources-plugins]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-06-19",
+      "created": "2026-06-19"
+    },
+    {
+      "key": "sqlExpressions",
+      "description": "Enables SQL Expressions, which can execute SQL queries against data source results. [GA, owner @grafana/grafana-datasources-core-services]",
+      "on": true,
+      "rollout_percent": 100,
+      "served_value": true,
+      "last_changed": "2024-02-27",
+      "created": "2024-02-27"
+    },
+    {
+      "key": "sqlExpressionsCodeMirror",
+      "description": "Enables CodeMirror editor for SQL Expressions [experimental, owner @grafana/grafana-datasources-core-services]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-05-14",
+      "created": "2026-05-14"
+    },
+    {
+      "key": "sqlExpressionsColumnAutoComplete",
+      "description": "Enables column autocomplete for SQL Expressions [experimental, owner @grafana/grafana-datasources-core-services]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2025-07-23",
+      "created": "2025-07-23"
+    },
+    {
+      "key": "sseExpressionErrorIsolation",
+      "description": "Isolate expression build errors to the broken expression's refID instead of failing the entire pipeline [experimental, owner @grafana/grafana-datasources-core-services]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-04-01",
+      "created": "2026-04-01"
+    },
+    {
+      "key": "sseGroupByDatasource",
+      "description": "Send query to the same datasource in a single request when using server side expressions. The `cloudWatchBatchQueries` feature toggle should be enabled if this used with CloudWatch. [experimental, owner @grafana/grafana-datasources-core-services]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2023-09-07",
+      "created": "2023-09-07"
+    },
+    {
+      "key": "stateTimeline.nameAboveBars",
+      "description": "Enables option to position series names above bars in the state timeline panel [experimental, owner @grafana/dataviz-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-04-28",
+      "created": "2026-04-28"
+    },
+    {
+      "key": "streamingForwardTeamHeadersTempo",
+      "description": "Enables forwarding team headers from tempo for streaming requests with LBAC rules [privatePreview, owner @grafana/data-sources-plugins]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-03-27",
+      "created": "2026-03-27"
+    },
+    {
+      "key": "suggestedDashboards",
+      "description": "Displays datasource provisioned and community dashboards in dashboard empty page, only when coming from datasource configuration page [experimental, owner @grafana/sharing-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2025-11-07",
+      "created": "2025-11-07"
+    },
+    {
+      "key": "suggestedDashboardsAssistantButton",
+      "description": "Enables the 'Customize with Assistant' button on suggested dashboard cards [experimental, owner @grafana/sharing-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-03-12",
+      "created": "2026-03-12"
+    },
+    {
+      "key": "table.autoColumnWidths",
+      "description": "Sizes TableNG auto-width columns to fit their content instead of distributing evenly [experimental, owner @grafana/dataviz-squad, marked for deletion 2026-12-02]",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-12-02",
+      "created": "2026-07-29"
+    },
+    {
+      "key": "table.inspectDataTableNG",
+      "description": "Enables TableNG in the panel inspector's Data tab, replacing the legacy Table (TableRT) [GA, owner @grafana/dataviz-squad]",
+      "on": true,
+      "rollout_percent": 100,
+      "served_value": true,
+      "last_changed": "2026-08-12",
+      "created": "2026-08-12"
+    },
+    {
+      "key": "table.paginationPageSize",
+      "description": "Enables configuring a fixed page size for paginated tables instead of deriving it from the panel height [experimental, owner @grafana/dataviz-squad, marked for deletion 2026-12-02]",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-12-02",
+      "created": "2026-07-30"
+    },
+    {
+      "key": "table.refresh",
+      "description": "Enables the refreshed table experience: reworked column headers and column interactions [preview, owner @grafana/dataviz-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-08-18",
+      "created": "2026-08-18"
+    },
+    {
+      "key": "table.refreshNewFeatures",
+      "description": "Catch-all toggle for new features developed as part of the Q3 table panel refresh [experimental, owner @grafana/dataviz-squad, marked for deletion 2026-12-02]",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-12-02",
+      "created": "2026-09-14"
+    },
+    {
+      "key": "tableSharedCrosshair",
+      "description": "Enables shared crosshair in table panel [experimental, owner @grafana/dataviz-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2023-12-13",
+      "created": "2023-12-13"
+    },
+    {
+      "key": "teamHttpHeadersFromAppPlatform",
+      "description": "Use the Kubernetes TeamLBACRule API for team HTTP headers on datasource query requests [experimental, owner @grafana/identity-access-team]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-02-05",
+      "created": "2026-02-05"
+    },
+    {
+      "key": "teamHttpHeadersTempo",
+      "description": "Enables LBAC for datasources for Tempo to apply LBAC filtering of traces to the client requests for users in teams [experimental, owner @grafana/identity-access-team]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2025-05-22",
+      "created": "2025-05-22"
+    },
+    {
+      "key": "teamLBACApiReadFromAppPlatform",
+      "description": "Use the Kubernetes TeamLBACRule API for reading team LBAC rules in the legacy API server [experimental, owner @grafana/identity-access-team, marked for deletion 2026-10-19]",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-10-19",
+      "created": "2026-03-16"
+    },
+    {
+      "key": "teamLBACApiWriteFromAppPlatform",
+      "description": "Use the Kubernetes TeamLBACRule API for writing team LBAC rules in the legacy API server [experimental, owner @grafana/identity-access-team, marked for deletion 2026-10-19]",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-10-19",
+      "created": "2026-04-10"
+    },
+    {
+      "key": "teamlbac.apiNoFallback",
+      "description": "Return Team LBAC API Kubernetes errors instead of falling back to legacy datasource rules [experimental, owner @grafana/identity-access-team]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-10-23",
+      "created": "2026-10-23"
+    },
+    {
+      "key": "teamlbac.usageFromAppPlatform",
+      "description": "Collect Team LBAC usage through the IAM API instead of legacy datasource JSON [experimental, owner @grafana/identity-access-team]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-10-16",
+      "created": "2026-10-16"
+    },
+    {
+      "key": "tempoAlerting",
+      "description": "Enables creating alerts from Tempo data source [experimental, owner @grafana/data-sources-plugins]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2025-07-15",
+      "created": "2025-07-15"
+    },
+    {
+      "key": "text.newFeatures",
+      "description": "Deprecated. All features have moved to grafana.newTextPanel. Enable grafana.newTextPanel instead; this toggle has no effect. [deprecated, owner @grafana/dataviz-squad]",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-08-12",
+      "created": "2026-08-12"
+    },
+    {
+      "key": "timeComparison",
+      "description": "Enables time comparison option in supported panels [GA, owner @grafana/dataviz-squad, marked for deletion 2026-10-28]",
+      "on": true,
+      "rollout_percent": 100,
+      "served_value": true,
+      "last_changed": "2026-10-28",
+      "created": "2025-07-24"
+    },
+    {
+      "key": "timeRangeProvider",
+      "description": "Enables time pickers sync [experimental, owner @grafana/grafana-frontend-platform, marked for deletion 2026-10-07]",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-10-07",
+      "created": "2024-10-22"
+    },
+    {
+      "key": "tracesDrilldownTimeSeeker",
+      "description": "Enables the time seeker in traces drilldown [experimental, owner @grafana/observability-traces-and-profiling]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-04-01",
+      "created": "2026-04-01"
+    },
+    {
+      "key": "transformationsEmptyPlaceholder",
+      "description": "Show transformation quick-start cards in empty transformations state [preview, owner @grafana/grafana-dashboards-edit]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2025-11-17",
+      "created": "2025-11-17"
+    },
+    {
+      "key": "ttlPluginInstanceManager",
+      "description": "Enable TTL plugin instance manager [experimental, owner @grafana/grafana-catalog]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2025-11-18",
+      "created": "2025-11-18"
+    },
+    {
+      "key": "unifiedNavbars",
+      "description": "Enables unified navbars [GA, owner @grafana/grafana-frontend-navigation]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2025-04-09",
+      "created": "2025-04-09"
+    },
+    {
+      "key": "unifiedStorageClient.onBehalfOf",
+      "description": "Exchange unified storage calls on behalf of the calling user when the verified access token already carries them, instead of calling as the service [experimental, owner @grafana/identity-access-team, marked for deletion 2026-10-16]",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-10-16",
+      "created": "2026-09-28"
+    },
+    {
+      "key": "unifiedStorageClient.requireCallerIdentity",
+      "description": "Fail unified storage calls that cannot carry the calling user's identity, instead of silently downgrading them to the service identity [experimental, owner @grafana/identity-access-team, marked for deletion 2026-10-16]",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-10-16",
+      "created": "2026-09-16"
+    },
+    {
+      "key": "useKubernetesShortURLsAPI",
+      "description": "Routes short URL requests from /api to the /apis endpoint in the frontend. Depends on kubernetesShortURLs [GA, owner @grafana/sharing-squad]",
+      "on": true,
+      "rollout_percent": 100,
+      "served_value": true,
+      "last_changed": "2025-08-29",
+      "created": "2025-08-29"
+    },
+    {
+      "key": "useNewAPIsForDatasourceCRUD",
+      "description": "Use the new datasource API groups for datasource CRUD requests [experimental, owner @grafana/grafana-datasources-core-services]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-02-13",
+      "created": "2026-02-13"
+    },
+    {
+      "key": "useScopesNavigationEndpoint",
+      "description": "Use the scopes navigation endpoint instead of the dashboardbindings endpoint [preview, owner @grafana/grafana-operator-experience-squad, marked for deletion 2026-11-10]",
+      "on": true,
+      "rollout_percent": 100,
+      "served_value": true,
+      "last_changed": "2026-11-10",
+      "created": "2025-03-31"
+    },
+    {
+      "key": "useSessionStorageForRedirection",
+      "description": "Use session storage for handling the redirection after login [GA, owner @grafana/identity-access-team]",
+      "on": true,
+      "rollout_percent": 100,
+      "served_value": true,
+      "last_changed": "2024-09-23",
+      "created": "2024-09-23"
+    },
+    {
+      "key": "vizActionsAuth",
+      "description": "Allows authenticated API calls in actions [preview, owner @grafana/dataviz-squad]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2025-07-31",
+      "created": "2025-07-31"
+    },
+    {
+      "key": "zanzana",
+      "description": "Use openFGA as authorization engine. [experimental, owner @grafana/identity-access-team]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2024-06-19",
+      "created": "2024-06-19"
+    },
+    {
+      "key": "zanzanaMergeUserPermissions",
+      "description": "Merge Zanzana permissions into legacy RBAC for access-control API endpoints. [experimental, owner @grafana/identity-access-team]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2026-04-20",
+      "created": "2026-04-20"
+    },
+    {
+      "key": "zanzanaNoLegacyClient",
+      "description": "Use openFGA as main authorization engine and disable legacy RBAC clietn. [experimental, owner @grafana/identity-access-team]",
+      "on": true,
+      "rollout_percent": null,
+      "served_value": null,
+      "last_changed": "2025-10-21",
+      "created": "2025-10-21"
+    }
+  ]
+}

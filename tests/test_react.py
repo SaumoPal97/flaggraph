@@ -26,6 +26,28 @@ export const Page = () => {
 """,
     "src/component/Banner.tsx": "const Banner = () => <p>hi</p>;\nexport default Banner;\n",
     # Grafana-style: flags are properties of config.featureToggles
+    # OpenFeature-style: generated hooks and key constants (Grafana's current frontend)
+    "src/flags/keys.ts": """export const FlagKeys = { TableRefresh: 'tableRefresh', OldExport: 'export.legacy' } as const;
+export enum Toggles { Beta = 'betaPanel' }
+export const useFlagTableRefresh = (options?: any): boolean => {
+  return useFlag('tableRefresh', true, options).value;
+};
+""",
+    "src/component/Table.tsx": """import { FlagKeys, Toggles, useFlagTableRefresh } from '../flags/keys';
+
+export const Table = () => {
+    const refreshed = useFlagTableRefresh();
+    if (getFeatureFlagClient().getBooleanValue(FlagKeys.OldExport, false)) {
+        exportLegacy();
+    }
+    const beta = client.getBooleanValue(Toggles.Beta, false) && <Beta />;
+    return refreshed ? <NewTable /> : <OldTable />;
+};
+const NewTable = () => <table />;
+const OldTable = () => <table />;
+const Beta = () => <i />;
+function exportLegacy() {}
+""",
     "src/component/Nav.tsx": """import { config } from 'core/config';
 
 export const Nav = () => {
@@ -69,6 +91,15 @@ FLAGS = {
             "served_value": False,
             "last_changed": "2026-01-01",
         },
+        {"key": "tableRefresh", "on": True, "rollout_percent": 100, "served_value": True, "last_changed": "2026-01-01"},
+        {
+            "key": "export.legacy",
+            "on": False,
+            "rollout_percent": 0,
+            "served_value": False,
+            "last_changed": "2026-01-01",
+        },
+        {"key": "betaPanel", "on": False, "rollout_percent": 0, "served_value": False, "last_changed": "2026-01-01"},
     ],
 }
 
@@ -79,7 +110,9 @@ def build(tmp_path):
         (repo / rel).parent.mkdir(parents=True, exist_ok=True)
         (repo / rel).write_text(text)
     (repo / "flags.json").write_text(json.dumps(FLAGS))
-    return index(repo, tmp_path, accessors=["useUiFlag"])
+    from flaggraph.indexer import DEFAULT_ACCESSORS
+
+    return index(repo, tmp_path, accessors=[*DEFAULT_ACCESSORS, "useUiFlag"])
 
 
 def test_and_guard_and_default_import(tmp_path):
@@ -116,3 +149,12 @@ def test_flag_object_properties_destructuring_and_subscripts(tmp_path):
     assert any("early return never fires" in s["text"] for s in mega["steps"])
     sync = analysis.plan(db, "alerting.sync")
     assert "src/component/Nav.tsx::Sync" in sync["orphans"]
+
+
+def test_key_constants_enums_and_wrapper_hooks(tmp_path):
+    db = build(tmp_path)
+    table = analysis.plan(db, "tableRefresh")
+    assert "src/component/Table.tsx::OldTable" in table["orphans"]  # via the generated-style hook
+    assert any(s["kind"] == "inline_flag" and "only returns this flag" in s["text"] for s in table["steps"])
+    assert "src/component/Table.tsx::exportLegacy" in analysis.plan(db, "export.legacy")["orphans"]  # FlagKeys.X
+    assert "src/component/Table.tsx::Beta" in analysis.plan(db, "betaPanel")["orphans"]  # enum member

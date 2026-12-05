@@ -116,6 +116,9 @@ export class Indexer {
    */
   constructor(files, flags, parsers, { accessors = DEFAULT_ACCESSORS, codeowners = "", codeOnly = false, flagObjects = [] } = {}) {
     this.flagObjects = new Set(flagObjects);
+    this.keyConsts = new Map(); // "FlagKeys.NewNav" -> "newNav" (object-literal constants and enums)
+    this.wrappers = new Map(); // fn id -> [key, fallback] for functions that only return a flag read
+    this.curFile = null;
     this.input = files;
     this.flags = flags;
     this.parsers = parsers;
@@ -167,12 +170,39 @@ export class Indexer {
       this.addFn({ id: `${rel}::<module>`, name: "<module>", file: rel, start: 1, end: endLine(root),
         exported: false, node: null, params: [], bodyHash: "", isModule: true });
       for (const child of root.namedChildren) this.collectTop(rel, child, false);
+    }
+    for (const fn of this.fns.values()) { // functions whose whole body returns a flag read are accessors too
+      const expr = this.returnedExpr(fn.node);
+      const fc = expr ? this.flagCall(expr) : null;
+      if (fc) this.wrappers.set(fn.id, fc);
+    }
+    for (const { root } of this.files.values()) {
       for (const n of walk(root)) {
         if (n.type === "pair") {
           const key = field(n, "key"), value = field(n, "value");
           if (key && value && this.flagCall(value)) this.configFields.add(text(key));
         }
       }
+    }
+  }
+
+  /** The single expression a function returns: `() => x` or `{ return x; }`. */
+  returnedExpr(fnNode) {
+    const body = fnNode ? field(fnNode, "body") : null;
+    if (!body) return null;
+    if (body.type !== "statement_block") return body;
+    const stmts = body.namedChildren.filter((c) => c.type !== "comment");
+    return stmts.length === 1 && stmts[0].type === "return_statement" && stmts[0].namedChildren.length ? stmts[0].namedChildren[0] : null;
+  }
+
+  /** const FlagKeys = { NewNav: "newNav" } (optionally `as const` / `satisfies`) */
+  recordConsts(name, value) {
+    while (value && ["as_expression", "satisfies_expression", "parenthesized_expression"].includes(value.type)) value = value.namedChildren[0] || null;
+    if (!value || value.type !== "object") return;
+    for (const pr of value.namedChildren) {
+      if (pr.type !== "pair") continue;
+      const k = field(pr, "key"), v = stringValue(field(pr, "value"));
+      if (k && v !== null) this.keyConsts.set(`${name}.${stringValue(k) ?? text(k)}`, v);
     }
   }
 
@@ -204,10 +234,18 @@ export class Indexer {
       }
     } else if (n.type === "function_declaration" || n.type === "generator_function_declaration") {
       this.fnFrom(rel, text(field(n, "name")), n, exported);
+    } else if (n.type === "enum_declaration") {
+      const body = field(n, "body");
+      for (const m of body ? body.namedChildren : []) {
+        if (m.type !== "enum_assignment") continue;
+        const v = stringValue(field(m, "value"));
+        if (v !== null) this.keyConsts.set(`${text(field(n, "name"))}.${text(field(m, "name"))}`, v);
+      }
     } else if (n.type === "lexical_declaration") {
       for (const d of n.namedChildren) {
         if (d.type !== "variable_declarator") continue;
         const v = field(d, "value");
+        if (field(d, "name")) this.recordConsts(text(field(d, "name")), v);
         if (v && ["arrow_function", "function_expression", "function"].includes(v.type)) {
           this.fnFrom(rel, text(field(d, "name")), v, exported);
         } else if (v && v.type === "call_expression" && this.calleeName(v) === "lazy") {
@@ -347,20 +385,40 @@ export class Indexer {
     }
     const member = this.flagMember(n);
     if (member !== null) return [member, false];
-    return this.accessorCall(n);
+    if (n.type === "member_expression" && text(field(n, "property")) === "value") {
+      const inner = field(n, "object"); // useFlag("k", false).value
+      if (inner && inner.type === "call_expression") return this.accessorCall(inner) || this.wrapperCall(inner);
+    }
+    return this.accessorCall(n) || this.wrapperCall(n);
+  }
+
+  /** useFlagNewNav() where useFlagNewNav only returns a flag read */
+  wrapperCall(n) {
+    if (n.type !== "call_expression" || this.curFile === null || !this.wrappers.size) return null;
+    const target = this.resolveCall(this.curFile, this.calleeName(n));
+    return target ? this.wrappers.get(target) || null : null;
+  }
+
+  /** A flag key argument: "newNav", or a constant such as FlagKeys.NewNav */
+  keyValue(n) {
+    if (!n) return null;
+    let v = stringValue(n);
+    if (v === null && n.type === "member_expression") v = this.keyConsts.get(text(n)) ?? null;
+    return v;
   }
 
   accessorCall(n) {
     if (n.type !== "call_expression" || !this.accessors.has(this.calleeName(n))) return null;
     const args = field(n, "arguments");
     const a = args ? args.namedChildren : [];
-    const key = a.length ? stringValue(a[0]) : null;
+    const key = a.length ? this.keyValue(a[0]) : null;
     if (key === null) return null;
     return [key, a.length > 1 && a[1].type === "true"];
   }
 
   analyze() {
     for (const [rel, { root }] of this.files) {
+      this.curFile = rel;
       const moduleId = `${rel}::<module>`;
       for (const child of root.namedChildren) {
         if (!this.isDecl(child)) this.scan(rel, moduleId, child, new Map(), new Map(), []);
@@ -573,10 +631,11 @@ export class Indexer {
       }
     }
     if (t === "call_expression") {
-      const fc = this.accessorCall(n);
+      const fc = this.accessorCall(n) || this.wrapperCall(n);
       if (fc) {
         if (!this.seenFlags.has(fc[0])) this.seenFlags.set(fc[0], fc[1]);
-        this.rel("READS_FLAG", fnId, `flag:${fc[0]}`, { line: line(n), expr: text(n).slice(0, 120), fallback: fc[1], arms: [...arms] });
+        this.rel("READS_FLAG", fnId, `flag:${fc[0]}`, { line: line(n), expr: text(n).slice(0, 120), fallback: fc[1], arms: [...arms],
+          wrapper: this.wrappers.has(fnId) });
       } else {
         const callee = this.resolveCall(file, this.calleeName(n));
         const argsN = field(n, "arguments");
