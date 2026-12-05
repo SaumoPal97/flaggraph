@@ -10,6 +10,10 @@ export const EXAMPLES = {
     label: "acme-shop (demo)", file: "data/acme-shop.json",
     note: null,
   },
+  grafana: {
+    label: "Grafana frontend (real flag state)", file: "data/grafana.json",
+    note: 'A snapshot of <a href="https://github.com/grafana/grafana" target="_blank" rel="noopener">Grafana</a>\'s frontend (9,779 files) with Grafana\'s own published toggle registry: GA toggles on by default and toggles Grafana has marked for deletion. Plans were computed by the CLI on the full graph; this page holds the part around the flags. <a href="https://github.com/SaumoPal97/flaggraph/tree/main/examples/grafana" target="_blank" rel="noopener">Method and checks</a>.',
+  },
   unleash: {
     label: "Unleash frontend (what-if)", file: "data/unleash.json",
     note: 'A snapshot of <a href="https://github.com/Unleash/unleash" target="_blank" rel="noopener">Unleash</a>\'s frontend (4,877 files). Each flag is assumed retired at its open-source default; plans are computed live in this tab. <a href="https://github.com/SaumoPal97/flaggraph/tree/main/examples/unleash" target="_blank" rel="noopener">How it was built</a>.',
@@ -49,8 +53,9 @@ export async function loadExample(id) {
   S.flags = data.flags || flagOverview(store.q);
   S.stale = data.stale || staleReport(store.q);
   S.plans = new Map();
+  S.exportedPlans = data.scope === "relevant" ? data.plans || null : null;
   S.ws = {
-    id: EXAMPLES[id] ? id : "acme-shop", kind: "example", label: ex.label, note: ex.note, generated_at: data.generated_at,
+    id: EXAMPLES[id] ? id : "acme-shop", kind: "example", label: ex.label, note: ex.note, generated_at: data.generated_at, scope: data.scope,
     totals: data.totals, flagSource: data.flags?.some((f) => f.status !== "unknown") ? "export" : "code-only",
     timings: { write, analyse: performance.now() - t0 },
   };
@@ -66,6 +71,7 @@ export function activateAnalysis(session, result) {
   S.flags = result.flags;
   S.stale = result.stale;
   S.plans = new Map();
+  S.exportedPlans = null;
   const totals = {
     files: session.files.length,
     functions: result.store.q("MATCH (f:Function) WHERE NOT f.is_module RETURN count(f) AS n")[0].n,

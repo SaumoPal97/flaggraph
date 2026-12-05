@@ -80,15 +80,20 @@ No flag-service export? Delete `flags.json` (or never write one) and FlagGraph w
 
 ## Real-world run: the Unleash frontend
 
-[Unleash](https://github.com/Unleash/unleash)'s own web UI reads its feature flags with `useUiFlag('…')`: 4,877 TypeScript files with React components, hooks, lazy-loaded modules and path aliases. FlagGraph indexes it in about **5 seconds**. In a what-if run (each flag retired at its open-source default), the plans were checked line by line against the source; for example, finishing the `singlePageStrategyForm` rollout (`--assume true`) deletes the legacy form path, 879 lines across 26 files, correctly telling apart two different components that are both called `FeatureStrategySegment`. Details, numbers and how to reproduce: [`examples/unleash`](examples/unleash/).
+[Unleash](https://github.com/Unleash/unleash)'s own web UI reads its feature flags with `useUiFlag('…')`: 4,877 TypeScript files with React components, hooks, lazy-loaded modules and path aliases. FlagGraph indexes it in about **5 seconds**. In a what-if run (each flag retired at its open-source default), the plans were checked line by line against the source; for example, finishing the `singlePageStrategyForm` rollout (`--assume true`) deletes the legacy form path, 883 lines across 26 files, correctly telling apart two different components that are both called `FeatureStrategySegment`. Details, numbers and how to reproduce: [`examples/unleash`](examples/unleash/).
+
+## Real-world run: Grafana, with real flag state
+
+[Grafana](https://github.com/grafana/grafana) publishes its toggle registry (stage, default, owner, deletion date) in the repo, so here "stale" is not a guess. Of its toggles that are GA and on by default (or deprecated), **30 are still checked in the frontend; removing them deletes 876 lines**, owned by 13 teams. The largest, `dashboardNewLayouts`, leaves 781 dead lines across 51 files, including the 470-line legacy dashboard toolbar, verified against the source. Supporting Grafana added flag objects (`config.featureToggles.x`), key constants (`FlagKeys.X`) and wrapper functions (`isDashboardNewLayoutsEnabled()`). Method, numbers and spot checks: [`examples/grafana`](examples/grafana/). It is also a workspace in the [web app](https://saumopal97.github.io/flaggraph/?ws=grafana).
 
 ## Works with your flag tool
 
-**Reading flags in code.** Calls of the form `name("flag-key", fallback?)` are recognised for the common SDKs out of the box: Unleash (`isEnabled`, `useFlag`), LaunchDarkly (`boolVariation`, `variation`), GrowthBook (`isOn`, `useFeatureIsOn`), PostHog (`isFeatureEnabled`, `useFeatureFlagEnabled`), Statsig (`checkGate`), OpenFeature (`getBooleanValue`, `useBooleanFlagValue`) and Flagsmith (`hasFeature`). Your own wrapper is one setting away:
+**Reading flags in code.** Calls of the form `name("flag-key", fallback?)` are recognised for the common SDKs out of the box: Unleash (`isEnabled`, `useFlag`), LaunchDarkly (`boolVariation`, `variation`), GrowthBook (`isOn`, `useFeatureIsOn`), PostHog (`isFeatureEnabled`, `useFeatureFlagEnabled`), Statsig (`checkGate`, `useGateValue`), OpenFeature (`getBooleanValue`, `useBooleanFlagValue`) and Flagsmith (`hasFeature`). Keys can be string literals or constants (`FlagKeys.NewNav`, enum members); flag objects (`config.featureToggles.newNav`, `featureFlags['a.b']`, destructuring) and in-house wrapper functions that just return a flag read are followed too. Anything else is one setting away:
 
 ```toml
 # .flaggraph.toml in the repo root
 accessors = ["useUiFlag"]          # added to the built-in list
+flag_objects = ["appFlags"]        # objects whose properties are flags (featureToggles / *FeatureFlags are built in)
 include = ["frontend/src"]          # folders to index (default: everything)
 flags = "flags.json"
 stale_days = 30
@@ -100,7 +105,7 @@ In the web app, **Set up** detects the SDK from `package.json` and imports, and 
 
 ```bash
 curl -H "Authorization: $LD_API_KEY" "https://app.launchdarkly.com/api/v2/flags/default?env=production" > ld.json
-flaggraph import launchdarkly ld.json --environment production      # also: growthbook, unleash
+flaggraph import launchdarkly ld.json --environment production      # also: growthbook, unleash, grafana
 ```
 
 The converters follow each provider's documented API shape and are covered by fixture tests; anything they cannot classify (targeting rules, partial rollouts) is treated as still varying and never cleaned up. Any other source works too: write `flags.json` in the format of [`examples/acme-shop/flags.json`](examples/acme-shop/flags.json).

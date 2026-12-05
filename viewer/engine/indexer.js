@@ -10,7 +10,6 @@ export const DEFAULT_ACCESSORS = [
   "checkGate", "useGateValue", // Statsig
   "getBooleanValue", "useBooleanFlagValue", // OpenFeature
   "hasFeature", // Flagsmith
-  "getBool",
 ];
 export const SKIP_DIRS = new Set(["node_modules", ".git", "dist", "build", ".next", "coverage"]);
 // Objects whose properties are flags: config.featureToggles.x (Grafana), _internalFeatureFlags.x, featureFlags?.x.

@@ -7,6 +7,7 @@ export const S = {
   flags: [],
   stale: [],
   plans: new Map(),
+  exportedPlans: null, // plans precomputed by the CLI (snapshots of large repos that hold only part of the graph)
   session: null, // last analysed sources, kept so settings can change without refetching
   sort: { key: "dead", dir: -1 },
   filter: "all",
@@ -17,6 +18,7 @@ export const q = (cypher, params) => S.store.q(cypher, params);
 
 export function getPlan(key, assume = null) {
   const k = `${key}|${assume}`;
+  if (assume === null && S.exportedPlans?.[key]) return S.exportedPlans[key];
   if (!S.plans.has(k)) S.plans.set(k, plan(q, key, assume));
   return S.plans.get(k);
 }

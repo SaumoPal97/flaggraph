@@ -192,6 +192,7 @@ export function renderFlag(key, tab = "plan", assumeArg) {
     </div></div>
     ${p.verdict !== "clean up" ? `<div class="notice ${["active", "recent", "unknown"].includes(st) ? "warn" : ""}"><span>ⓘ</span><span>${esc(p.verdict)}${canAssume && assume === null ? ": pick true or false above to see what that retirement deletes" : ""}.</span></div>` : ""}
     ${blockerNotice(p)}
+    ${assume !== null && S.ws.scope === "relevant" ? `<div class="notice warn"><span>ⓘ</span><span>This snapshot holds only the part of the graph around its flags, so a what-if plan computed here can miss callers elsewhere. Run <code>flaggraph plan ${esc(key)} --assume ${assume}</code> on the full repository for the exact plan.</span></div>` : ""}
     <section class="card"><div class="stats">
       ${stat("Always serves", serves(p.value))}
       ${stat("Unchanged for", p.days_unchanged != null ? `${p.days_unchanged} days` : p.in_service === false ? "not in service" : "–")}

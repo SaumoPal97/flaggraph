@@ -45,7 +45,6 @@ DEFAULT_ACCESSORS = [
     "getBooleanValue",
     "useBooleanFlagValue",  # OpenFeature
     "hasFeature",  # Flagsmith
-    "getBool",
 ]
 SKIP_DIRS = {"node_modules", ".git", "dist", "build", ".next", "coverage"}
 # Objects whose properties are flags: config.featureToggles.x (Grafana), _internalFeatureFlags.x, featureFlags?.x.

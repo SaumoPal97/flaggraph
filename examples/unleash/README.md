@@ -37,9 +37,9 @@ Run against Unleash `main` at commit `ece8b08` (2026-12-04).
 
 Each of these was read line by line in the Unleash code:
 
-* **`searchDocsWidget` (retire at `false`)**: two ternaries in `AppShell` collapse to their `else` side; in `SearchDocsButton`, `if (!searchDocsWidgetEnabled) return null;` always fires, so the rest of the component is dead. Knock-on: `searchDocsTracking`, plus `SearchDocs` and `SearchDocsChat`, which are only reached through `lazy(() => import(...))` from the dead code. 72 lines across 4 files. Correct.
+* **`searchDocsWidget` (retire at `false`)**: two ternaries in `AppShell` collapse to their `else` side; in `SearchDocsButton`, `if (!searchDocsWidgetEnabled) return null;` always fires, so the rest of the component is dead. Knock-on: `searchDocsTracking`, plus `SearchDocs` and `SearchDocsChat`, which are only reached through `lazy(() => import(...))` from the dead code. 74 lines across 4 files (including the two variables that held the flag). Correct.
 * **`showUserDeviceCount` (retire at `false`)**: the extra table column `...(showUserDeviceCount ? [...] : [])` collapses to `[]`, and `UserSessionsCell` (only used in that column) can go. Correct.
-* **`singlePageStrategyForm` (retire at `true`, `--assume true`)**: the plan deletes the old form path, `LegacyStrategyFormBody`, `LegacyStrategyVariants`, `LegacyFeatureStrategyType`, `LegacyFlexibleStrategy` and their helpers: 879 lines across 26 files. Unleash has two different components named `FeatureStrategySegment` (a legacy one and a new one); FlagGraph follows each import to the right file, deletes the legacy one when retiring at `true` and the new one when retiring at `false`.
+* **`singlePageStrategyForm` (retire at `true`, `--assume true`)**: the plan deletes the old form path, `LegacyStrategyFormBody`, `LegacyStrategyVariants`, `LegacyFeatureStrategyType`, `LegacyFlexibleStrategy` and their helpers: 883 lines across 26 files. Unleash has two different components named `FeatureStrategySegment` (a legacy one and a new one); FlagGraph follows each import to the right file, deletes the legacy one when retiring at `true` and the new one when retiring at `false`.
 
 ## What this run taught the analysis
 
