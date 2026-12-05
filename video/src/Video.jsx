@@ -130,7 +130,7 @@ function Subtitles({ text, len }) {
 // ---------------------------------------------------------------- terminal (real CLI output)
 function Terminal({ len }) {
   const frame = useCurrentFrame();
-  const verify = terminal.verify.replace(/\(\/.*?dryrun2\)/, "(the agent's edit)").trim();
+  const verify = terminal.verify.trim();
   const blocks = [
     { cmd: "flaggraph plan new-checkout-pipeline", out: terminal.plan.trim(), at: 0.06 },
     { cmd: "flaggraph verify new-checkout-pipeline --after .", out: verify, at: 0.5 },
