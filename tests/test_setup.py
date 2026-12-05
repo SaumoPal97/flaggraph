@@ -33,3 +33,17 @@ def test_plugin_skill_matches_package_template():
     assert (ROOT / "claude-plugin/skills/flag-cleanup/SKILL.md").read_text() == (
         ROOT / "flaggraph/templates/SKILL.md"
     ).read_text()
+
+
+def test_codex_and_windsurf_global_configs(tmp_path):
+    from flaggraph.setup_agent import setup_codex, setup_windsurf
+
+    codex = tmp_path / "codex.toml"
+    codex.write_text('model = "x"\n\n[mcp_servers.flaggraph]\ncommand = "old"\n\n[mcp_servers.other]\ncommand = "y"\n')
+    setup_codex(tmp_path, portable=True, config=codex)
+    text = codex.read_text()
+    assert text.count("[mcp_servers.flaggraph]") == 1 and '"old"' not in text
+    assert "[mcp_servers.other]" in text and 'model = "x"' in text and (tmp_path / "codex.toml.bak").exists()
+    ws = tmp_path / "windsurf.json"
+    setup_windsurf(tmp_path, portable=True, config=ws)
+    assert json.loads(ws.read_text())["mcpServers"]["flaggraph"]["command"] == "flaggraph"

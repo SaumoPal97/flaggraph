@@ -106,7 +106,7 @@ const howItWorks = () => `<div class="card-head" style="border-top:1px solid var
   <div class="card-body steps-mini">
     <div><b>1. Index.</b> tree-sitter parses the code; FlagGraph writes flags, value flow, branches and calls into <a href="#/relate">Relate</a>.</div>
     <div><b>2. Plan.</b> Cypher follows each flag's value to what dies, in Relate.</div>
-    <div><b>3. Clean up</b> by hand, or with <a href="#/setup">Claude Code over MCP</a>.</div>
+    <div><b>3. Clean up</b> by hand, or with <a href="#/setup">any coding agent over MCP</a>.</div>
     <div><b>4. Verify.</b> <code>flaggraph verify</code> diffs the graph before and after; no LLM needed.</div>
   </div>`;
 
@@ -173,7 +173,7 @@ export function renderFlag(key, tab = "plan", assumeArg) {
   const steps = p.steps || [];
   const base = `#/flag/${encodeURIComponent(key)}`;
   const suffix = assume === null ? "" : `/${assume}`;
-  const prompt = `Use the flag-cleanup skill to remove the feature flag \`${key}\`${assume === null ? "" : ` (retire it at ${assume})`}. Follow FlagGraph's cleanup plan exactly and call verify_cleanup until it passes.`;
+  const prompt = `Remove the feature flag \`${key}\`${assume === null ? "" : ` (retire it at ${assume})`} using the flaggraph MCP tools: call cleanup_plan("${key}") and follow its steps exactly, call function_context before deleting any function, change nothing else, then call verify_cleanup("${key}") and fix every failure until it passes.`;
   const planMd = `## Remove \`${key}\` (always ${serves(p.value)})\n\n${steps.map((s, i) => `${i + 1}. ${s.text}${s.file ? ` (${s.file}:${s.line ?? ""})` : ""}`).join("\n")}\n`;
   const canAssume = st !== "stale" && st !== "missing";
   const whatIf = canAssume ? `<div class="whatif"><span>Plan a retirement at</span>
@@ -187,7 +187,7 @@ export function renderFlag(key, tab = "plan", assumeArg) {
       <p>${badge(st)} ${p.assumed ? `<span class="tag info">what-if: retired at ${p.value}</span>` : ""} <span style="margin-left:8px">${esc(p.description || "")}</span></p>
     </div><div class="actions">
       ${whatIf}
-      ${steps.length ? `<button class="btn" id="copy-plan">${icon.copy}Copy plan</button><button class="btn primary" id="copy-prompt">${icon.code}Copy Claude Code prompt</button>` : ""}
+      ${steps.length ? `<button class="btn" id="copy-plan">${icon.copy}Copy plan</button><button class="btn primary" id="copy-prompt">${icon.code}Copy agent prompt</button>` : ""}
     </div></div>
     ${p.verdict !== "clean up" ? `<div class="notice ${["active", "recent", "unknown"].includes(st) ? "warn" : ""}"><span>ⓘ</span><span>${esc(p.verdict)}${canAssume && assume === null ? ": pick true or false above to see what that retirement deletes" : ""}.</span></div>` : ""}
     ${blockerNotice(p)}
@@ -202,7 +202,7 @@ export function renderFlag(key, tab = "plan", assumeArg) {
       `<a data-tab="${id}" class="${tab === id ? "on" : ""}" href="${base}/${id}${suffix}">${label}${n != null ? `<span class="count">${n}</span>` : ""}</a>`).join("")}</div>
     <div id="tab"></div></div>`;
   if ($("#copy-plan")) $("#copy-plan").onclick = () => copy(planMd, "Plan");
-  if ($("#copy-prompt")) $("#copy-prompt").onclick = () => copy(prompt, "Claude Code prompt");
+  if ($("#copy-prompt")) $("#copy-prompt").onclick = () => copy(prompt, "Agent prompt");
 
   const el = $("#tab");
   if (tab === "flow") {

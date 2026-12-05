@@ -1,13 +1,16 @@
 """`flaggraph setup [agent]`: wire FlagGraph's MCP server into the coding agents on this machine.
 
-With no agent named, it detects Claude Code, Claude Desktop, Cursor and VS Code and configures every
-project-level one it finds. Claude Desktop's config is global (one file for all projects), so it is only
-written when asked for explicitly: `flaggraph setup claude-desktop`.
+FlagGraph is a plain MCP server, so any MCP client can use it. With no agent named, `setup` detects the
+common ones and configures every project-level one it finds (Cursor, VS Code, Claude Code). Codex, Windsurf
+and Claude Desktop keep one global config for all projects, so they are only written when named explicitly.
 
   claude-code     .mcp.json + .claude/skills/flag-cleanup/SKILL.md (+ --github-action: weekly cleanup workflow)
   cursor          .cursor/mcp.json
   vscode          .vscode/mcp.json
-  claude-desktop  claude_desktop_config.json (backed up first), pointing at this repo's absolute path
+  codex           ~/.codex/config.toml [mcp_servers.flaggraph] (backed up first)
+  windsurf        ~/.codeium/windsurf/mcp_config.json (backed up first)
+  claude-desktop  claude_desktop_config.json (backed up first)
+Global configs point at this repo's absolute path.
 """
 
 from __future__ import annotations
@@ -22,7 +25,8 @@ from pathlib import Path
 
 from . import __version__
 
-AGENTS = ["claude-code", "cursor", "vscode", "claude-desktop"]
+AGENTS = ["cursor", "vscode", "claude-code", "codex", "windsurf", "claude-desktop"]
+GLOBAL = {"codex", "windsurf", "claude-desktop"}
 
 
 def _command(portable: bool) -> list[str]:
@@ -50,6 +54,10 @@ def detect(repo: Path) -> dict[str, str]:
         found["cursor"] = "Cursor settings found"
     if (repo / ".vscode").exists() or shutil.which("code"):
         found["vscode"] = "VS Code found"
+    if shutil.which("codex") or (Path.home() / ".codex").exists():
+        found["codex"] = "Codex CLI found"
+    if (Path.home() / ".codeium" / "windsurf").exists():
+        found["windsurf"] = "Windsurf settings found"
     if desktop_config_path().parent.exists():
         found["claude-desktop"] = f"{desktop_config_path().parent}"
     return found
@@ -104,7 +112,41 @@ def setup_vscode(repo: Path, portable: bool = False) -> list[str]:
 def setup_claude_desktop(repo: Path, portable: bool = False) -> list[str]:
     path = desktop_config_path()
     if path.exists():
-        shutil.copy2(path, path.with_suffix(".json.bak"))
+        _backup(path)
+    cmd = _command(portable)
+    _merge_json(
+        path, "mcpServers", "flaggraph", {"command": cmd[0], "args": [*cmd[1:], "--repo", str(repo.resolve()), "mcp"]}
+    )
+    return [str(path)]
+
+
+def _backup(path: Path) -> None:
+    if path.exists():
+        shutil.copy2(path, path.with_name(path.name + ".bak"))
+
+
+def setup_codex(repo: Path, portable: bool = False, config: Path | None = None) -> list[str]:
+    path = config or Path.home() / ".codex" / "config.toml"
+    _backup(path)
+    cmd = _command(portable)
+    args = [*cmd[1:], "--repo", str(repo.resolve()), "mcp"]
+    block = f"[mcp_servers.flaggraph]\ncommand = {json.dumps(cmd[0])}\nargs = {json.dumps(args)}\n"
+    text = path.read_text() if path.exists() else ""
+    lines, out, skipping = text.splitlines(keepends=True), [], False
+    for line in lines:  # drop an existing [mcp_servers.flaggraph] table, keep everything else
+        if line.strip().startswith("["):
+            skipping = line.strip() == "[mcp_servers.flaggraph]"
+        if not skipping:
+            out.append(line)
+    body = "".join(out).rstrip()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text((body + "\n\n" if body else "") + block)
+    return [str(path)]
+
+
+def setup_windsurf(repo: Path, portable: bool = False, config: Path | None = None) -> list[str]:
+    path = config or Path.home() / ".codeium" / "windsurf" / "mcp_config.json"
+    _backup(path)
     cmd = _command(portable)
     _merge_json(
         path, "mcpServers", "flaggraph", {"command": cmd[0], "args": [*cmd[1:], "--repo", str(repo.resolve()), "mcp"]}
@@ -116,7 +158,7 @@ def setup(repo: Path, agent: str = "auto", github_action: bool = False, portable
     """Returns {"configured": {agent: [files]}, "detected": {...}, "skipped": {agent: reason}}"""
     found = detect(repo)
     if agent == "auto":
-        targets = [a for a in ("claude-code", "cursor", "vscode") if a in found] or ["claude-code"]
+        targets = [a for a in ("cursor", "vscode", "claude-code") if a in found] or ["cursor"]
     else:
         targets = [agent]
     out = {"configured": {}, "detected": found, "skipped": {}}
@@ -127,8 +169,13 @@ def setup(repo: Path, agent: str = "auto", github_action: bool = False, portable
             out["configured"][a] = setup_cursor(repo, portable)
         elif a == "vscode":
             out["configured"][a] = setup_vscode(repo, portable)
+        elif a == "codex":
+            out["configured"][a] = setup_codex(repo, portable)
+        elif a == "windsurf":
+            out["configured"][a] = setup_windsurf(repo, portable)
         elif a == "claude-desktop":
             out["configured"][a] = setup_claude_desktop(repo, portable)
-    if agent == "auto" and "claude-desktop" in found:
-        out["skipped"]["claude-desktop"] = "global config: run `flaggraph setup claude-desktop` to add it"
+    if agent == "auto":
+        for a in sorted(GLOBAL & set(found)):
+            out["skipped"][a] = f"global config: run `flaggraph setup {a}` to add it"
     return out

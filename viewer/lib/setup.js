@@ -17,7 +17,7 @@ const STAGES = [
   ["write", "Build the graph", "Relate (WASM)"],
   ["analyse", "Plan every flag", "Cypher in Relate"],
 ];
-const ui = { agentTab: "plugin", sourceTab: "github", progress: null, error: null };
+const ui = { agentTab: "any", sourceTab: "github", progress: null, error: null };
 
 const view = () => $("#view");
 
@@ -28,7 +28,7 @@ export function renderSetup() {
       <p>Point FlagGraph at a repository, tell it how your flags work, and connect your coding agent. Analysis runs in this tab: files go from GitHub (or your disk) straight into tree-sitter and <a href="#/relate">Relate</a>, compiled to WebAssembly.</p></div></div>
     ${step(1, "Repository", sess ? `${esc(sess.source.label)} · ${num(sess.files.length)} files` : "Where is the code?", repoSection())}
     ${step(2, "Flag tool", sess ? flagSummary(sess) : "Analyse a repository first; SDK and flag functions are detected automatically.", sess ? flagSection(sess) : "", !sess)}
-    ${step(3, "Coding agent", "Let Claude Code (or any MCP client) do the cleanup on your machine.", agentSection())}
+    ${step(3, "Coding agent", "Optional: let any MCP-capable agent do the edits on your machine.", agentSection())}
   </div>`;
   bindRepo();
   if (sess) bindFlags(sess);
@@ -283,25 +283,24 @@ function bindFlags(sess) {
 // ---------------------------------------------------------------- 3. coding agent
 function agentSection() {
   const repoPath = "/path/to/your/repo";
+  const server = (args) => ({ command: "flaggraph", args });
   const tabs = {
-    plugin: ["Claude Code plugin", `<p>Installs the FlagGraph MCP server and the <code>flag-cleanup</code> skill in Claude Code. Runs on your Claude subscription or API key; needs <a href="https://docs.astral.sh/uv/" target="_blank" rel="noopener">uv</a> on your PATH.</p>
-      ${codeBlock("/plugin install flaggraph --marketplace SaumoPal97/flaggraph", "Plugin command")}
-      <p class="muted small">Older Claude Code: <code>/plugin marketplace add SaumoPal97/flaggraph</code>, then <code>/plugin install flaggraph@flaggraph</code>.</p>
-      <p class="small">Then, in any TypeScript repo: <i>"Use the flag-cleanup skill to remove the stalest feature flag."</i></p>`],
-    cli: ["Auto-detect (CLI)", `<p><code>flaggraph setup</code> looks for Claude Code, Claude Desktop, Cursor and VS Code on your machine and wires FlagGraph into each one it finds.</p>
-      ${codeBlock(`pip install "${PKG}"\ncd ${repoPath}\nflaggraph setup          # auto-detects your agents\nflaggraph index\nclaude "Use the flag-cleanup skill to remove the stalest feature flag"`, "Setup commands")}
-      <p class="muted small">Pick one explicitly with <code>flaggraph setup claude-code</code> (or <code>claude-desktop</code>, <code>cursor</code>, <code>vscode</code>).</p>`],
-    action: ["GitHub Action", `<p>Uber-style continuous cleanup: every week, remove the stale flag with the most dead code, verify it, and open a pull request for the owning team.</p>
-      ${codeBlock(`flaggraph setup claude-code --github-action\ngit add .github .claude .mcp.json && git commit -m "Add FlagGraph cleanup"`, "Commands")}
-      <p class="small">Add one repository secret: <code>CLAUDE_CODE_OAUTH_TOKEN</code> (from <code>claude setup-token</code>, runs on your Pro/Max subscription) or <code>ANTHROPIC_API_KEY</code>.</p>`],
-    desktop: ["Claude Desktop", `<p>Add to <code>claude_desktop_config.json</code> (Settings → Developer → Edit config), or run <code>flaggraph setup claude-desktop</code>:</p>
-      ${codeBlock(JSON.stringify({ mcpServers: { flaggraph: { command: "flaggraph", args: ["--repo", repoPath, "mcp"] } } }, null, 2), "Claude Desktop config")}`],
-    other: ["Cursor / VS Code / other", `<p>Any MCP client works. Cursor reads <code>.cursor/mcp.json</code>, VS Code reads <code>.vscode/mcp.json</code> (<code>flaggraph setup cursor</code> / <code>vscode</code> writes them):</p>
-      ${codeBlock(JSON.stringify({ mcpServers: { flaggraph: { command: "flaggraph", args: ["--repo", ".", "mcp"] } } }, null, 2), "Cursor config")}
-      ${codeBlock(JSON.stringify({ servers: { flaggraph: { type: "stdio", command: "flaggraph", args: ["--repo", "${workspaceFolder}", "mcp"] } } }, null, 2), "VS Code config")}`],
-    prompt: ["No install", `<p>No local setup at all: open a flag, press <b>Copy Claude Code prompt</b> or <b>Copy plan</b>, and paste it into any agent or chat. The plan is precise enough to follow by hand.</p>`],
+    any: ["Any MCP client", `<p>FlagGraph speaks <a href="https://modelcontextprotocol.io" target="_blank" rel="noopener">MCP</a>, so any agent that supports MCP servers can use it: install the CLI, then register this server. The server sends its own workflow instructions (plan, check callers, edit, verify) to whichever client connects.</p>
+      ${codeBlock(`pip install "${PKG}"`, "Install command")}
+      ${codeBlock(JSON.stringify({ mcpServers: { flaggraph: server(["--repo", repoPath, "mcp"]) } }, null, 2), "MCP server config")}
+      <p class="small">Tools: <code>stale_flags</code>, <code>cleanup_plan</code>, <code>function_context</code>, <code>verify_cleanup</code>, <code>graph_query</code>.</p>`],
+    detect: ["Auto-detect", `<p><code>flaggraph setup</code> finds the agents on your machine and registers FlagGraph with each: Cursor, VS Code, Claude Code in the project; Codex, Windsurf and Claude Desktop (global configs) when you name them.</p>
+      ${codeBlock(`pip install "${PKG}"\ncd ${repoPath}\nflaggraph setup            # detected project-level agents\nflaggraph setup codex      # or: windsurf, claude-desktop, cursor, vscode, claude-code\nflaggraph index`, "Setup commands")}`],
+    cursor: ["Cursor", `<p><code>flaggraph setup cursor</code> writes <code>.cursor/mcp.json</code>:</p>${codeBlock(JSON.stringify({ mcpServers: { flaggraph: server(["--repo", ".", "mcp"]) } }, null, 2), "Cursor config")}`],
+    vscode: ["VS Code / Copilot", `<p><code>flaggraph setup vscode</code> writes <code>.vscode/mcp.json</code> for Copilot agent mode:</p>${codeBlock(JSON.stringify({ servers: { flaggraph: { type: "stdio", ...server(["--repo", "${workspaceFolder}", "mcp"]) } } }, null, 2), "VS Code config")}`],
+    codex: ["Codex CLI", `<p><code>flaggraph setup codex</code> adds this to <code>~/.codex/config.toml</code>:</p>${codeBlock(`[mcp_servers.flaggraph]\ncommand = "flaggraph"\nargs = ["--repo", "${repoPath}", "mcp"]`, "Codex config")}`],
+    claude: ["Claude Code", `<p>As a plugin (needs <a href="https://docs.astral.sh/uv/" target="_blank" rel="noopener">uv</a>), or with <code>flaggraph setup claude-code</code>, which also adds a <code>flag-cleanup</code> skill:</p>${codeBlock("/plugin install flaggraph --marketplace SaumoPal97/flaggraph", "Plugin command")}`],
+    ci: ["Scheduled cleanup (CI)", `<p>Uber-style continuous cleanup: every week, pick the stale flag with the most dead code, let an agent remove it, run <code>flaggraph verify</code>, and open a pull request for the owning team. FlagGraph's steps need no LLM; the editing step is whichever agent you use in CI. The generated example uses <code>anthropics/claude-code-action</code>; swap that one step for another agent's action.</p>
+      ${codeBlock("flaggraph setup claude-code --github-action", "Command")}`],
+    none: ["No agent", `<p>No install at all: open a flag and press <b>Copy plan</b> or <b>Copy agent prompt</b>, then follow it by hand or paste it into any assistant. Every step names the file and line.</p>`],
   };
-  return `<div class="agent-note"><b>Where things run.</b> This page analyses code and builds plans in your browser. Editing code happens on your machine, so the agent connects to the <code>flaggraph</code> CLI's MCP server there, which uses the same Relate engine (as a Python library) and can verify each edit.</div>
+  if (!tabs[ui.agentTab]) ui.agentTab = "any";
+  return `<div class="agent-note"><b>Where things run.</b> Analysis and plans run here in your browser, with no LLM involved. Edits happen on your machine: your agent connects to the <code>flaggraph</code> CLI's MCP server there, which uses the same Relate engine (as a Python library) and verifies each edit deterministically.</div>
     <div class="seg tabs-seg">${Object.entries(tabs).map(([id, [l]]) => `<button data-agent="${id}" class="${ui.agentTab === id ? "on" : ""}">${l}</button>`).join("")}</div>
     <div class="agent-pane">${tabs[ui.agentTab][1]}</div>`;
 }

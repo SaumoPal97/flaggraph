@@ -10,7 +10,7 @@ const FEATURES = [
   ["List predicates", "all(x IN calls WHERE …) / any(a IN x.arms WHERE …) find functions that lose their last caller."],
   ["Batch writes", "UNWIND $rows … CREATE writes thousands of nodes per statement."],
   ["Multi-type patterns", "[:CALLS|REFERENCES] treats calls and JSX/identifier references alike."],
-  ["MCP", "Coding agents query the same graph through FlagGraph's MCP tools."],
+  ["MCP", "Any MCP-capable coding agent queries the same graph through FlagGraph's tools."],
 ];
 
 export function renderRelate() {
@@ -42,7 +42,7 @@ export function renderRelate() {
     <div class="grid three" style="margin-top:16px">
       ${surface("In your browser", "@relate/relate-wasm", "This page: build the graph, plan flags, run your Cypher. Nothing leaves the tab.")}
       ${surface("On your machine", "relate-db (Python)", "The flaggraph CLI writes .flaggraph/graph.rl and runs the same plans, plus verify.")}
-      ${surface("In your agent", "MCP over the embedded store", "Claude Code calls stale_flags, cleanup_plan, verify_cleanup and graph_query.")}
+      ${surface("In your agent", "MCP over the embedded store", "Cursor, Copilot, Codex, Claude Code or any MCP client calls stale_flags, cleanup_plan, verify_cleanup and graph_query.")}
     </div>
     <section class="card" style="margin-top:16px"><div class="card-head"><h2>Relate features FlagGraph relies on</h2></div>
       <div class="feature-list">${FEATURES.map(([a, b]) => `<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join("")}</div></section>

@@ -27,7 +27,7 @@ Relate does the work everywhere FlagGraph runs. The analysis is written once, as
 |---|---|---|
 | **Your browser** ([web app](https://saumopal97.github.io/flaggraph/)) | `@relate/relate-wasm` | Build the graph of a GitHub repo or local folder, plan every flag, draw value flows, run your own Cypher. The **Under the hood** page shows the pipeline timings and a live log of every query Relate ran. |
 | **Your machine** (`flaggraph` CLI) | `relate-db`, embedded in Python | Index local code (uncommitted changes included) into one `.flaggraph/graph.rl` file, plan, and **verify** cleanups by diffing graphs. |
-| **Your coding agent** | MCP server over the embedded store | Claude Code, Cursor or any MCP client queries the same graph while it edits, then verifies its own work. |
+| **Your coding agent** | MCP server over the embedded store | Any MCP client (Cursor, Copilot, Codex, Claude Code, …) queries the same graph while it edits, then verifies its own work. |
 
 The browser engine ([`viewer/engine/`](viewer/engine/)) and the CLI engine ([`flaggraph/`](flaggraph/)) produce identical plans; [`tests/test_parity.py`](tests/test_parity.py) checks every field of every plan, and the two agree on all 84 flags of the Unleash run. Relate features in use: embedded in-process queries, single-file stores, variable-length paths (`[:FLOWS_TO*0..12]`), `all()`/`any()` list predicates over relationship lists, `UNWIND` batch writes, multi-type patterns (`[:CALLS|REFERENCES]`), `UNION`, and the WebAssembly build.
 
@@ -36,7 +36,7 @@ The browser engine ([`viewer/engine/`](viewer/engine/)) and the CLI engine ([`fl
 | | Web app (browser) | CLI | Coding agent |
 |---|---|---|---|
 | **Use it to** | analyse a public GitHub repo or a local folder, rank stale flags, read plans, try what-ifs, query | index local code, plan, verify, run in CI | edit the code and verify the edit |
-| **Install** | none | `pip install "git+https://github.com/SaumoPal97/flaggraph"` | Claude Code plugin, or `flaggraph setup` |
+| **Install** | none | `pip install "git+https://github.com/SaumoPal97/flaggraph"` | `flaggraph setup` (any MCP client) |
 | **Your code goes** | GitHub (or your disk) → your tab, nowhere else | nowhere | to the model provider your agent uses |
 
 ## What it does
@@ -47,7 +47,7 @@ The browser engine ([`viewer/engine/`](viewer/engine/)) and the CLI engine ([`fl
 | `flaggraph stale` | Flags that serve one value and have not changed in 30+ days, ranked by how much dead code their removal deletes, with owning teams. Also flags read in code but deleted from the flag service, and flags nothing reads. |
 | `flaggraph plan <flag>` | The removal plan: what to inline, which branch dies, which parameters and config fields go, which functions lose their last caller, which tests change, and what blocks a full cleanup. `--assume true` plans a retirement before you flip the switch (and is how code-only mode works). |
 | `flaggraph verify <flag> --after <repo>` | Re-indexes the changed code and checks it against the original graph, deterministically ([below](#verification-without-an-llm)). |
-| `flaggraph setup` | Detects Claude Code, Claude Desktop, Cursor and VS Code and wires FlagGraph's MCP server into them ([below](#use-it-from-claude-code)). |
+| `flaggraph setup` | Registers FlagGraph's MCP server with your coding agents, auto-detected ([below](#use-it-from-your-coding-agent)). |
 | `flaggraph import <provider> export.json` | Converts a LaunchDarkly, GrowthBook or Unleash export into `flags.json`. |
 | `flaggraph mcp` | The MCP server: `stale_flags`, `cleanup_plan`, `function_context`, `verify_cleanup`, `graph_query`. |
 
@@ -105,30 +105,33 @@ flaggraph import launchdarkly ld.json --environment production      # also: grow
 
 The converters follow each provider's documented API shape and are covered by fixture tests; anything they cannot classify (targeting rules, partial rollouts) is treated as still varying and never cleaned up. Any other source works too: write `flags.json` in the format of [`examples/acme-shop/flags.json`](examples/acme-shop/flags.json).
 
-## Use it from Claude Code
+## Use it from your coding agent
 
-**Plugin (one line, inside Claude Code; needs [uv](https://docs.astral.sh/uv/)):**
-
-```
-/plugin install flaggraph --marketplace SaumoPal97/flaggraph
-```
-
-(On older Claude Code: `/plugin marketplace add SaumoPal97/flaggraph`, then `/plugin install flaggraph@flaggraph`.) It adds the MCP server and the `flag-cleanup` skill; then ask *"Use the flag-cleanup skill to remove the stalest feature flag."*
-
-**Or auto-detect every agent on your machine:**
+FlagGraph is a standard [MCP](https://modelcontextprotocol.io) server, so any agent that supports MCP can use it. Nothing in FlagGraph calls an LLM: indexing, planning and verification are deterministic. The agent only does the typing, and the server hands it the workflow (plan, check callers, edit, verify) when it connects.
 
 ```bash
 pip install "git+https://github.com/SaumoPal97/flaggraph"
 cd your-repo
-flaggraph setup          # finds Claude Code, Cursor, VS Code (and Claude Desktop) and configures them
+flaggraph setup          # detects Cursor, VS Code and Claude Code and registers the server in this project
 flaggraph index
 ```
 
-`flaggraph setup claude-code | cursor | vscode | claude-desktop` targets one. Claude Desktop's config is global, so it is only changed when named explicitly (a backup is written first).
+Then ask your agent: *"Use the flaggraph tools to find the stalest feature flag, remove it by its plan, and verify it."*
 
-Claude Code runs on your own Claude subscription or API key; FlagGraph itself calls no LLM. The skill makes the agent follow the plan, check `function_context` before deleting anything, and call `verify_cleanup` until every check passes.
+| Agent | How |
+|---|---|
+| Any MCP client | `{"mcpServers": {"flaggraph": {"command": "flaggraph", "args": ["--repo", "/path/to/repo", "mcp"]}}}` |
+| Cursor | `flaggraph setup cursor` → `.cursor/mcp.json` |
+| VS Code (Copilot agent mode) | `flaggraph setup vscode` → `.vscode/mcp.json` |
+| Codex CLI | `flaggraph setup codex` → `~/.codex/config.toml` (global, backed up first) |
+| Windsurf | `flaggraph setup windsurf` → `~/.codeium/windsurf/mcp_config.json` (global, backed up first) |
+| Claude Code | `flaggraph setup claude-code` (also adds a `flag-cleanup` skill), or the plugin: `/plugin install flaggraph --marketplace SaumoPal97/flaggraph` |
+| Claude Desktop | `flaggraph setup claude-desktop` (global, backed up first) |
+| No agent | Copy the plan or the agent prompt from the web app and follow it by hand |
 
-**Continuous cleanup, AutoClean style.** `flaggraph setup claude-code --github-action` also adds [`.github/workflows/flaggraph-cleanup.yml`](flaggraph/templates/flaggraph-cleanup.yml): every week it picks the stale flag with the most dead code, has Claude Code remove it through [`anthropics/claude-code-action`](https://github.com/anthropics/claude-code-action), runs `flaggraph verify`, and opens a pull request with the plan and the checks. Add a `CLAUDE_CODE_OAUTH_TOKEN` secret (from `claude setup-token`, to run on a Pro/Max subscription) or an `ANTHROPIC_API_KEY` secret.
+Global configs are only changed when you name that agent; `flaggraph setup` on its own touches project files only.
+
+**Continuous cleanup, AutoClean style.** `flaggraph setup claude-code --github-action` adds an example [workflow](flaggraph/templates/flaggraph-cleanup.yml): every week it picks the stale flag with the most dead code, lets an agent remove it, runs `flaggraph verify`, and opens a pull request with the plan and the checks. The example's editing step uses `anthropics/claude-code-action`; the FlagGraph steps around it are agent-neutral, so that one step can be swapped for another agent's action.
 
 ## How the graph works
 

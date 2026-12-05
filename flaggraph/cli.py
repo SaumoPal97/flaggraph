@@ -175,7 +175,7 @@ def cmd_setup(args) -> int:
 
     res = setup(Path(args.repo), agent=args.agent, github_action=args.github_action, portable=args.portable)
     if args.agent == "auto":
-        found = ", ".join(f"{a} ({why})" for a, why in res["detected"].items()) or "none (configuring Claude Code)"
+        found = ", ".join(f"{a} ({why})" for a, why in res["detected"].items()) or "none (writing Cursor config)"
         console.print(f"Detected: {found}")
     for agent, written in res["configured"].items():
         for w in written:
@@ -184,7 +184,7 @@ def cmd_setup(args) -> int:
         console.print(f"[yellow]{agent}[/] skipped: {why}")
     console.print(
         "\nNext: run [bold]flaggraph index[/] here, then ask your agent:\n"
-        '  "Use the flag-cleanup skill to find and remove the stalest feature flag."'
+        '  "Use the flaggraph tools to find the stalest feature flag, remove it by its plan, and verify it."'
     )
     if args.github_action:
         console.print(
@@ -245,9 +245,12 @@ def main(argv: list[str] | None = None) -> int:
     i.add_argument("--out", default="flags.json")
     i.set_defaults(fn=cmd_import)
     sub.add_parser("mcp", help="run the MCP server (stdio) for coding agents").set_defaults(fn=cmd_mcp)
-    su = sub.add_parser("setup", help="wire FlagGraph into your coding agents (auto-detected)")
+    su = sub.add_parser("setup", help="register the MCP server with your coding agents (auto-detected)")
     su.add_argument(
-        "agent", nargs="?", default="auto", choices=["auto", "claude-code", "cursor", "vscode", "claude-desktop"]
+        "agent",
+        nargs="?",
+        default="auto",
+        choices=["auto", "cursor", "vscode", "claude-code", "codex", "windsurf", "claude-desktop"],
     )
     su.add_argument("--github-action", action="store_true", help="also add a weekly cleanup workflow")
     su.add_argument("--portable", action="store_true", help="use `flaggraph` from PATH in .mcp.json")
