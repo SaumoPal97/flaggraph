@@ -36,7 +36,7 @@ Run against Grafana `main` at commit `d28dade` (2026-12-05).
 | Files indexed | 9,779 (`public/app`, `packages`) |
 | Graph | 33,890 functions, 447 flag-decided branches, ~295,000 relationships |
 | Toggles that serve one value (GA on by default, deprecated, or marked for deletion) | 117 |
-| ... still read in the frontend | 30, owned by 13 teams (from CODEOWNERS) |
+| ... still read in the frontend | 30, owned by 11 teams plus `@grafanabot` (from CODEOWNERS) |
 | Dead code their removal deletes | 876 lines |
 | Toggles marked for deletion that are still read in the frontend | 0: Grafana's own clean-up process has already handled those |
 
