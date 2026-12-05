@@ -22,7 +22,7 @@ export function renderRelate() {
     ["Source", t.fetch, S.ws.kind === "example" ? "prebuilt snapshot" : S.ws.kind === "folder" ? "local folder" : "GitHub"],
     ["tree-sitter", t.parse, "parse + index (WASM)"],
     ["Relate", t.write, "build the graph (WASM)"],
-    ["Cypher", t.analyse, "plan every flag (Relate)"],
+    ["Cypher", S.ws.kind === "example" ? null : t.analyse, S.ws.kind === "example" ? "ranking precomputed by the CLI; plans run here on demand" : "plan every flag (Relate)"],
   ];
   $("#view").innerHTML = `<div class="page">
     <div class="page-head"><div><h1>Under the hood</h1>

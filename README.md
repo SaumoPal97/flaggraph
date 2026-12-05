@@ -9,6 +9,8 @@
 [saumopal97.github.io/flaggraph/github.com/Unleash/unleash/tree/main/frontend/src](https://saumopal97.github.io/flaggraph/github.com/Unleash/unleash/tree/main/frontend/src),
 or open the [web app](https://saumopal97.github.io/flaggraph/) and use **Set up**. The code is fetched from GitHub, parsed with tree-sitter and analysed by Relate, all compiled to WebAssembly and running in your tab.
 
+![FlagGraph overview of Grafana's frontend: 30 shipped toggles still read in code, 876 removable dead lines, owners from CODEOWNERS](docs/images/overview-grafana.jpg)
+
 Feature flags are how teams ship safely: wrap a feature in `if (flags.isEnabled("new-checkout"))`, roll it out, roll back if it breaks. After the rollout, the flag and the dead code path behind it usually stay in the codebase for good. Uber [wrote about this](https://www.uber.com/us/en/blog/ai-code-cleanup/): their in-house AutoClean has removed more than 16,000 stale flags and over 1,000,000 lines of code.
 
 Their post names the hard part. Replacing the flag call with `true` is mechanical. Deciding what else can go is not, because the value travels
@@ -30,6 +32,8 @@ Relate does the work everywhere FlagGraph runs. The analysis is written once, as
 | **Your coding agent** | MCP server over the embedded store | Any MCP client (Cursor, Copilot, Codex, Claude Code, …) queries the same graph while it edits, then verifies its own work. |
 
 The browser engine ([`viewer/engine/`](viewer/engine/)) and the CLI engine ([`flaggraph/`](flaggraph/)) produce identical plans; [`tests/test_parity.py`](tests/test_parity.py) checks every field of every plan, and the two agree on all 84 flags of the Unleash run. Relate features in use: embedded in-process queries, single-file stores, variable-length paths (`[:FLOWS_TO*0..12]`), `all()`/`any()` list predicates over relationship lists, `UNWIND` batch writes, multi-type patterns (`[:CALLS|REFERENCES]`), `UNION`, and the WebAssembly build.
+
+![Under the hood: Relate 1.5.0 running as WebAssembly in the tab, the pipeline timings, and the three surfaces](docs/images/under-the-hood.jpg)
 
 ## Where it runs
 
@@ -78,6 +82,8 @@ No flag-service export? Delete `flags.json` (or never write one) and FlagGraph w
 * **`search-autocomplete`** was deleted from the flag service but is still read in code, so it always gets its fallback.
 * **`one-click-reorder`** (50% A/B test) and **`holiday-promo-2026`** (rolled out 5 days ago) are left alone.
 
+![Value flow of new-checkout-pipeline: flag, config field, parameter, branch, and the replayOrder caller that keeps the parameter alive](docs/images/value-flow.jpg)
+
 ## Real-world run: the Unleash frontend
 
 [Unleash](https://github.com/Unleash/unleash)'s own web UI reads its feature flags with `useUiFlag('…')`: 4,877 TypeScript files with React components, hooks, lazy-loaded modules and path aliases. FlagGraph indexes it in about **5 seconds**. In a what-if run (each flag retired at its open-source default), the plans were checked line by line against the source; for example, finishing the `singlePageStrategyForm` rollout (`--assume true`) deletes the legacy form path, 883 lines across 26 files, correctly telling apart two different components that are both called `FeatureStrategySegment`. Details, numbers and how to reproduce: [`examples/unleash`](examples/unleash/).
@@ -120,6 +126,8 @@ Unleash has merged dozens of AI- and bot-written "flag cleanup" PRs. Two of them
 * [#11739](https://github.com/Unleash/unleash/pull/11739) (`chore(AI)`, removes `strategyFormConsolidation`, −2,419 lines): the PR left `StrategyVariants`, now used only by its own test. FlagGraph also lists the functions the PR changed outside the flag's blast radius, for a reviewer to look at.
 
 (These components could in principle be used from Unleash's closed-source enterprise code; FlagGraph sees only the public repository.)
+
+![Verifying Unleash PR #11686 in the browser: base and head graphs built in Relate, one real failure (FavoriteIconCell left without callers)](docs/images/verify-pr.gif)
 
 ## Use it from your coding agent
 
