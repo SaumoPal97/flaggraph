@@ -79,3 +79,38 @@ def test_react_patterns(tmp_path):
     compare(repo, tmp_path, repo / "flags.json", extra=["useUiFlag"])
     plans = js_engine(repo, repo / "flags.json", ["useUiFlag"])["plans"]
     assert plans["newPanel"]["dead_lines"] > 0 and plans["newBanner"]["orphans"]  # the case is really exercised
+
+
+def js_verify(before: Path, after: Path, flags: Path, key: str) -> dict:
+    out = subprocess.run(
+        ["node", str(PARITY / "verify.mjs"), str(before), str(after), str(flags), key],
+        capture_output=True,
+        text=True,
+        check=True,
+        cwd=PARITY,
+    ).stdout
+    return json.loads(out)
+
+
+def test_verify_matches(demo_copy, tmp_path):
+    """The browser's verify gives the same verdict per check as the CLI's, on a good and a sloppy cleanup."""
+    from test_verify import CLEAN_TAX, CLEAN_TEST
+
+    from flaggraph.verify import verify
+
+    flags = DEMO / "flags.json"
+    before = index(DEMO, tmp_path, "before.rl", flags=flags)
+    (demo_copy / "src/tax/calculate.ts").write_text(CLEAN_TAX)
+    (demo_copy / "tests/tax.test.ts").write_text(CLEAN_TEST)
+    for label in ("good", "sloppy"):
+        if label == "sloppy":
+            (demo_copy / "src/ui/banner.ts").write_text(
+                'export function shippingBanner(): string {\n  return "x";\n}\n'
+            )
+        after = index(demo_copy, tmp_path, f"{label}.rl", flags=flags)
+        py = verify(before, after, demo_copy, "legacy-tax-engine")
+        js = js_verify(DEMO, demo_copy, flags, "legacy-tax-engine")
+        assert [(c["check"], c["severity"], c["detail"]) for c in py["checks"]] == [
+            (c["check"], c["severity"], c["detail"]) for c in js["checks"]
+        ], label
+        assert py["passed"] == js["passed"] == (label == "good")

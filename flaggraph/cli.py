@@ -136,7 +136,8 @@ def cmd_verify(args) -> int:
     s.repo = after_repo
     tmp = Path(tempfile.mkdtemp(prefix="flaggraph-")) / "after.rl"
     after = write_graph(build_from_settings(s), tmp)
-    res = verify(before, after, after_repo, args.flag)
+    assume = None if args.assume is None else args.assume == "true"
+    res = verify(before, after, after_repo, args.flag, assume=assume)
     if args.json:
         print(json.dumps(res, indent=2))
     else:
@@ -234,6 +235,7 @@ def main(argv: list[str] | None = None) -> int:
     v = sub.add_parser("verify", help="check a cleaned-up copy of the repo against the plan")
     v.add_argument("flag")
     v.add_argument("--after", required=True, help="path to the repo after cleanup")
+    v.add_argument("--assume", choices=["true", "false"], help="value the flag was retired at (code-only mode)")
     v.set_defaults(fn=cmd_verify)
     e = sub.add_parser("export", help="write the graph as JSON for the web viewer")
     e.add_argument("--out", default="viewer/data.json")

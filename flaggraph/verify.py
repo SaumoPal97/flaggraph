@@ -16,15 +16,11 @@ those properties are graph questions, so here they are deterministic queries:
 
 from __future__ import annotations
 
-import re
+from collections import Counter
 from pathlib import Path
 
 from .analysis import plan
 from .store import rows
-
-CONST_COND = re.compile(
-    r"\bif\s*\(\s*!?\s*(true|false)\s*\)|\b(true|false)\s*\?|&&\s*true\b|\|\|\s*false\b|!\s*(true|false)\b"
-)
 
 
 def _fns(db) -> dict[str, dict]:
@@ -57,8 +53,10 @@ def _prod_callers(db) -> dict[str, int]:
     }
 
 
-def verify(before_db, after_db, after_repo: str | Path, key: str) -> dict:
-    p = plan(before_db, key)
+def verify(before_db, after_db, after_repo: str | Path | None, key: str, assume: bool | None = None) -> dict:
+    """Compare two graphs. `after_repo` is kept for callers; every check reads the graphs only.
+    `assume`: the value the flag was retired at, for flags whose state is not known (code-only)."""
+    p = plan(before_db, key, assume=assume)
     allowed = set(p.get("functions", [])) | set(p.get("orphans", []))
     allowed_test_files = set(p.get("tests", []))
     checks = []
@@ -125,14 +123,19 @@ def verify(before_db, after_db, after_repo: str | Path, key: str) -> dict:
         else "; ".join(f"{c['fn'].split('::')[-1]}({c['name']}) is always {c['value'][4:]}" for c in const_params),
     )
 
-    # 6. no constant conditions left in touched files
-    hits = []
-    for f in sorted(set(s["file"] for s in p.get("steps", []) if s.get("file"))):
-        path = Path(after_repo) / f
-        if path.exists():
-            for n, line in enumerate(path.read_text().splitlines(), 1):
-                if CONST_COND.search(line):
-                    hits.append(f"{f}:{n}: {line.strip()}")
+    # 6. no constant condition introduced in the files the plan touches (pre-existing ones are not the cleanup's)
+    touched = sorted({s["file"] for s in p.get("steps", []) if s.get("file")})
+
+    def _const_lines(db) -> dict[str, list[str]]:
+        q = "UNWIND $files AS p MATCH (f:File {path: p}) RETURN f.path AS path, f.const_lines AS lines"
+        return {r["path"]: r["lines"] or [] for r in rows(db, q, {"files": touched})}
+
+    cb_lines, ca_lines = _const_lines(before_db), _const_lines(after_db)
+    hits = [
+        f"{f}: {line}"
+        for f in touched
+        for line in sorted((Counter(ca_lines.get(f, [])) - Counter(cb_lines.get(f, []))).elements())
+    ]
     check("no_constant_branches", not hits, "no constant conditions left" if not hits else "; ".join(hits))
 
     # 7. nothing newly orphaned that was not deleted
@@ -172,4 +175,9 @@ def verify(before_db, after_db, after_repo: str | Path, key: str) -> dict:
         severity="warn",
     )
 
-    return {"flag": key, "passed": all(c["ok"] or c["severity"] == "warn" for c in checks), "checks": checks}
+    return {
+        "flag": key,
+        "value": p.get("value"),
+        "passed": all(c["ok"] or c["severity"] == "warn" for c in checks),
+        "checks": checks,
+    }

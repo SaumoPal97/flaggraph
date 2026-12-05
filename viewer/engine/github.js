@@ -65,3 +65,58 @@ export async function fetchRepo({ owner, repo, ref, path }, { include = [], toke
   files.sort((a, b) => (a.path < b.path ? -1 : 1));
   return { files, extras, sha: tree.sha, ref: branch, total, skipped: total - code.length, truncated: Boolean(tree.truncated), description: meta.description || "" };
 }
+
+/** "github.com/o/r/pull/12" or "https://github.com/o/r/pull/12/files" -> {owner, repo, number} */
+export function parsePR(input) {
+  const m = String(input || "").trim().match(/(?:github\.com\/)?([\w.-]+)\/([\w.-]+)\/pull\/(\d+)/);
+  return m ? { owner: m[1], repo: m[2], number: Number(m[3]) } : null;
+}
+
+/** The TypeScript folder a PR is mostly about: the two-level prefix of its changed .ts/.tsx files that most share. */
+export function suggestFolder(changed) {
+  const counts = new Map();
+  for (const f of changed) {
+    if (!/\.(ts|tsx)$/.test(f.filename)) continue;
+    const parts = f.filename.split("/");
+    const key = parts.length > 2 ? parts.slice(0, 2).join("/") : parts.length > 1 ? parts[0] : "";
+    counts.set(key, (counts.get(key) || 0) + 1);
+  }
+  return [...counts].sort((a, b) => b[1] - a[1])[0]?.[0] ?? "";
+}
+
+/**
+ * A pull request as two file sets: the base branch (downloaded) and the head (base + only the files the PR changed).
+ * @returns {{pr, changed, folder, base: {files, extras, sha}, head: {files}}}
+ */
+export async function fetchPR({ owner, repo, number }, { folder = null, token = "", maxFiles = 6000, onProgress = () => {} } = {}) {
+  onProgress({ stage: "pr", message: `Reading pull request #${number}` });
+  const pr = await api(`https://api.github.com/repos/${owner}/${repo}/pulls/${number}`, token);
+  const changed = [];
+  for (let page = 1; page <= 10; page++) {
+    const batch = await api(`https://api.github.com/repos/${owner}/${repo}/pulls/${number}/files?per_page=100&page=${page}`, token);
+    changed.push(...batch);
+    if (batch.length < 100) break;
+  }
+  const root = folder ?? suggestFolder(changed);
+  const base = await fetchRepo({ owner, repo, ref: pr.base.sha, path: "" }, { include: root ? [root] : [], token, maxFiles, onProgress });
+  onProgress({ stage: "head", message: "Applying the pull request's changes" });
+  const files = new Map(base.files.map((f) => [f.path, f.text]));
+  const headRepo = pr.head.repo?.full_name || `${owner}/${repo}`;
+  const inRoot = (p) => !root || p === root || p.startsWith(`${root}/`);
+  const code = (p) => /\.(ts|tsx)$/.test(p) && !p.endsWith(".d.ts") && !p.split("/").some((s) => SKIP_DIRS.has(s)) && inRoot(p);
+  const touched = [];
+  await Promise.all(changed.map(async (c) => {
+    if (c.previous_filename && code(c.previous_filename)) files.delete(c.previous_filename);
+    if (!code(c.filename)) return;
+    touched.push(c.filename);
+    if (c.status === "removed") { files.delete(c.filename); return; }
+    const res = await fetch(`https://raw.githubusercontent.com/${headRepo}/${pr.head.sha}/${c.filename.split("/").map(encodeURIComponent).join("/")}`);
+    if (!res.ok) throw new Error(`Could not read ${c.filename} at the PR head (${res.status}).`);
+    files.set(c.filename, await res.text());
+  }));
+  return {
+    pr, changed, folder: root, touched,
+    base: { files: base.files, extras: base.extras, sha: pr.base.sha, total: base.total, skipped: base.skipped },
+    head: { files: [...files].map(([path, text]) => ({ path, text })).sort((a, b) => (a.path < b.path ? -1 : 1)) },
+  };
+}

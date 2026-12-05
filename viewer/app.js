@@ -1,5 +1,6 @@
 // FlagGraph web app: routing and boot. The analysis engine lives in engine/ (tree-sitter + Relate, both WebAssembly).
 import { renderRelate } from "./lib/relate.js";
+import { renderVerify } from "./lib/verifypr.js";
 import { analyseGitHub, renderSetup } from "./lib/setup.js";
 import { S } from "./lib/state.js";
 import { $, $$, esc } from "./lib/ui.js";
@@ -13,6 +14,7 @@ function route() {
   for (const a of $$("[data-nav]")) a.classList.toggle("active", a.dataset.nav === (page === "flag" ? "flags" : page));
   try {
     if (page === "setup") renderSetup();
+    else if (page === "verify") renderVerify();
     else if (!S.store) return;
     else if (page === "flags") renderFlags();
     else if (page === "flag" && arg) renderFlag(decodeURIComponent(arg), tab || "plan", extra);

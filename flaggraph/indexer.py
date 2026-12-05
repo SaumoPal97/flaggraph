@@ -50,6 +50,11 @@ SKIP_DIRS = {"node_modules", ".git", "dist", "build", ".next", "coverage"}
 # Objects whose properties are flags: config.featureToggles.x (Grafana), _internalFeatureFlags.x, featureFlags?.x.
 # More with --flag-object / `flag_objects` in .flaggraph.toml (a call such as useFlags counts too).
 FLAG_OBJECT_RE = re.compile(r"feature(flags|toggles)$", re.IGNORECASE)
+# Lines that look like a constant condition left behind by a cleanup (`if (false)`, `true ? a : b`, `x && true`).
+# Stored per file so `verify` can report only the ones a change introduced.
+CONST_COND = re.compile(
+    r"\bif\s*\(\s*!?\s*(true|false)\s*\)|\b(true|false)\s*\?|&&\s*true\b|\|\|\s*false\b|!\s*(true|false)\b"
+)
 
 
 # ---------------------------------------------------------------- data model
@@ -903,7 +908,9 @@ class Indexer:
         teams = set()
         for rel, (src, root, is_test) in self.files.items():
             owner = owner_of(rel, rules)
-            g.node("File", id=rel, path=rel, is_test=is_test, loc=src.count(b"\n") + 1)
+            text = src.decode("utf-8", "replace")
+            const_lines = [ln.strip() for ln in text.splitlines() if CONST_COND.search(ln)]
+            g.node("File", id=rel, path=rel, is_test=is_test, loc=src.count(b"\n") + 1, const_lines=const_lines)
             if owner:
                 teams.add(owner)
                 g.rel("OWNED_BY", rel, f"team:{owner}")

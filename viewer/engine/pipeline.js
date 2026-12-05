@@ -24,7 +24,7 @@ export function inspectSources(files, extras) {
  * @param files [{path, text}]  @param options {flagsData|null, accessors, codeowners, onProgress}
  * @returns {store, flags, stale, timings, counts, warnings}
  */
-export async function analyse(files, { flagsData = null, accessors = DEFAULT_ACCESSORS, codeowners = "", staleDays = 30, onProgress = () => {} }) {
+export async function analyse(files, { flagsData = null, accessors = DEFAULT_ACCESSORS, codeowners = "", staleDays = 30, onProgress = () => {}, report = true }) {
   const timings = {};
   const lap = (k, t0) => { timings[k] = performance.now() - t0; };
 
@@ -54,7 +54,7 @@ export async function analyse(files, { flagsData = null, accessors = DEFAULT_ACC
   onProgress({ stage: "analyse", message: "Following every flag's value with Cypher" });
   await tick();
   const overview = flagOverview(store.q);
-  const stale = staleReport(store.q);
+  const stale = report ? staleReport(store.q) : [];
   lap("analyse", t);
 
   return { store, flags: overview, stale, timings, counts: { nodes: nodeCount, rels: relCount }, warnings: graph.warnings };

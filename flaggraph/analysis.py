@@ -245,16 +245,17 @@ def plan(db, key: str, assume: bool | None = None) -> dict:
                 if g["kind"] == "and"
                 else "drop the `if` and keep its body"
             )
-            steps.append(
-                {
-                    "kind": "unwrap_branch",
-                    "file": g["file"],
-                    "line": g["line"],
-                    "fn": g["fn"],
-                    "text": f"In `{g['fn_name']}`, `{g['condition']}` is always {str(val).lower()}: "
-                    + (f"{keep}." if val else f"delete the whole {what} (lines {g['ts']}-{g['te']})."),
-                }
-            )
+            step = {
+                "kind": "unwrap_branch",
+                "file": g["file"],
+                "line": g["line"],
+                "fn": g["fn"],
+                "text": f"In `{g['fn_name']}`, `{g['condition']}` is always {str(val).lower()}: "
+                + (f"{keep}." if val else f"delete the whole {what} (lines {g['ts']}-{g['te']})."),
+            }
+            if not val and g["ts"]:
+                step.update(dead_start=g["ts"], dead_end=g["te"])
+            steps.append(step)
             if not val and g["ts"]:
                 dead_arms.add(f"{g['branch']}:then")
                 dead_lines += g["te"] - g["ts"] + 1

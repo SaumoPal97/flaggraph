@@ -304,3 +304,10 @@ table.mini td { padding: 6px 8px; }
 .steps-mini b { color: var(--text); }
 .b-unknown { color: var(--none); background: var(--none-bg); }
 @media (max-width: 1000px) { .setup-grid, .three, .feature-list, .example-grid, .adv-grid { grid-template-columns: 1fr; } }
+
+/* ---------- verify a PR ---------- */
+.verify-result { display: flex; align-items: center; gap: 16px; padding: 16px 18px; border-bottom: 1px solid var(--border); }
+.verdict { font-weight: 700; font-size: 15px; padding: 8px 14px; border-radius: 8px; letter-spacing: .04em; }
+.verdict.pass { background: var(--active-bg); color: var(--active); }
+.verdict.fail { background: var(--danger-bg); color: var(--danger); }
+.tag.ok { color: var(--active); background: var(--active-bg); border-color: transparent; }

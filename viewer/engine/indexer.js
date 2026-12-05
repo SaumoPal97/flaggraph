@@ -14,6 +14,8 @@ export const DEFAULT_ACCESSORS = [
 export const SKIP_DIRS = new Set(["node_modules", ".git", "dist", "build", ".next", "coverage"]);
 // Objects whose properties are flags: config.featureToggles.x (Grafana), _internalFeatureFlags.x, featureFlags?.x.
 export const FLAG_OBJECT_RE = /feature(flags|toggles)$/i;
+// Lines that look like a constant condition left behind by a cleanup; stored per file so verify reports new ones only.
+export const CONST_COND = /\bif\s*\(\s*!?\s*(true|false)\s*\)|\b(true|false)\s*\?|&&\s*true\b|\|\|\s*false\b|!\s*(true|false)\b/;
 
 const line = (n) => n.startPosition.row + 1;
 const endLine = (n) => n.endPosition.row + 1;
@@ -673,7 +675,8 @@ export class Indexer {
     const teams = new Set();
     for (const [rel, { src, root, isTest }] of this.files) {
       const owner = ownerOf(rel, this.rules);
-      this.node("File", { id: rel, path: rel, is_test: isTest, loc: src.split("\n").length });
+      const constLines = src.split(/\r\n|\r|\n/).filter((l) => CONST_COND.test(l)).map((l) => l.trim());
+      this.node("File", { id: rel, path: rel, is_test: isTest, loc: src.split("\n").length, const_lines: constLines });
       if (owner) {
         teams.add(owner);
         this.rel("OWNED_BY", rel, `team:${owner}`);

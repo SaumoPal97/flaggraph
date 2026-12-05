@@ -168,8 +168,10 @@ export function plan(q, key, assume = null) {
     } else {
       const what = g.kind === "and" ? "`&&` guard" : "`if`";
       const keep = g.kind === "and" ? "drop the condition and keep what it guards" : "drop the `if` and keep its body";
-      steps.push({ kind: "unwrap_branch", file: g.file, line: g.line, fn: g.fn,
-        text: `In \`${g.fn_name}\`, \`${g.condition}\` is always ${lower(val)}: ` + (val ? `${keep}.` : `delete the whole ${what} (lines ${g.ts}-${g.te}).`) });
+      const step = { kind: "unwrap_branch", file: g.file, line: g.line, fn: g.fn,
+        text: `In \`${g.fn_name}\`, \`${g.condition}\` is always ${lower(val)}: ` + (val ? `${keep}.` : `delete the whole ${what} (lines ${g.ts}-${g.te}).`) };
+      if (!val && g.ts) Object.assign(step, { dead_start: g.ts, dead_end: g.te });
+      steps.push(step);
       if (!val && g.ts) {
         deadArms.add(`${g.branch}:then`);
         deadLines += g.te - g.ts + 1;
