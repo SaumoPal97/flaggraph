@@ -24,7 +24,12 @@ DEFAULT_DB = ".flaggraph/graph.rl"
 
 def _settings(args, repo: str | None = None):
     return load_settings(
-        repo or args.repo, flags=args.flags, accessors=args.accessor, include=args.include, stale_days=args.stale_days
+        repo or args.repo,
+        flags=args.flags,
+        accessors=args.accessor,
+        include=args.include,
+        stale_days=args.stale_days,
+        flag_objects=args.flag_object,
     )
 
 
@@ -208,6 +213,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--db", help=f"Relate store (default: <repo>/{DEFAULT_DB})")
     ap.add_argument("--flags", help="flag-state export (default: <repo>/flags.json or .flaggraph.toml)")
     ap.add_argument("--accessor", action="append", help="extra flag-reading function name (repeatable)")
+    ap.add_argument(
+        "--flag-object", action="append", help="object whose properties are flags, e.g. appFlags (repeatable)"
+    )
     ap.add_argument("--include", action="append", help="folder to index, relative to the repo (repeatable)")
     ap.add_argument("--stale-days", type=int, help="days unchanged before a flag counts as stale (default 30)")
     ap.add_argument("--json", action="store_true", help="machine-readable output")
@@ -239,7 +247,7 @@ def main(argv: list[str] | None = None) -> int:
     e.add_argument("--no-plans", action="store_true", help="omit per-flag plans (the web app computes them live)")
     e.set_defaults(fn=cmd_export)
     i = sub.add_parser("import", help="convert a flag service's API export to flags.json")
-    i.add_argument("provider", choices=["launchdarkly", "growthbook", "unleash"])
+    i.add_argument("provider", choices=["launchdarkly", "growthbook", "unleash", "grafana"])
     i.add_argument("file", help="JSON returned by the provider's API")
     i.add_argument("--environment", default="production")
     i.add_argument("--out", default="flags.json")

@@ -8,6 +8,7 @@ is one `curl` away:
   launchdarkly  GET https://app.launchdarkly.com/api/v2/flags/{project}?env={env}
   growthbook    GET https://api.growthbook.io/api/v1/features
   unleash       POST {unleash}/api/admin/features-batch/export   (feature export)
+  grafana       pkg/services/featuremgmt/toggles_gen.json in a Grafana checkout (or any app using its registry)
 
 The converters follow the providers' documented response shapes and are
 covered by fixture tests; anything they cannot classify becomes "varies"
@@ -148,7 +149,41 @@ def from_unleash(data: dict, environment: str) -> list[dict]:
     return out
 
 
-PROVIDERS = {"launchdarkly": from_launchdarkly, "growthbook": from_growthbook, "unleash": from_unleash}
+def from_grafana(data: dict, environment: str) -> list[dict]:
+    """Grafana's generated toggle registry. A toggle marked for deletion, a GA toggle on by default, or a
+    deprecated one serves its default to everyone (operators can still override it in grafana.ini, which is
+    why plans should be reviewed). Experimental and preview toggles vary."""
+    out = []
+    for item in data.get("items", []):
+        meta, spec = item.get("metadata", {}), item.get("spec", {})
+        stage, default = spec.get("stage"), str(spec.get("expression", "false")).lower() == "true"
+        deleted = _day(meta.get("deletionTimestamp"))
+        served = (
+            default
+            if (deleted or stage in ("GA", "deprecated")) and (deleted or stage == "deprecated" or default)
+            else None
+        )
+        note = f"{spec.get('description', '')} [{stage}, owner {spec.get('codeowner', '?')}"
+        note += f", marked for deletion {deleted}]" if deleted else "]"
+        out.append(
+            _flag(
+                meta.get("name"),
+                note,
+                True,
+                served,
+                deleted or _day(meta.get("creationTimestamp")),
+                _day(meta.get("creationTimestamp")),
+            )
+        )
+    return out
+
+
+PROVIDERS = {
+    "launchdarkly": from_launchdarkly,
+    "growthbook": from_growthbook,
+    "unleash": from_unleash,
+    "grafana": from_grafana,
+}
 
 
 def convert(provider: str, data: dict, environment: str) -> dict:

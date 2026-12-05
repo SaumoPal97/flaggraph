@@ -241,7 +241,7 @@ function flagSection(sess) {
       ${ins.repoFlags ? `<label class="radio-card ${sess.flagSource === "repo" ? "on" : ""}"><input type="radio" name="fs" value="repo" ${sess.flagSource === "repo" ? "checked" : ""}>
         <b>flags.json in the repository</b><span>Found and used automatically.</span></label>` : ""}
       <label class="radio-card ${sess.flagSource === "upload" ? "on" : ""}"><input type="radio" name="fs" value="upload" ${sess.flagSource === "upload" ? "checked" : ""}>
-        <b>Upload an export</b><span>LaunchDarkly, GrowthBook, Unleash or FlagGraph JSON; the format is detected. Read in this tab only.</span>
+        <b>Upload an export</b><span>LaunchDarkly, GrowthBook, Unleash, Grafana's toggle registry or FlagGraph JSON; the format is detected. Read in this tab only.</span>
         <input id="upload" type="file" accept=".json,application/json">
         ${sess.upload ? `<span class="tag info">${esc(sess.upload.format)}: ${num(sess.upload.data.flags.length)} flags</span>` : ""}
         <span class="env">Environment <input id="env" value="${esc(sess.environment)}"></span></label>

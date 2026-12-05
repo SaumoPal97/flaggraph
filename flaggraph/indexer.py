@@ -18,6 +18,7 @@ import fnmatch
 import hashlib
 import json
 import os
+import re
 from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
@@ -47,6 +48,9 @@ DEFAULT_ACCESSORS = [
     "getBool",
 ]
 SKIP_DIRS = {"node_modules", ".git", "dist", "build", ".next", "coverage"}
+# Objects whose properties are flags: config.featureToggles.x (Grafana), _internalFeatureFlags.x, featureFlags?.x.
+# More with --flag-object / `flag_objects` in .flaggraph.toml (a call such as useFlags counts too).
+FLAG_OBJECT_RE = re.compile(r"feature(flags|toggles)$", re.IGNORECASE)
 
 
 # ---------------------------------------------------------------- data model
@@ -183,7 +187,9 @@ class Indexer:
         accessors: list[str] | None = None,
         include: list[str] | None = None,
         code_only: bool = False,
+        flag_objects: list[str] | None = None,
     ):
+        self.flag_objects = set(flag_objects or [])
         self.repo = repo
         self.code_only = code_only  # no flag-state export: flags found in code get status "unknown"
         self.include = include or ["."]
@@ -411,10 +417,48 @@ class Indexer:
             return _text(f.child_by_field_name("property"))
         return _text(f)
 
+    def _is_flag_object(self, n: Node | None) -> bool:
+        if n is None:
+            return False
+        if n.type == "identifier":
+            name = _text(n)
+        elif n.type == "member_expression":
+            name = _text(n.child_by_field_name("property"))
+        elif n.type == "call_expression":
+            name = self._callee_name(n)
+        else:
+            return False
+        return name in self.flag_objects or bool(FLAG_OBJECT_RE.search(name))
+
+    def _flag_member(self, n: Node) -> str | None:
+        """config.featureToggles.someToggle / featureToggles['a.b'] -> flag key"""
+        if n.type == "member_expression":
+            obj, prop = n.child_by_field_name("object"), n.child_by_field_name("property")
+            if prop is None or prop.type != "property_identifier" or not self._is_flag_object(obj):
+                return None
+            parent = n.parent  # flags.isEnabled(...) is a call, not a flag named "isEnabled"
+            if parent is not None and parent.type == "call_expression":
+                fn = parent.child_by_field_name("function")
+                if fn is not None and fn.id == n.id:
+                    return None
+            return _text(prop)
+        if n.type == "subscript_expression" and self._is_flag_object(n.child_by_field_name("object")):
+            return _string_value(n.child_by_field_name("index"))
+        return None
+
     def _flag_call(self, n: Node) -> tuple[str, bool] | None:
-        """isEnabled("key", fallback) -> (key, fallback)"""
+        """isEnabled("key", fallback) or config.featureToggles.key -> (key, fallback)"""
         while n.type in ("parenthesized_expression", "await_expression", "as_expression", "non_null_expression"):
+            if not n.named_children:
+                return None
             n = n.named_children[0]
+        member = self._flag_member(n)
+        if member is not None:
+            return member, False
+        return self._accessor_call(n)
+
+    def _accessor_call(self, n: Node) -> tuple[str, bool] | None:
+        """isEnabled("key", fallback) -> (key, fallback)"""
         if n.type != "call_expression" or self._callee_name(n) not in self.accessors:
             return None
         args = n.child_by_field_name("arguments")
@@ -501,6 +545,27 @@ class Indexer:
         t = n.type
         if t == "variable_declarator":
             name_n, value = n.child_by_field_name("name"), n.child_by_field_name("value")
+            if name_n is not None and name_n.type == "object_pattern" and self._is_flag_object(value):
+                # const { newNav, oldSearch: legacy } = config.featureToggles
+                for p in name_n.named_children:
+                    if p.type == "shorthand_property_identifier_pattern":
+                        key, local = _text(p), _text(p)
+                    elif p.type == "pair_pattern" and p.child_by_field_name("value") is not None:
+                        key, local = _text(p.child_by_field_name("key")), _text(p.child_by_field_name("value"))
+                    else:
+                        continue
+                    self.seen_flags.setdefault(key, False)
+                    taint[local] = (f"flag:{key}", False)
+                    self.g.rel(
+                        "READS_FLAG",
+                        fn_id,
+                        f"flag:{key}",
+                        line=_line(p),
+                        expr=_text(n)[:120],
+                        fallback=False,
+                        arms=list(arms),
+                    )
+                return None
             if value is not None:
                 self._scan(file, fn_id, value, taint, params, arms)
                 s = self.source_of(file, fn_id, value, taint, params)
@@ -643,6 +708,20 @@ class Indexer:
                         fn=fn_id,
                     )
             return
+        if t in ("member_expression", "subscript_expression"):
+            key = self._flag_member(n)
+            if key is not None:
+                self.seen_flags.setdefault(key, False)
+                self.g.rel(
+                    "READS_FLAG",
+                    fn_id,
+                    f"flag:{key}",
+                    line=_line(n),
+                    expr=_text(n)[:120],
+                    fallback=False,
+                    arms=list(arms),
+                )
+                return None
         if t == "member_expression":
             prop = _text(n.child_by_field_name("property"))
             if prop in self.config_fields:
@@ -655,7 +734,7 @@ class Indexer:
                     obj=_text(obj) if obj is not None and obj.type == "identifier" else None,
                 )
         if t == "call_expression":
-            fc = self._flag_call(n)
+            fc = self._accessor_call(n)
             if fc:
                 key, fallback = fc
                 self.seen_flags.setdefault(key, fallback)
@@ -876,15 +955,18 @@ def build_graph(
     today: date | None = None,
     accessors: list[str] | None = None,
     include: list[str] | None = None,
+    flag_objects: list[str] | None = None,
 ) -> Graph:
     repo = Path(repo)
     flags_path = Path(flags_path)
     if not flags_path.exists():  # code-only mode: plan retirements with `plan --assume`
-        return Indexer(repo, {}, accessors, include, code_only=True).run()
+        return Indexer(repo, {}, accessors, include, code_only=True, flag_objects=flag_objects).run()
     flags = load_flags(flags_path, today, stale_days)
-    return Indexer(repo, flags, accessors, include).run()
+    return Indexer(repo, flags, accessors, include, flag_objects=flag_objects).run()
 
 
 def build_from_settings(s) -> Graph:
     """Build from a config.Settings (kept duck-typed to avoid an import cycle)."""
-    return build_graph(s.repo, s.flags, stale_days=s.stale_days, accessors=s.accessors, include=s.include)
+    return build_graph(
+        s.repo, s.flags, stale_days=s.stale_days, accessors=s.accessors, include=s.include, flag_objects=s.flag_objects
+    )

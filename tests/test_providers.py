@@ -110,3 +110,39 @@ def test_growthbook():
 
 def test_unleash():
     assert served("unleash", UNLEASH) == {"u-full": True, "u-half": None, "u-off": False}
+
+
+GRAFANA = {
+    "items": [
+        {
+            "metadata": {"name": "shipped", "creationTimestamp": "2025-01-01T00:00:00Z"},
+            "spec": {"stage": "GA", "expression": "true"},
+        },
+        {
+            "metadata": {"name": "optin", "creationTimestamp": "2025-01-01T00:00:00Z"},
+            "spec": {"stage": "GA", "expression": "false"},
+        },
+        {
+            "metadata": {"name": "trial", "creationTimestamp": "2025-01-01T00:00:00Z"},
+            "spec": {"stage": "experimental", "expression": "false"},
+        },
+        {
+            "metadata": {
+                "name": "dropped",
+                "creationTimestamp": "2025-01-01T00:00:00Z",
+                "deletionTimestamp": "2026-10-16T00:00:00Z",
+            },
+            "spec": {"stage": "experimental", "expression": "false", "codeowner": "@grafana/x"},
+        },
+        {
+            "metadata": {"name": "old", "creationTimestamp": "2024-01-01T00:00:00Z"},
+            "spec": {"stage": "deprecated", "expression": "false"},
+        },
+    ]
+}
+
+
+def test_grafana():
+    assert served("grafana", GRAFANA) == {"shipped": True, "optin": None, "trial": None, "dropped": False, "old": False}
+    dropped = next(f for f in convert("grafana", GRAFANA, "production")["flags"] if f["key"] == "dropped")
+    assert dropped["last_changed"] == "2026-10-16" and "marked for deletion" in dropped["description"]

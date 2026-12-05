@@ -4,6 +4,7 @@
 flags = "flags.json"            # flag-state export (see `flaggraph import`)
 include = ["frontend/src"]      # folders to index (default: the whole repo)
 accessors = ["useUiFlag"]       # extra flag-reading functions, added to the built-in SDK list
+flag_objects = ["appFlags"]     # objects whose properties are flags (featureToggles / *FeatureFlags are built in)
 stale_days = 30                 # unchanged for this long + one value served = stale
 """
 
@@ -25,6 +26,7 @@ class Settings:
     include: list[str] = field(default_factory=lambda: ["."])
     accessors: list[str] = field(default_factory=lambda: list(DEFAULT_ACCESSORS))
     stale_days: int = 30
+    flag_objects: list[str] = field(default_factory=list)
 
 
 def load_settings(
@@ -33,6 +35,7 @@ def load_settings(
     accessors: list[str] | None = None,
     include: list[str] | None = None,
     stale_days: int | None = None,
+    flag_objects: list[str] | None = None,
 ) -> Settings:
     repo = Path(repo)
     cfg: dict = {}
@@ -46,4 +49,5 @@ def load_settings(
         include=include or cfg.get("include", ["."]),
         accessors=list(dict.fromkeys(DEFAULT_ACCESSORS + extra)),
         stale_days=stale_days if stale_days is not None else int(cfg.get("stale_days", 30)),
+        flag_objects=list(dict.fromkeys(list(cfg.get("flag_objects", [])) + list(flag_objects or []))),
     )

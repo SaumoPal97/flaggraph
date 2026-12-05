@@ -13,6 +13,8 @@ export const DEFAULT_ACCESSORS = [
   "getBool",
 ];
 export const SKIP_DIRS = new Set(["node_modules", ".git", "dist", "build", ".next", "coverage"]);
+// Objects whose properties are flags: config.featureToggles.x (Grafana), _internalFeatureFlags.x, featureFlags?.x.
+export const FLAG_OBJECT_RE = /feature(flags|toggles)$/i;
 
 const line = (n) => n.startPosition.row + 1;
 const endLine = (n) => n.endPosition.row + 1;
@@ -112,7 +114,8 @@ export class Indexer {
    * @param {Map} flags  from loadFlags (empty in code-only mode)
    * @param {{ts: Parser, tsx: Parser}} parsers  web-tree-sitter parsers
    */
-  constructor(files, flags, parsers, { accessors = DEFAULT_ACCESSORS, codeowners = "", codeOnly = false } = {}) {
+  constructor(files, flags, parsers, { accessors = DEFAULT_ACCESSORS, codeowners = "", codeOnly = false, flagObjects = [] } = {}) {
+    this.flagObjects = new Set(flagObjects);
     this.input = files;
     this.flags = flags;
     this.parsers = parsers;
@@ -317,11 +320,37 @@ export class Indexer {
     return f.type === "member_expression" ? text(field(f, "property")) : text(f);
   }
 
+  isFlagObject(n) {
+    if (!n) return false;
+    const name = n.type === "identifier" ? text(n) : n.type === "member_expression" ? text(field(n, "property"))
+      : n.type === "call_expression" ? this.calleeName(n) : null;
+    return name !== null && (this.flagObjects.has(name) || FLAG_OBJECT_RE.test(name));
+  }
+
+  /** config.featureToggles.someToggle / featureToggles['a.b'] -> flag key */
+  flagMember(n) {
+    if (n.type === "member_expression") {
+      const prop = field(n, "property");
+      if (!prop || prop.type !== "property_identifier" || !this.isFlagObject(field(n, "object"))) return null;
+      const parent = n.parent; // flags.isEnabled(...) is a call, not a flag named "isEnabled"
+      if (parent && parent.type === "call_expression" && field(parent, "function")?.id === n.id) return null;
+      return text(prop);
+    }
+    if (n.type === "subscript_expression" && this.isFlagObject(field(n, "object"))) return stringValue(field(n, "index"));
+    return null;
+  }
+
   flagCall(n) {
     while (["parenthesized_expression", "await_expression", "as_expression", "non_null_expression"].includes(n.type)) {
       if (!n.namedChildren.length) return null;
       n = n.namedChildren[0];
     }
+    const member = this.flagMember(n);
+    if (member !== null) return [member, false];
+    return this.accessorCall(n);
+  }
+
+  accessorCall(n) {
     if (n.type !== "call_expression" || !this.accessors.has(this.calleeName(n))) return null;
     const args = field(n, "arguments");
     const a = args ? args.namedChildren : [];
@@ -426,6 +455,19 @@ export class Indexer {
     const t = n.type;
     if (t === "variable_declarator") {
       const nameN = field(n, "name"), value = field(n, "value");
+      if (nameN && nameN.type === "object_pattern" && this.isFlagObject(value)) {
+        // const { newNav, oldSearch: legacy } = config.featureToggles
+        for (const p of nameN.namedChildren) {
+          let key, local;
+          if (p.type === "shorthand_property_identifier_pattern") { key = text(p); local = text(p); }
+          else if (p.type === "pair_pattern" && field(p, "value")) { key = text(field(p, "key")); local = text(field(p, "value")); }
+          else continue;
+          if (!this.seenFlags.has(key)) this.seenFlags.set(key, false);
+          taint.set(local, [`flag:${key}`, false]);
+          this.rel("READS_FLAG", fnId, `flag:${key}`, { line: line(p), expr: text(n).slice(0, 120), fallback: false, arms: [...arms] });
+        }
+        return null;
+      }
       if (value) {
         this.scan(file, fnId, value, taint, params, arms);
         const s = this.sourceOf(file, fnId, value, taint, params);
@@ -515,6 +557,14 @@ export class Indexer {
       }
       return null;
     }
+    if (t === "member_expression" || t === "subscript_expression") {
+      const key = this.flagMember(n);
+      if (key !== null) {
+        if (!this.seenFlags.has(key)) this.seenFlags.set(key, false);
+        this.rel("READS_FLAG", fnId, `flag:${key}`, { line: line(n), expr: text(n).slice(0, 120), fallback: false, arms: [...arms] });
+        return null;
+      }
+    }
     if (t === "member_expression") {
       const prop = text(field(n, "property"));
       if (this.configFields.has(prop)) {
@@ -523,7 +573,7 @@ export class Indexer {
       }
     }
     if (t === "call_expression") {
-      const fc = this.flagCall(n);
+      const fc = this.accessorCall(n);
       if (fc) {
         if (!this.seenFlags.has(fc[0])) this.seenFlags.set(fc[0], fc[1]);
         this.rel("READS_FLAG", fnId, `flag:${fc[0]}`, { line: line(n), expr: text(n).slice(0, 120), fallback: fc[1], arms: [...arms] });

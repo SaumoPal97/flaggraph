@@ -25,6 +25,22 @@ export const Page = () => {
 };
 """,
     "src/component/Banner.tsx": "const Banner = () => <p>hi</p>;\nexport default Banner;\n",
+    # Grafana-style: flags are properties of config.featureToggles
+    "src/component/Nav.tsx": """import { config } from 'core/config';
+
+export const Nav = () => {
+    const { newNav, oldSearch: legacySearch } = config.featureToggles;
+    if (!config.featureToggles.megaMenu) {
+        return null;
+    }
+    const sync = config.featureToggles['alerting.sync'] && <Sync />;
+    return newNav ? <NewNav /> : <OldNav search={legacySearch} />;
+};
+
+const NewNav = () => <nav />;
+const OldNav = (p: any) => <nav />;
+const Sync = () => <span />;
+""",
     "src/component/panels.tsx": """import { useUiFlag } from 'hooks/useUiFlag';
 
 export const NewPanel = () => {
@@ -44,6 +60,15 @@ FLAGS = {
     "flags": [
         {"key": "newBanner", "on": True, "rollout_percent": 0, "served_value": False, "last_changed": "2026-01-01"},
         {"key": "newPanel", "on": True, "rollout_percent": 0, "served_value": False, "last_changed": "2026-01-01"},
+        {"key": "newNav", "on": True, "rollout_percent": 100, "served_value": True, "last_changed": "2026-01-01"},
+        {"key": "megaMenu", "on": True, "rollout_percent": 100, "served_value": True, "last_changed": "2026-01-01"},
+        {
+            "key": "alerting.sync",
+            "on": False,
+            "rollout_percent": 0,
+            "served_value": False,
+            "last_changed": "2026-01-01",
+        },
     ],
 }
 
@@ -76,3 +101,18 @@ def test_lazy_named_import_is_followed(tmp_path):
     db = build(tmp_path)
     callers = analysis.rows(db, "MATCH (c:Function)-[:CALLS]->(g:Function {name: 'NewPanel'}) RETURN c.name AS caller")
     assert [c["caller"] for c in callers] == ["Page"]
+
+
+def test_flag_object_properties_destructuring_and_subscripts(tmp_path):
+    db = build(tmp_path)
+    reads = {
+        r["key"] for r in analysis.rows(db, "MATCH (:Function)-[:READS_FLAG]->(f:Flag) RETURN DISTINCT f.key AS key")
+    }
+    assert {"newNav", "oldSearch", "megaMenu", "alerting.sync"} <= reads
+    assert "isEnabled" not in reads  # a method call on a flag client is not a flag
+    nav = analysis.plan(db, "newNav")
+    assert "src/component/Nav.tsx::OldNav" in nav["orphans"]
+    mega = analysis.plan(db, "megaMenu")
+    assert any("early return never fires" in s["text"] for s in mega["steps"])
+    sync = analysis.plan(db, "alerting.sync")
+    assert "src/component/Nav.tsx::Sync" in sync["orphans"]

@@ -147,12 +147,24 @@ function fromUnleash(data, env) {
   });
 }
 
+function fromGrafana(data) {
+  return (data.items || []).map((item) => {
+    const meta = item.metadata || {}, spec = item.spec || {};
+    const def = String(spec.expression ?? "false").toLowerCase() === "true";
+    const deleted = day(meta.deletionTimestamp);
+    const served = (deleted || ["GA", "deprecated"].includes(spec.stage)) && (deleted || spec.stage === "deprecated" || def) ? def : null;
+    const note = `${spec.description || ""} [${spec.stage}, owner ${spec.codeowner || "?"}${deleted ? `, marked for deletion ${deleted}` : ""}]`;
+    return flagRow(meta.name, note, true, served, deleted || day(meta.creationTimestamp), day(meta.creationTimestamp));
+  });
+}
+
 /** Detect an uploaded export's format and convert it -> {format, data: flags.json} */
 export function convertExport(json, env = "production") {
   const today = new Date().toISOString().slice(0, 10);
   if (Array.isArray(json.flags)) return { format: "flaggraph", data: json };
+  if (Array.isArray(json.items) && json.items[0]?.spec?.stage !== undefined) return { format: "grafana", data: { exported_at: today, flags: fromGrafana(json) } };
   if (Array.isArray(json.items)) return { format: "launchdarkly", data: { exported_at: today, flags: fromLaunchDarkly(json, env) } };
   if (Array.isArray(json.featureEnvironments)) return { format: "unleash", data: { exported_at: today, flags: fromUnleash(json, env) } };
   if (Array.isArray(json.features)) return { format: "growthbook", data: { exported_at: today, flags: fromGrowthBook(json, env) } };
-  throw new Error("Unrecognised export: expected FlagGraph flags.json, LaunchDarkly, GrowthBook or Unleash JSON.");
+  throw new Error("Unrecognised export: expected FlagGraph flags.json, LaunchDarkly, GrowthBook, Unleash or Grafana JSON.");
 }
