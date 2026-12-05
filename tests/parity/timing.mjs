@@ -1,0 +1,16 @@
+import fs from "node:fs"; import path from "node:path"; import { createRequire } from "node:module";
+import { Parser, Language } from "web-tree-sitter"; import init, { RelateDb } from "@relate/relate-wasm";
+import { DEFAULT_ACCESSORS, Indexer, loadFlags } from "../../viewer/engine/indexer.js";
+import { staleReport } from "../../viewer/engine/analysis.js"; import { GraphStore } from "../../viewer/engine/store.js";
+const require = createRequire(import.meta.url); const repo = process.argv[2];
+await Parser.init();
+const g = (f) => Language.load(fs.readFileSync(path.join(path.dirname(require.resolve("tree-sitter-typescript/package.json")), f)));
+const ts = new Parser(); ts.setLanguage(await g("tree-sitter-typescript.wasm")); const tsx = new Parser(); tsx.setLanguage(await g("tree-sitter-tsx.wasm"));
+await init({ module_or_path: fs.readFileSync(require.resolve("@relate/relate-wasm/relate_bg.wasm")) });
+const files = []; const walk = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const f = path.join(d, e.name); if (e.isDirectory()) { if (!["node_modules",".git"].includes(e.name)) walk(f); } else if (/\.tsx?$/.test(e.name) && !e.name.endsWith(".d.ts")) files.push({ path: path.relative(repo, f), text: fs.readFileSync(f, "utf8") }); } }; walk(repo);
+let t = performance.now(); const lap = (m) => { const n = performance.now(); console.log(m, Math.round(n - t), "ms"); t = n; };
+const graph = new Indexer(files, loadFlags(JSON.parse(fs.readFileSync(process.argv[3], "utf8"))), { ts, tsx }, { accessors: [...DEFAULT_ACCESSORS, "useUiFlag"] }).run(); lap("parse+index " + files.length + " files");
+const st = new GraphStore(RelateDb); st.write(graph); lap("write to Relate");
+const r = staleReport(st.q); lap("stale report (" + r.length + " plans)");
+const slow = [...st.log].sort((a, b) => b.ms - a.ms).slice(0, 3); for (const s of slow) console.log(Math.round(s.ms), "ms", s.cypher.slice(0, 90));
+console.log("queries:", st.log.length);

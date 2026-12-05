@@ -1,0 +1,10 @@
+{
+  "name": "flaggraph",
+  "description": "Find stale feature flags and remove them safely: a code graph in Relate, a plan for every flag, and deterministic verification of the cleanup.",
+  "version": "0.3.0",
+  "author": { "name": "SaumoPal97" },
+  "homepage": "https://saumopal97.github.io/flaggraph/",
+  "repository": "https://github.com/SaumoPal97/flaggraph",
+  "license": "Apache-2.0",
+  "keywords": ["feature-flags", "refactoring", "tech-debt", "relate", "mcp"]
+}

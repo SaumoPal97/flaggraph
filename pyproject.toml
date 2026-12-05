@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "flaggraph"
-version = "0.2.0"
+version = "0.3.0"
 description = "Find stale feature flags and plan their safe removal with a code graph in Relate"
 readme = "README.md"
 license = "Apache-2.0"

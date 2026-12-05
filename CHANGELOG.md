@@ -8,6 +8,33 @@ Unreleased changes live as fragments in [`.changes/`](.changes/README.md).
 
 ## [Unreleased]
 
+## [0.3.0] — 2026-12-06
+
+### Added
+
+- The web app analyses repositories itself: paste a GitHub URL (or put `saumopal97.github.io/flaggraph/` in front
+  of one), or choose a local folder. Files go from GitHub or your disk into tree-sitter and Relate, both compiled
+  to WebAssembly, in the tab. A port of the indexer and analysis (`viewer/engine/`) runs the same Cypher as the CLI;
+  `tests/test_parity.py` checks the two engines produce identical plans (all 84 flags of the Unleash run agree).
+- Set up page: repository (GitHub URL, local folder, examples), flag tool (detected SDK, detected in-house flag
+  functions such as `useUiFlag`, flag state from the repo's `flags.json`, an uploaded LaunchDarkly / GrowthBook /
+  Unleash export, or code-only), and coding agent (Claude Code plugin, CLI auto-detect, GitHub Action, Claude
+  Desktop, Cursor / VS Code, copy a prompt).
+- Code-only mode in the CLI and the web app: without a flag export, flags found in code are `unknown` and any
+  retirement can be planned with `plan --assume true|false`.
+- `flaggraph setup` with no argument detects Claude Code, Cursor, VS Code and Claude Desktop and configures them;
+  `cursor`, `vscode` and `claude-desktop` can also be named.
+- Claude Code plugin and marketplace: `/plugin install flaggraph --marketplace SaumoPal97/flaggraph`.
+- "Under the hood" page: Relate version, graph size, the pipeline with measured timings, and a log of every
+  Cypher statement Relate executed in the tab. Relate is shown in the top bar, sidebar and overview.
+- `flaggraph export --no-plans`; the web app computes plans live from the full graph.
+- Statsig `useGateValue` is recognised as a flag read.
+
+### Changed
+
+- The "lose their last caller" query only considers functions with a dead incoming call first (same result,
+  about 30% faster on large repositories).
+
 ## [0.2.0] — 2026-12-06
 
 ### Added

@@ -5,7 +5,9 @@
 
 **Find stale feature flags, see exactly what their removal deletes, and let a coding agent clean them up safely, using a code graph in [Relate](https://github.com/relatedb/relate).**
 
-**Live demo: [saumopal97.github.io/flaggraph](https://saumopal97.github.io/flaggraph/)** (runs entirely in your browser on Relate's WebAssembly build; switch the workspace to see the real-world Unleash run)
+**Try it on any public repo, nothing to install:** put `saumopal97.github.io/flaggraph/` in front of a GitHub URL, for example
+[saumopal97.github.io/flaggraph/github.com/Unleash/unleash/tree/main/frontend/src](https://saumopal97.github.io/flaggraph/github.com/Unleash/unleash/tree/main/frontend/src),
+or open the [web app](https://saumopal97.github.io/flaggraph/) and use **Set up**. The code is fetched from GitHub, parsed with tree-sitter and analysed by Relate, all compiled to WebAssembly and running in your tab.
 
 Feature flags are how teams ship safely: wrap a feature in `if (flags.isEnabled("new-checkout"))`, roll it out, roll back if it breaks. After the rollout, the flag and the dead code path behind it usually stay in the codebase for good. Uber [wrote about this](https://www.uber.com/us/en/blog/ai-code-cleanup/): their in-house AutoClean has removed more than 16,000 stale flags and over 1,000,000 lines of code.
 
@@ -17,17 +19,37 @@ flag  ->  config field  ->  call argument  ->  parameter  ->  if / ternary / && 
 
 and any other caller along the way can keep code alive. Those are graph questions, so FlagGraph builds the graph, for any team, with any flag tool.
 
+## Built on Relate
+
+Relate does the work everywhere FlagGraph runs. The analysis is written once, as Cypher, and runs unchanged on three Relate surfaces:
+
+| Where | Relate surface | What happens there |
+|---|---|---|
+| **Your browser** ([web app](https://saumopal97.github.io/flaggraph/)) | `@relate/relate-wasm` | Build the graph of a GitHub repo or local folder, plan every flag, draw value flows, run your own Cypher. The **Under the hood** page shows the pipeline timings and a live log of every query Relate ran. |
+| **Your machine** (`flaggraph` CLI) | `relate-db`, embedded in Python | Index local code (uncommitted changes included) into one `.flaggraph/graph.rl` file, plan, and **verify** cleanups by diffing graphs. |
+| **Your coding agent** | MCP server over the embedded store | Claude Code, Cursor or any MCP client queries the same graph while it edits, then verifies its own work. |
+
+The browser engine ([`viewer/engine/`](viewer/engine/)) and the CLI engine ([`flaggraph/`](flaggraph/)) produce identical plans; [`tests/test_parity.py`](tests/test_parity.py) checks every field of every plan, and the two agree on all 84 flags of the Unleash run. Relate features in use: embedded in-process queries, single-file stores, variable-length paths (`[:FLOWS_TO*0..12]`), `all()`/`any()` list predicates over relationship lists, `UNWIND` batch writes, multi-type patterns (`[:CALLS|REFERENCES]`), `UNION`, and the WebAssembly build.
+
+## Where it runs
+
+| | Web app (browser) | CLI | Coding agent |
+|---|---|---|---|
+| **Use it to** | analyse a public GitHub repo or a local folder, rank stale flags, read plans, try what-ifs, query | index local code, plan, verify, run in CI | edit the code and verify the edit |
+| **Install** | none | `pip install "git+https://github.com/SaumoPal97/flaggraph"` | Claude Code plugin, or `flaggraph setup` |
+| **Your code goes** | GitHub (or your disk) → your tab, nowhere else | nowhere | to the model provider your agent uses |
+
 ## What it does
 
-| Command | |
+| | |
 |---|---|
+| **Set up** (web app) | Point at a GitHub URL or local folder; the flag SDK and in-house flag functions (`useUiFlag`, …) are detected; add flag state from your provider or work code-only; pick how your agent connects. |
 | `flaggraph stale` | Flags that serve one value and have not changed in 30+ days, ranked by how much dead code their removal deletes, with owning teams. Also flags read in code but deleted from the flag service, and flags nothing reads. |
-| `flaggraph plan <flag>` | The removal plan: what to inline, which branch dies, which parameters and config fields go, which functions lose their last caller, which tests change, and what blocks a full cleanup. `--assume true` plans a retirement before you flip the switch. |
+| `flaggraph plan <flag>` | The removal plan: what to inline, which branch dies, which parameters and config fields go, which functions lose their last caller, which tests change, and what blocks a full cleanup. `--assume true` plans a retirement before you flip the switch (and is how code-only mode works). |
 | `flaggraph verify <flag> --after <repo>` | Re-indexes the changed code and checks it against the original graph, deterministically ([below](#verification-without-an-llm)). |
-| `flaggraph setup claude-code` | Wires the MCP server and a cleanup skill into a repo for Claude Code ([below](#use-it-from-claude-code)). |
+| `flaggraph setup` | Detects Claude Code, Claude Desktop, Cursor and VS Code and wires FlagGraph's MCP server into them ([below](#use-it-from-claude-code)). |
 | `flaggraph import <provider> export.json` | Converts a LaunchDarkly, GrowthBook or Unleash export into `flags.json`. |
 | `flaggraph mcp` | The MCP server: `stale_flags`, `cleanup_plan`, `function_context`, `verify_cleanup`, `graph_query`. |
-| [`viewer/`](viewer/) | The web app: overview, flag table, per-flag plan, value-flow diagram and a Cypher workbench, all on Relate in the browser. |
 
 ## Try it in two minutes
 
@@ -45,6 +67,8 @@ flaggraph --repo examples/acme-shop plan legacy-tax-engine
 ```
 
 The same web app as the live demo, locally: `make viewer`, then open http://127.0.0.1:8765.
+
+No flag-service export? Delete `flags.json` (or never write one) and FlagGraph works **code-only**: it finds every flag read and plans any retirement with `plan <flag> --assume true|false`.
 
 `examples/acme-shop` is a small TypeScript store with eight flags and the hard cases on purpose:
 
@@ -70,7 +94,9 @@ flags = "flags.json"
 stale_days = 30
 ```
 
-**Flag state.** FlagGraph needs, per flag, whether it is on, the value everyone gets (if only one) and when it last changed. Export it from your provider's API and convert it:
+In the web app, **Set up** detects the SDK from `package.json` and imports, and suggests in-house wrappers it sees called with flag-like keys (on Unleash's own frontend it finds `useUiFlag` by itself).
+
+**Flag state.** FlagGraph needs, per flag, whether it is on, the value everyone gets (if only one) and when it last changed. Export it from your provider's API and convert it (or upload the export on the Set up page; the format is detected):
 
 ```bash
 curl -H "Authorization: $LD_API_KEY" "https://app.launchdarkly.com/api/v2/flags/default?env=production" > ld.json
@@ -81,12 +107,24 @@ The converters follow each provider's documented API shape and are covered by fi
 
 ## Use it from Claude Code
 
-```bash
-cd your-repo
-flaggraph setup claude-code        # writes .mcp.json and .claude/skills/flag-cleanup/SKILL.md
-flaggraph index
-claude                             # then: "Use the flag-cleanup skill to remove the stalest feature flag"
+**Plugin (one line, inside Claude Code; needs [uv](https://docs.astral.sh/uv/)):**
+
 ```
+/plugin install flaggraph --marketplace SaumoPal97/flaggraph
+```
+
+(On older Claude Code: `/plugin marketplace add SaumoPal97/flaggraph`, then `/plugin install flaggraph@flaggraph`.) It adds the MCP server and the `flag-cleanup` skill; then ask *"Use the flag-cleanup skill to remove the stalest feature flag."*
+
+**Or auto-detect every agent on your machine:**
+
+```bash
+pip install "git+https://github.com/SaumoPal97/flaggraph"
+cd your-repo
+flaggraph setup          # finds Claude Code, Cursor, VS Code (and Claude Desktop) and configures them
+flaggraph index
+```
+
+`flaggraph setup claude-code | cursor | vscode | claude-desktop` targets one. Claude Desktop's config is global, so it is only changed when named explicitly (a backup is written first).
 
 Claude Code runs on your own Claude subscription or API key; FlagGraph itself calls no LLM. The skill makes the agent follow the plan, check `function_context` before deleting anything, and call `verify_cleanup` until every check passes.
 
@@ -141,26 +179,19 @@ A sloppy cleanup of `legacy-tax-engine` that also "tidied" another flag, left `i
 
 A focused flow analysis, not a type checker ([ADR-0003](docs/adr/0003-static-analysis-scope.md)). It follows boolean flag values through the shapes above in TypeScript/TSX; values passed through classes, stored closures or dynamic property access are not followed yet, and other languages are not supported yet. Anything it cannot follow becomes a blocker in the plan, never a guess.
 
-## Relate features used
-
-* **Embedded Python API** (`relate-db`): the indexer writes the graph in-process; every plan and check is Cypher.
-* **Single-file store** (`.flaggraph/graph.rl`), one per repository.
-* **Cypher**: variable-length paths, `all()`/`any()` list predicates, `UNWIND` batch writes, list properties on relationships, `UNION`, multi-type relationship patterns.
-* **MCP**: FlagGraph is an MCP server over the embedded store, for Claude Code and other agents.
-* **WebAssembly** (`@relate/relate-wasm`): the web app loads the graph into Relate in the browser; every diagram, table and console query runs there.
-
 ## Development
 
 ```bash
 pip install -e ".[dev]"
 make check          # ruff lint + format check + pytest (CI runs it on Linux, macOS and Windows)
+cd tests/parity && npm install   # enables the browser-vs-CLI parity tests
 ```
 
 Conventions follow Relate's: [Keep a Changelog](CHANGELOG.md) with change fragments in [`.changes/`](.changes/README.md), decision records in [`docs/adr/`](docs/adr/), CI with a fresh-install smoke test, tag-driven releases. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Built with
 
-tree-sitter + tree-sitter-typescript (parsing), Relate (graph), rich (terminal), the MCP Python SDK. Inspired by Uber's AutoClean write-up; no Uber code is used. The Unleash run analyses Unleash's public source; nothing from it is copied here.
+Relate (graph, as a Python library and as WebAssembly), tree-sitter + tree-sitter-typescript (parsing, natively and as WebAssembly), rich (terminal), the MCP Python SDK. Inspired by Uber's AutoClean write-up; no Uber code is used. The Unleash run analyses Unleash's public source; nothing from it is copied here.
 
 **AI assistance:** built with substantial help from Claude (Anthropic) via Claude Code, for design discussion, code generation and testing. All code was reviewed and run by the author.
 

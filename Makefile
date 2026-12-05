@@ -20,5 +20,5 @@ demo:
 
 viewer:
 	flaggraph --repo examples/acme-shop index
-	flaggraph --repo examples/acme-shop export --out viewer/data/acme-shop.json --name "acme-shop (demo)"
+	flaggraph --repo examples/acme-shop export --no-plans --out viewer/data/acme-shop.json --name "acme-shop (demo)"
 	python3 -m http.server 8765 --directory viewer

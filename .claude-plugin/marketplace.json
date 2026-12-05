@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "flaggraph",
+  "description": "FlagGraph for Claude Code: stale feature flag cleanup with a code graph in Relate",
+  "owner": { "name": "SaumoPal97" },
+  "plugins": [
+    {
+      "name": "flaggraph",
+      "description": "MCP tools (stale_flags, cleanup_plan, function_context, verify_cleanup, graph_query) and the flag-cleanup skill",
+      "source": "./claude-plugin",
+      "category": "development"
+    }
+  ]
+}

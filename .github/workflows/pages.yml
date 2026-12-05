@@ -32,7 +32,7 @@ jobs:
       - name: Export the demo workspace
         run: |
           flaggraph --repo examples/acme-shop index
-          flaggraph --repo examples/acme-shop export --out viewer/data/acme-shop.json --name "acme-shop (demo)"
+          flaggraph --repo examples/acme-shop export --no-plans --out viewer/data/acme-shop.json --name "acme-shop (demo)"
       # viewer/data/unleash.json is committed: rebuilding it needs a clone of Unleash (see examples/unleash).
       - uses: actions/upload-pages-artifact@v5
         with:

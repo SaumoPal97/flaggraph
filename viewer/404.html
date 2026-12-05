@@ -1,0 +1,14 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>FlagGraph</title>
+<script>
+  // GitHub Pages serves this for unknown paths. Turn
+  //   /flaggraph/github.com/owner/repo[/tree/branch/path]  into  /flaggraph/?repo=github.com/owner/repo/...
+  var base = "/flaggraph/";
+  var p = location.pathname;
+  if (p.indexOf(base) === 0 && p.length > base.length) {
+    location.replace(base + "?repo=" + encodeURIComponent(p.slice(base.length)) + location.hash);
+  } else {
+    location.replace(base);
+  }
+</script>

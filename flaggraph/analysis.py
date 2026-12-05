@@ -79,6 +79,7 @@ def plan(db, key: str, assume: bool | None = None) -> dict:
         out["verdict"] = {
             "active": "keep: the flag still serves different values to different users",
             "recent": "wait: rolled out recently, not stale yet",
+            "unknown": "flag state not provided: choose the value it will be retired at",
         }.get(flag["status"], "keep")
         out["steps"] = []
         return out
@@ -313,7 +314,10 @@ def plan(db, key: str, assume: bool | None = None) -> dict:
         cands = rows(
             db,
             """
-            MATCH (c:Function)-[k:CALLS|REFERENCES]->(g:Function)
+            MATCH (d:Function)-[dk:CALLS|REFERENCES]->(g:Function)
+            WHERE NOT d.is_test AND (d.id IN $dead_callers OR any(a IN dk.arms WHERE a IN $dead_arms))
+            WITH DISTINCT g
+            MATCH (c:Function)-[k:CALLS|REFERENCES]->(g)
             WHERE NOT c.is_test
             WITH g, collect({caller: c.id, arms: k.arms}) AS calls
             WHERE all(x IN calls WHERE x.caller IN $dead_callers
@@ -370,6 +374,8 @@ def plan(db, key: str, assume: bool | None = None) -> dict:
         )
     if flag.get("in_service"):
         steps.append({"kind": "delete_flag", "text": f"After merge, delete `{key}` from the flag service."})
+    elif flag["status"] != "missing":
+        steps.append({"kind": "delete_flag", "text": f"After merge, delete `{key}` from your flag service."})
     else:
         steps.insert(
             0,

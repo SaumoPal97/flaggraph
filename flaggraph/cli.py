@@ -151,7 +151,7 @@ def cmd_export(args) -> int:
     db = open_db(_db_path(args))
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
-    data = export(db, repo_name=args.name or Path(args.repo).resolve().name, scope=args.scope)
+    data = export(db, repo_name=args.name or Path(args.repo).resolve().name, scope=args.scope, plans=not args.no_plans)
     out.write_text(json.dumps(data, separators=(",", ":"), default=str))
     console.print(f"[green]wrote[/] {out}")
     return 0
@@ -171,13 +171,19 @@ def cmd_import(args) -> int:
 
 
 def cmd_setup(args) -> int:
-    from .setup_agent import setup_claude_code
+    from .setup_agent import setup
 
-    written = setup_claude_code(Path(args.repo), github_action=args.github_action, portable=args.portable)
-    for w in written:
-        console.print(f"[green]wrote[/] {w}")
+    res = setup(Path(args.repo), agent=args.agent, github_action=args.github_action, portable=args.portable)
+    if args.agent == "auto":
+        found = ", ".join(f"{a} ({why})" for a, why in res["detected"].items()) or "none (configuring Claude Code)"
+        console.print(f"Detected: {found}")
+    for agent, written in res["configured"].items():
+        for w in written:
+            console.print(f"[green]{agent}[/] wrote {w}")
+    for agent, why in res["skipped"].items():
+        console.print(f"[yellow]{agent}[/] skipped: {why}")
     console.print(
-        "\nNext: run [bold]flaggraph index[/] here, then start [bold]claude[/] in this folder and ask:\n"
+        "\nNext: run [bold]flaggraph index[/] here, then ask your agent:\n"
         '  "Use the flag-cleanup skill to find and remove the stalest feature flag."'
     )
     if args.github_action:
@@ -230,6 +236,7 @@ def main(argv: list[str] | None = None) -> int:
         default="full",
         help="relevant: only what the flag views need (for large repos)",
     )
+    e.add_argument("--no-plans", action="store_true", help="omit per-flag plans (the web app computes them live)")
     e.set_defaults(fn=cmd_export)
     i = sub.add_parser("import", help="convert a flag service's API export to flags.json")
     i.add_argument("provider", choices=["launchdarkly", "growthbook", "unleash"])
@@ -238,8 +245,10 @@ def main(argv: list[str] | None = None) -> int:
     i.add_argument("--out", default="flags.json")
     i.set_defaults(fn=cmd_import)
     sub.add_parser("mcp", help="run the MCP server (stdio) for coding agents").set_defaults(fn=cmd_mcp)
-    su = sub.add_parser("setup", help="wire FlagGraph into a coding agent for this repo")
-    su.add_argument("agent", choices=["claude-code"])
+    su = sub.add_parser("setup", help="wire FlagGraph into your coding agents (auto-detected)")
+    su.add_argument(
+        "agent", nargs="?", default="auto", choices=["auto", "claude-code", "cursor", "vscode", "claude-desktop"]
+    )
     su.add_argument("--github-action", action="store_true", help="also add a weekly cleanup workflow")
     su.add_argument("--portable", action="store_true", help="use `flaggraph` from PATH in .mcp.json")
     su.set_defaults(fn=cmd_setup)

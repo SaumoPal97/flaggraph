@@ -39,7 +39,8 @@ DEFAULT_ACCESSORS = [
     "useFeatureIsOn",  # GrowthBook
     "isFeatureEnabled",
     "useFeatureFlagEnabled",  # PostHog
-    "checkGate",  # Statsig
+    "checkGate",
+    "useGateValue",  # Statsig
     "getBooleanValue",
     "useBooleanFlagValue",  # OpenFeature
     "hasFeature",  # Flagsmith
@@ -176,9 +177,15 @@ def owner_of(path: str, rules: list[tuple[str, str]]) -> str | None:
 
 class Indexer:
     def __init__(
-        self, repo: Path, flags: dict[str, dict], accessors: list[str] | None = None, include: list[str] | None = None
+        self,
+        repo: Path,
+        flags: dict[str, dict],
+        accessors: list[str] | None = None,
+        include: list[str] | None = None,
+        code_only: bool = False,
     ):
         self.repo = repo
+        self.code_only = code_only  # no flag-state export: flags found in code get status "unknown"
         self.include = include or ["."]
         self.flags = flags
         self.accessors = set(accessors or DEFAULT_ACCESSORS)
@@ -769,7 +776,19 @@ class Indexer:
         keys = set(self.flags) | set(self.seen_flags)
         for key in sorted(keys):
             f = self.flags.get(key)
-            if f is None:
+            if f is None and self.code_only:
+                f = {
+                    "key": key,
+                    "description": "Found in code; flag state not provided",
+                    "in_service": None,
+                    "on": None,
+                    "rollout_percent": None,
+                    "served_value": None,
+                    "last_changed": None,
+                    "days_unchanged": None,
+                    "status": "unknown",
+                }
+            elif f is None:
                 fallback = self.seen_flags.get(key, False)
                 f = {
                     "key": key,
@@ -830,7 +849,10 @@ def build_graph(
     include: list[str] | None = None,
 ) -> Graph:
     repo = Path(repo)
-    flags = load_flags(Path(flags_path), today, stale_days)
+    flags_path = Path(flags_path)
+    if not flags_path.exists():  # code-only mode: plan retirements with `plan --assume`
+        return Indexer(repo, {}, accessors, include, code_only=True).run()
+    flags = load_flags(flags_path, today, stale_days)
     return Indexer(repo, flags, accessors, include).run()
 
 

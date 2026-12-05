@@ -51,6 +51,28 @@ jobs:
       - run: pip install -e ".[dev]"
       - run: pytest -q
 
+  parity:
+    name: Browser engine matches the CLI engine
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - run: pip install -e ".[dev]"
+      - run: npm install --no-audit --no-fund
+        working-directory: tests/parity
+      - run: pytest -q tests/test_parity.py -rs
+      - name: Validate the Claude Code plugin and marketplace
+        run: |
+          npm install -g @anthropic-ai/claude-code
+          claude plugin validate claude-plugin
+          claude plugin validate .
+
   install-smoke:
     name: Fresh install runs the README quickstart (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
