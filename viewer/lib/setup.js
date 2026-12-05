@@ -107,11 +107,12 @@ export async function analyseGitHub(input, { include = [], ref = "", token = "",
     const got = await fetchRepo(parsed, { include, token, maxFiles, onProgress: progress("fetch") });
     if (!got.files.length) throw new Error("No TypeScript (.ts / .tsx) files found there. Check the folder or branch.");
     const label = `${parsed.owner}/${parsed.repo}${parsed.path ? `/${parsed.path}` : ""}`;
-    const source = { kind: "github", label, url: `https://github.com/${parsed.owner}/${parsed.repo}${parsed.path ? `/tree/${got.ref}/${parsed.path}` : ""}`,
+    const share = `github.com/${parsed.owner}/${parsed.repo}${parsed.path || parsed.ref ? `/tree/${got.ref}${parsed.path ? `/${parsed.path}` : ""}` : ""}`;
+    const source = { kind: "github", label, share, url: `https://github.com/${parsed.owner}/${parsed.repo}${parsed.path ? `/tree/${got.ref}/${parsed.path}` : ""}`,
       sha: got.sha, ref: got.ref, total: got.total, skipped: got.skipped };
     finish("fetch", performance.now() - t0, `${num(got.files.length)} files`);
     await newSession(source, got.files, got.extras, extraAccessors);
-    if (thenOpen) location.hash = "#/overview";
+    if (thenOpen) location.hash = typeof thenOpen === "string" ? thenOpen : "#/overview";
   } catch (e) {
     fail(e);
   }

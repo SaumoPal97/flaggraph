@@ -1,7 +1,7 @@
 // Overview, Flags, flag detail and Query views. All data comes from Cypher against Relate (S.store).
 import { diagram, FLOW_QUERIES } from "./diagram.js";
 import { getPlan, q, S, statusOf } from "./state.js";
-import { $, $$, badge, bindCopies, copy, esc, icon, md, ms, num, serves, short, STATUS_LABEL } from "./ui.js";
+import { $, $$, badge, bindCopies, copy, esc, icon, md, ms, num, serves, shareLink, short, STATUS_LABEL } from "./ui.js";
 
 const view = () => $("#view");
 const kpi = (label, value, hint) =>
@@ -187,6 +187,7 @@ export function renderFlag(key, tab = "plan", assumeArg) {
       <p>${badge(st)} ${p.assumed ? `<span class="tag info">what-if: retired at ${p.value}</span>` : ""} <span style="margin-left:8px">${esc(p.description || "")}</span></p>
     </div><div class="actions">
       ${whatIf}
+      ${shareLink(S.ws, "#") ? `<button class="btn" id="copy-link">${icon.link}Copy link</button>` : ""}
       ${steps.length ? `<button class="btn" id="copy-plan">${icon.copy}Copy plan</button><button class="btn primary" id="copy-prompt">${icon.code}Copy agent prompt</button>` : ""}
     </div></div>
     ${p.verdict !== "clean up" ? `<div class="notice ${["active", "recent", "unknown"].includes(st) ? "warn" : ""}"><span>ⓘ</span><span>${esc(p.verdict)}${canAssume && assume === null ? ": pick true or false above to see what that retirement deletes" : ""}.</span></div>` : ""}
@@ -202,6 +203,7 @@ export function renderFlag(key, tab = "plan", assumeArg) {
       `<a data-tab="${id}" class="${tab === id ? "on" : ""}" href="${base}/${id}${suffix}">${label}${n != null ? `<span class="count">${n}</span>` : ""}</a>`).join("")}</div>
     <div id="tab"></div></div>`;
   if ($("#copy-plan")) $("#copy-plan").onclick = () => copy(planMd, "Plan");
+  if ($("#copy-link")) $("#copy-link").onclick = () => copy(shareLink(S.ws, `${base}/${tab}${suffix}`), "Link to this plan");
   if ($("#copy-prompt")) $("#copy-prompt").onclick = () => copy(prompt, "Agent prompt");
 
   const el = $("#tab");

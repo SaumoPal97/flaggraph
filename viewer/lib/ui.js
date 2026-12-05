@@ -36,4 +36,14 @@ export const icon = {
   code: '<svg viewBox="0 0 16 16"><path d="M5 4L1 8l4 4M11 4l4 4-4 4"/></svg>',
   plus: '<svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg>',
   check: '<svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg>',
+  link: '<svg viewBox="0 0 16 16"><path d="M6.5 9.5l3-3M7 4.5l1.2-1.2a2.6 2.6 0 013.7 3.7L10.7 8.2M9 11.5l-1.2 1.2a2.6 2.6 0 01-3.7-3.7L5.3 7.8"/></svg>',
 };
+
+/** A link that reopens the current workspace at `hash` (null when the workspace cannot be reopened from a URL). */
+export function shareLink(ws, hash) {
+  const base = `${location.origin}${location.pathname.replace(/index\.html$/, "")}`;
+  if (ws?.kind === "example") return `${base}?ws=${encodeURIComponent(ws.id)}${hash}`;
+  if (ws?.kind !== "github" || !ws.source?.share) return null;
+  // GitHub Pages serves 404.html for unknown paths, which turns /flaggraph/github.com/o/r into ?repo=...
+  return location.hostname.endsWith("github.io") ? `${base}${ws.source.share}${hash}` : `${base}?repo=${encodeURIComponent(ws.source.share)}${hash}`;
+}

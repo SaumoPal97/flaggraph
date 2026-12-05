@@ -43,9 +43,11 @@ async function boot() {
   const repo = params.get("repo");
   if (repo) {
     // .../flaggraph/github.com/owner/repo (via 404.html) or ?repo=github.com/owner/repo
+    // a shared link may point past the overview: .../github.com/o/r#/flag/some-flag/flow
+    const target = /^#\/(flag|flags|query|relate)\b/.test(location.hash) ? location.hash : "#/overview";
     history.replaceState(null, "", location.pathname + "#/setup");
     route();
-    await analyseGitHub(repo, { thenOpen: true, extraAccessors: (params.get("accessor") || "").split(",").filter(Boolean) });
+    await analyseGitHub(repo, { thenOpen: target, extraAccessors: (params.get("accessor") || "").split(",").filter(Boolean) });
     return;
   }
   await loadExample(params.get("ws") || localStorage.getItem("flaggraph.ws") || "acme-shop");
