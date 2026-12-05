@@ -8,6 +8,55 @@ Unreleased changes live as fragments in [`.changes/`](.changes/README.md).
 
 ## [Unreleased]
 
+## [0.4.0] — 2026-12-06
+
+### Added
+
+- `flaggraph setup codex` and `flaggraph setup windsurf` (global configs, backed up first; never touched by
+  plain `flaggraph setup`).
+- Flag objects: `config.featureToggles.x`, `featureToggles['a.b']` and `const { a } = config.featureToggles`
+  (objects named `*featureToggles` / `*FeatureFlags`, more via `flag_objects` or `--flag-object`).
+- Flag key constants: `getBooleanValue(FlagKeys.X, …)` resolved through object-literal constants and enums.
+- Wrapper functions that only return a flag read (`isNewNavEnabled()`, generated `useFlagX()` hooks) count as
+  flag reads where they are called.
+- `flaggraph import grafana` for Grafana's toggle registry, and a Grafana workspace in the web app with real
+  flag state: 30 shipped toggles still read in the frontend, 876 dead lines.
+- README screenshots (Grafana overview, value flow, Under the hood) and a GIF of verifying a pull request.
+- Shareable plan links: `saumopal97.github.io/flaggraph/github.com/owner/repo#/flag/<key>` analyses the repo and
+  opens that flag's plan; every flag page has a **Copy link** button (GitHub and example workspaces).
+- Plans include `remove_local` steps when the cleanup leaves a variable without a use: the variable that held
+  the flag value, or a config object that was only read for the flag (`const cfg = loadConfig();`). Found by a
+  real agent dry run, where the leftover passed every existing check.
+- `flaggraph verify` has a ninth check, `no_unused_locals`.
+- **Verify a pull request in the browser** (web app, "Verify a PR"): paste a PR URL; FlagGraph downloads the base
+  branch and the files the PR changed, builds both graphs in Relate (WASM), infers which flag was removed and the
+  value it was retired at, and runs the nine checks. On Unleash's own merged flag-cleanup PRs it finds components
+  the cleanups left behind with no callers (`FavoriteIconCell` after #11686, `StrategyVariants` after #11739).
+- `flaggraph verify --assume true|false` for repositories without flag state (code-only).
+- Plan steps that delete a whole branch carry `dead_start` / `dead_end`.
+
+### Changed
+
+- Agent integration is tool-neutral: the Set up page and README lead with "any MCP client", with Cursor,
+  VS Code (Copilot), Codex, Windsurf, Claude Code and Claude Desktop as equal examples. The copied prompt is
+  a plain instruction to use the flaggraph MCP tools instead of a Claude-specific skill.
+- Web app typography (Public Sans, JetBrains Mono) and tighter tables; long owner lists collapse to
+  "first team +N" with the full list on hover.
+- `no_constant_branches` reports only constant conditions the change introduced (per-file `const_lines` in the
+  graph), not pre-existing idioms such as `x || false`.
+- `stays_in_scope` recognises renames: a deleted function whose body reappears unchanged under another name
+  (`NewEditChange` -> `EditChange`). Function hashes no longer include the function's name.
+
+### Fixed
+
+- Plan steps come out in a fixed order (file, line) in both engines, independent of file-walk order.
+- Under the hood no longer shows "0 ms" for the Cypher stage of prebuilt snapshots, whose ranking the CLI computed.
+
+### Removed
+
+- `getBool` is no longer a built-in flag accessor: it matched generic helpers such as Grafana's localStorage
+  `store.getBool`. Add it with `--accessor getBool` if your SDK uses it.
+
 ## [0.3.0] — 2026-12-06
 
 ### Added
