@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+.flaggraph/
+*.egg-info/
+.DS_Store
+node_modules/

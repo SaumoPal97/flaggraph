@@ -1,0 +1,12 @@
+/src/checkout/  @acme/checkout
+/src/admin/     @acme/checkout
+/src/payments/  @acme/payments
+/src/tax/       @acme/tax
+/src/ui/        @acme/web
+/src/promo/     @acme/web
+/src/search/    @acme/discovery
+/src/recs/      @acme/discovery
+/src/cart/      @acme/cart
+/src/flags/     @acme/platform
+/src/config.ts  @acme/platform
+/tests/         @acme/qa

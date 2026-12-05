@@ -1,0 +1,14 @@
+{
+  "source": "Example export in the shape of a feature-flag service (LaunchDarkly / Unleash / GrowthBook style)",
+  "exported_at": "2026-12-06",
+  "flags": [
+    {"key": "new-checkout-pipeline", "description": "Route orders through the new pipeline", "on": true, "rollout_percent": 100, "served_value": true,  "last_changed": "2026-07-14", "created": "2026-03-02"},
+    {"key": "paypal-wallet",         "description": "Offer PayPal at checkout",              "on": true, "rollout_percent": 100, "served_value": true,  "last_changed": "2026-09-30", "created": "2026-06-11"},
+    {"key": "legacy-tax-engine",     "description": "Kill switch for the old tax engine",    "on": true, "rollout_percent": 0,   "served_value": false, "last_changed": "2026-04-21", "created": "2025-11-01"},
+    {"key": "express-shipping-banner","description": "Show the express shipping banner",    "on": true, "rollout_percent": 100, "served_value": true,  "last_changed": "2026-08-02", "created": "2026-05-20"},
+    {"key": "recommendations-v2",    "description": "New ranking model for the home feed",   "on": true, "rollout_percent": 100, "served_value": true,  "last_changed": "2026-10-01", "created": "2026-07-01"},
+    {"key": "one-click-reorder",     "description": "A/B test: one-click reorder button",    "on": true, "rollout_percent": 50,  "served_value": null,  "last_changed": "2026-11-20", "created": "2026-11-01"},
+    {"key": "holiday-promo-2026",    "description": "Holiday promo banner",                  "on": true, "rollout_percent": 100, "served_value": true,  "last_changed": "2026-12-01", "created": "2026-11-28"},
+    {"key": "old-cart-merge",        "description": "Merge guest cart on login (old)",       "on": false,"rollout_percent": 0,   "served_value": false, "last_changed": "2025-12-10", "created": "2025-02-01"}
+  ]
+}
