@@ -73,8 +73,9 @@ jobs:
           F=/tmp/judge/bin/flaggraph
           $F --version
           $F --repo examples/acme-shop index
-          $F --repo examples/acme-shop stale | tee stale.txt
-          grep -q legacy-tax-engine stale.txt
+          $F --repo examples/acme-shop stale
+          $F --repo examples/acme-shop --json stale > stale.json
+          grep -q legacy-tax-engine stale.json
           $F --repo examples/acme-shop plan legacy-tax-engine | tee plan.txt
           grep -q "11 dead lines" plan.txt
           $F --repo examples/acme-shop export --out /tmp/data.json

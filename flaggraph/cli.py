@@ -56,7 +56,7 @@ def cmd_flags(args) -> int:
         return 0
     t = Table(title="Flags")
     for c in ("flag", "status", "serves", "rollout", "unchanged", "code reads"):
-        t.add_column(c)
+        t.add_column(c, overflow="fold", no_wrap=c == "flag")
     colors = {"stale": "red", "missing": "magenta", "active": "green", "recent": "yellow"}
     for f in data:
         t.add_row(
@@ -79,7 +79,7 @@ def cmd_stale(args) -> int:
         return 0
     t = Table(title="Stale flags, ranked by dead code removed")
     for c in ("flag", "always", "unchanged", "dead lines", "files", "owners", "verdict"):
-        t.add_column(c)
+        t.add_column(c, overflow="fold", no_wrap=c == "flag")
     for r in report:
         verdict = (
             "partial: other callers"
