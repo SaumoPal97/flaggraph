@@ -52,3 +52,24 @@ def test_sloppy_cleanup_fails(demo_copy, demo_db, tmp_path):
     assert c["stays_in_scope"] == "fail"
     assert c["no_constant_branches"] == "fail"
     assert c["planned_deletions"] == "warn"
+
+
+def test_unused_local_after_inlining_fails(demo_copy, demo_db, tmp_path):
+    """What a real agent run left behind: the flag inlined, but `const cfg = loadConfig();` kept."""
+    config = (demo_copy / "src/config.ts").read_text()
+    config = config.replace("  useNewPipeline: boolean;\n", "").replace(
+        '    useNewPipeline: flags.isEnabled("new-checkout-pipeline", false),\n', ""
+    )
+    (demo_copy / "src/config.ts").write_text(config)
+    order = (demo_copy / "src/checkout/order.ts").read_text()
+    (demo_copy / "src/checkout/order.ts").write_text(
+        order.replace("processOrder(order, cfg.useNewPipeline)", "processOrder(order, true)")
+    )
+    res = verify(demo_db, index(demo_copy, tmp_path, "after.rl"), demo_copy, "new-checkout-pipeline")
+    assert checks(res)["no_unused_locals"] == "fail"
+    assert "handleOrder.cfg" in next(c["detail"] for c in res["checks"] if c["check"] == "no_unused_locals")
+    # and removing the declaration fixes it
+    fixed = (demo_copy / "src/checkout/order.ts").read_text().replace("  const cfg = loadConfig();\n", "")
+    (demo_copy / "src/checkout/order.ts").write_text(fixed.replace('import { loadConfig } from "../config";\n', ""))
+    res = verify(demo_db, index(demo_copy, tmp_path, "after2.rl"), demo_copy, "new-checkout-pipeline")
+    assert res["passed"], res

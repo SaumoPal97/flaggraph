@@ -161,7 +161,7 @@ const KIND = {
   inline_flag: ["Inline flag", ""], inline_argument: ["Inline argument", ""], remove_branch: ["Remove branch", "danger"],
   unwrap_branch: ["Unwrap", ""], simplify_condition: ["Simplify", ""], remove_param: ["Remove param", "danger"],
   remove_field: ["Remove field", "danger"], keep_field: ["Keep field", ""], delete_function: ["Delete function", "danger"],
-  update_test: ["Update test", ""], delete_flag: ["Flag service", "info"], note: ["Note", "info"],
+  update_test: ["Update test", ""], remove_local: ["Remove variable", "danger"], delete_flag: ["Flag service", "info"], note: ["Note", "info"],
 };
 
 export function renderFlag(key, tab = "plan", assumeArg) {

@@ -113,6 +113,9 @@ export function plan(q, key, assume = null) {
            b.simple AS simple, b.condition AS condition, b.then_start AS ts, b.then_end AS te,
            b.else_start AS es, b.else_end AS ee, fn.id AS fn, fn.name AS fn_name`, { srcs: [...values.keys()] });
   const deadArms = new Set();
+  const deadRanges = new Map(); // fn -> [[start, end]]
+  const decidedLines = new Set(); // `${fn}|${line}` of conditions that disappear
+  const addRange = (fn, a, b) => { if (!deadRanges.has(fn)) deadRanges.set(fn, []); deadRanges.get(fn).push([a, b]); };
   const steps = [];
   let deadLines = 0;
   const touched = new Set();
@@ -143,6 +146,8 @@ export function plan(q, key, assume = null) {
     const [live, dead] = val ? ["then", "else"] : ["else", "then"];
     const [ds, de] = dead === "else" ? [g.es, g.ee] : [g.ts, g.te];
     deadArms.add(`${g.branch}:${dead}`);
+    decidedLines.add(`${g.fn}|${g.line}`);
+    if (ds != null && de != null && (de > ds || ["if", "early_return"].includes(g.kind))) addRange(g.fn, ds, de);
     if (g.es !== null && g.es !== undefined) {
       const n = de && de > ds ? de - ds + 1 : ["if", "early_return"].includes(g.kind) ? 1 : 0;
       deadLines += n;
@@ -161,6 +166,7 @@ export function plan(q, key, assume = null) {
       if (!val && g.ts) {
         deadArms.add(`${g.branch}:then`);
         deadLines += g.te - g.ts + 1;
+        addRange(g.fn, g.ts, g.te);
       }
     }
   }
@@ -215,7 +221,38 @@ export function plan(q, key, assume = null) {
       text: `Delete \`${o.name}\` (${o.file}:${o.start}-${o.end}, ${o.loc} lines): its only callers were in the dead branch.` });
   }
 
-  // 6. tests that pin the old behaviour
+  // 6. local variables left without a use (the flag value, or a config object read only for the flag)
+  const orphanIds = new Set(orphans.map((o) => o.id));
+  const flagLines = new Set(reads.map((r) => `${r.fn}|${r.line}`));
+  const consumedReads = new Set([
+    ...flows.filter((r) => values.has(r.s) && r.s.startsWith("field:")).map((r) => `${r.fn}|${r.line}`),
+    ...guards.filter((g) => g.sid.startsWith("field:")).map((g) => `${g.fn}|${g.line}`),
+  ]);
+  const fieldObjs = new Set(q(`MATCH (fn:Function)-[r:READS_FIELD]->(f:ConfigField) WHERE f.id IN $fields AND r.obj IS NOT NULL
+                               RETURN fn.id AS fn, r.obj AS obj, r.line AS line`, { fields: [...values.keys()].filter((t) => t.startsWith("field:")) })
+    .filter((r) => consumedReads.has(`${r.fn}|${r.line}`)).map((r) => `${r.fn}|${r.obj}|${r.line}`));
+  const fnLocals = q("UNWIND $fns AS id MATCH (f:Function {id: id}) RETURN f.id AS fn, f.name AS name, f.locals AS locals",
+    { fns: [...touched].filter((t) => !orphanIds.has(t)).sort() });
+  for (const f of fnLocals) {
+    const ranges = deadRanges.get(f.fn) || [];
+    for (const enc of f.locals || []) {
+      const at = enc.indexOf("@");
+      const name = enc.slice(0, at);
+      const [declS, useS] = [enc.slice(at + 1, enc.indexOf(":", at)), enc.slice(enc.indexOf(":", at) + 1)];
+      const decl = Number(declS);
+      const uses = useS ? useS.split(",").map(Number) : [];
+      if (!uses.length || ranges.some(([a, b]) => a <= decl && decl <= b)) continue;
+      const holdsFlag = flagLines.has(`${f.fn}|${decl}`);
+      const gone = (u) => ranges.some(([a, b]) => a <= u && u <= b) || fieldObjs.has(`${f.fn}|${name}|${u}`) || (holdsFlag && decidedLines.has(`${f.fn}|${u}`));
+      if (uses.every(gone)) {
+        deadLines += 1;
+        steps.push({ kind: "remove_local", file: f.fn.split("::")[0], line: decl, fn: f.fn,
+          text: `In \`${f.name}\`, \`${name}\` (line ${decl}) has no use left after the steps above: delete its declaration.` });
+      }
+    }
+  }
+
+  // 7. tests that pin the old behaviour
   const tests = q(`
     MATCH (t:File)-[m:MENTIONS_FLAG]->(:Flag {id: $id})
     RETURN DISTINCT t.path AS file, 'sets the flag' AS why, m.line AS line

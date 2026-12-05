@@ -10,6 +10,7 @@ those properties are graph questions, so here they are deterministic queries:
   no_constant_params   no parameter left that every caller sets to the same literal
   no_constant_branches no `if (true)` / `false ? a : b` left behind
   no_new_orphans       no function lost all its callers without being deleted
+  no_unused_locals     no variable the cleanup made useless is left declared
   planned_deletions    functions the plan said would die are actually gone
 """
 
@@ -145,7 +146,24 @@ def verify(before_db, after_db, after_repo: str | Path, key: str) -> dict:
         else "lost all callers but still present: " + ", ".join(new_orphans),
     )
 
-    # 8. the plan's deletions happened
+    # 8. no local variable left without a use
+    def _local_uses(db) -> dict[tuple[str, str], int]:
+        out = {}
+        for r in rows(db, "MATCH (f:Function) WHERE f.locals IS NOT NULL RETURN f.id AS id, f.locals AS locals"):
+            for enc in r["locals"]:
+                name, rest = enc.split("@", 1)
+                out[(r["id"], name)] = len([u for u in rest.split(":", 1)[1].split(",") if u])
+        return out
+
+    lb, la = _local_uses(before_db), _local_uses(after_db)
+    unused = [f"{fid.split('::')[-1]}.{name}" for (fid, name), n in la.items() if n == 0 and lb.get((fid, name), 0) > 0]
+    check(
+        "no_unused_locals",
+        not unused,
+        "no variable left without a use" if not unused else "declared but no longer used: " + ", ".join(unused),
+    )
+
+    # 9. the plan's deletions happened
     still = [o for o in p.get("orphans", []) if o in fa]
     check(
         "planned_deletions",

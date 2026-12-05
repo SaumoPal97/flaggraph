@@ -393,6 +393,28 @@ export class Indexer {
     return found;
   }
 
+  /** Local variables of a function as "name@declLine:use,use" (lines where the name is used). */
+  locals(fn) {
+    const body = fn.node ? field(fn.node, "body") : null;
+    if (!body) return [];
+    const decls = new Map();
+    for (const n of walk(body)) {
+      if (n.type === "variable_declarator") {
+        const nm = field(n, "name");
+        if (nm && nm.type === "identifier" && !decls.has(text(nm))) decls.set(text(nm), [line(n), nm.id]);
+      }
+    }
+    if (!decls.size) return [];
+    const uses = new Map([...decls.keys()].map((k) => [k, []]));
+    for (const n of walk(body)) {
+      if (n.type === "identifier" || n.type === "shorthand_property_identifier") {
+        const d = decls.get(text(n));
+        if (d && n.id !== d[1]) uses.get(text(n)).push(line(n));
+      }
+    }
+    return [...decls.keys()].sort().map((k) => `${k}@${decls.get(k)[0]}:${uses.get(k).join(",")}`);
+  }
+
   restOfBlock(n) {
     const rest = [];
     for (let sib = n.nextNamedSibling; sib; sib = sib.nextNamedSibling) if (sib.type !== "comment") rest.push(sib);
@@ -495,7 +517,10 @@ export class Indexer {
     }
     if (t === "member_expression") {
       const prop = text(field(n, "property"));
-      if (this.configFields.has(prop)) this.rel("READS_FIELD", fnId, `field:${prop}`, { line: line(n) });
+      if (this.configFields.has(prop)) {
+        const obj = field(n, "object");
+        this.rel("READS_FIELD", fnId, `field:${prop}`, { line: line(n), obj: obj && obj.type === "identifier" ? text(obj) : null });
+      }
     }
     if (t === "call_expression") {
       const fc = this.flagCall(n);
@@ -555,7 +580,8 @@ export class Indexer {
     for (const t of [...teams].sort()) this.node("Team", { id: `team:${t}`, name: t });
     for (const fn of this.fns.values()) {
       this.node("Function", { id: fn.id, name: fn.name, file: fn.file, start: fn.start, end: fn.end, loc: fn.end - fn.start + 1,
-        exported: fn.exported, is_module: fn.isModule, is_test: this.isTest(fn.file), body_hash: fn.bodyHash, params: fn.params });
+        exported: fn.exported, is_module: fn.isModule, is_test: this.isTest(fn.file), body_hash: fn.bodyHash, params: fn.params,
+        locals: this.locals(fn) });
       this.rel("DEFINES", fn.file, fn.id);
       fn.params.forEach((p, i) => {
         const pid = `${fn.id}#${i}`;

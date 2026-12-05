@@ -60,3 +60,10 @@ def test_stale_report_is_ranked(demo_db):
     report = analysis.stale_report(demo_db)
     assert report[0]["key"] == "legacy-tax-engine"
     assert [r["dead_lines"] for r in report] == sorted((r["dead_lines"] for r in report), reverse=True)
+
+
+def test_locals_left_unused_are_planned_for_removal(demo_db):
+    p = analysis.plan(demo_db, "new-checkout-pipeline")
+    assert [s["text"].split("`")[3] for s in steps(p, "remove_local")] == ["cfg"]
+    p = analysis.plan(demo_db, "express-shipping-banner")
+    assert [s["text"].split("`")[3] for s in steps(p, "remove_local")] == ["showExpress"]

@@ -156,6 +156,8 @@ def plan(db, key: str, assume: bool | None = None) -> dict:
         {"srcs": list(values)},
     )
     dead_arms: set[str] = set()
+    dead_ranges: dict[str, list[tuple[int, int]]] = {}
+    decided_lines: set[tuple[str, int]] = set()  # (fn, line) of conditions that disappear
     steps: list[dict] = []
     dead_lines = 0
     touched_fns: set[str] = set()
@@ -206,6 +208,9 @@ def plan(db, key: str, assume: bool | None = None) -> dict:
         live, dead = ("then", "else") if val else ("else", "then")
         ds, de = (g["es"], g["ee"]) if dead == "else" else (g["ts"], g["te"])
         dead_arms.add(f"{g['branch']}:{dead}")
+        decided_lines.add((g["fn"], g["line"]))
+        if ds is not None and de is not None and (de > ds or g["kind"] in ("if", "early_return")):
+            dead_ranges.setdefault(g["fn"], []).append((ds, de))
         if g["es"] is not None:  # two arms (if/else, ternary, early return): one of them dies
             n = (de - ds + 1) if (de and de > ds) else (1 if g["kind"] in ("if", "early_return") else 0)
             dead_lines += n
@@ -251,6 +256,7 @@ def plan(db, key: str, assume: bool | None = None) -> dict:
             if not val and g["ts"]:
                 dead_arms.add(f"{g['branch']}:then")
                 dead_lines += g["te"] - g["ts"] + 1
+                dead_ranges.setdefault(g["fn"], []).append((g["ts"], g["te"]))
 
     # --- 4. parameters and config fields that can go
     for t in values:
@@ -345,7 +351,57 @@ def plan(db, key: str, assume: bool | None = None) -> dict:
             }
         )
 
-    # --- 6. tests that pin the old behaviour
+    # --- 6. local variables left without a use (the flag value, or a config object read only for the flag)
+    orphan_ids = {o["id"] for o in orphans}
+    flag_lines = {(r["fn"], r["line"]) for r in reads}
+    consumed_reads = {(r["fn"], r["line"]) for r in flows if r["s"] in values and r["s"].startswith("field:")}
+    consumed_reads |= {(g["fn"], g["line"]) for g in guards if g["sid"].startswith("field:")}
+    field_objs = {
+        (r["fn"], r["obj"], r["line"])
+        for r in rows(
+            db,
+            """MATCH (fn:Function)-[r:READS_FIELD]->(f:ConfigField) WHERE f.id IN $fields AND r.obj IS NOT NULL
+               RETURN fn.id AS fn, r.obj AS obj, r.line AS line""",
+            {"fields": [t for t in values if t.startswith("field:")]},
+        )
+        if (r["fn"], r["line"]) in consumed_reads
+    }
+    fn_locals = rows(
+        db,
+        "UNWIND $fns AS id MATCH (f:Function {id: id}) RETURN f.id AS fn, f.name AS name, f.locals AS locals",
+        {"fns": sorted(touched_fns - orphan_ids)},
+    )
+    for f in fn_locals:
+        ranges = dead_ranges.get(f["fn"], [])
+        for enc in f["locals"] or []:
+            name, rest = enc.split("@", 1)
+            decl_s, use_s = rest.split(":", 1)
+            decl, uses = int(decl_s), [int(u) for u in use_s.split(",") if u]
+            if not uses or any(a <= decl <= b for a, b in ranges):
+                continue
+            holds_flag = (f["fn"], decl) in flag_lines
+
+            def gone(u: int, f=f, name=name, ranges=ranges, holds_flag=holds_flag) -> bool:
+                return (
+                    any(a <= u <= b for a, b in ranges)
+                    or (f["fn"], name, u) in field_objs
+                    or (holds_flag and (f["fn"], u) in decided_lines)
+                )
+
+            if all(gone(u) for u in uses):
+                dead_lines += 1
+                steps.append(
+                    {
+                        "kind": "remove_local",
+                        "file": f["fn"].split("::")[0],
+                        "line": decl,
+                        "fn": f["fn"],
+                        "text": f"In `{f['name']}`, `{name}` (line {decl}) has no use left after the steps above: "
+                        "delete its declaration.",
+                    }
+                )
+
+    # --- 7. tests that pin the old behaviour
     tests = rows(
         db,
         """

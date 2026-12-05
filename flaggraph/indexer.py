@@ -646,7 +646,14 @@ class Indexer:
         if t == "member_expression":
             prop = _text(n.child_by_field_name("property"))
             if prop in self.config_fields:
-                self.g.rel("READS_FIELD", fn_id, f"field:{prop}", line=_line(n))
+                obj = n.child_by_field_name("object")
+                self.g.rel(
+                    "READS_FIELD",
+                    fn_id,
+                    f"field:{prop}",
+                    line=_line(n),
+                    obj=_text(obj) if obj is not None and obj.type == "identifier" else None,
+                )
         if t == "call_expression":
             fc = self._flag_call(n)
             if fc:
@@ -713,6 +720,27 @@ class Indexer:
                 extra = [*extra, f"{early}:else"]
         return None
 
+    def _locals(self, fn: Fn) -> list[str]:
+        """Local variables of a function as "name@declLine:use,use" (lines where the name is used)."""
+        body = fn.node.child_by_field_name("body") if fn.node is not None else None
+        if body is None:
+            return []
+        decls: dict[str, tuple[int, int]] = {}
+        for n in self._walk(body):
+            if n.type == "variable_declarator":
+                nm = n.child_by_field_name("name")
+                if nm is not None and nm.type == "identifier" and _text(nm) not in decls:
+                    decls[_text(nm)] = (_line(n), nm.id)
+        if not decls:
+            return []
+        uses: dict[str, list[int]] = {k: [] for k in decls}
+        for n in self._walk(body):
+            if n.type in ("identifier", "shorthand_property_identifier"):
+                name = _text(n)
+                if name in decls and n.id != decls[name][1]:
+                    uses[name].append(_line(n))
+        return [f"{k}@{decls[k][0]}:{','.join(map(str, uses[k]))}" for k in sorted(decls)]
+
     @staticmethod
     def _rest_of_block(n: Node) -> list[Node]:
         rest, sib = [], n.next_named_sibling
@@ -755,6 +783,7 @@ class Indexer:
                 is_test=self.is_test(fn.file),
                 body_hash=fn.body_hash,
                 params=fn.params,
+                locals=self._locals(fn),
             )
             g.rel("DEFINES", fn.file, fn.id)
             for i, p in enumerate(fn.params):
