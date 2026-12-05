@@ -1,0 +1,5 @@
+node_modules/
+out/
+public/recordings/
+public/voice/
+src/voice.json

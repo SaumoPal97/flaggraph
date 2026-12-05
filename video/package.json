@@ -1,0 +1,20 @@
+{
+  "name": "flaggraph-video",
+  "private": true,
+  "description": "FlagGraph hackathon demo video: real screen recordings (Playwright) + voice-over, composed with Remotion",
+  "type": "module",
+  "scripts": {
+    "record": "node scripts/record.mjs",
+    "voice": "node scripts/voice.mjs",
+    "studio": "remotion studio src/index.jsx",
+    "render": "node scripts/render.mjs"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.548",
+    "@remotion/media-utils": "^4.0.548",
+    "playwright": "^1.65.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.548"
+  }
+}
