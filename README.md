@@ -46,7 +46,7 @@ The browser engine ([`viewer/engine/`](viewer/engine/)) and the CLI engine ([`fl
 | **Set up** (web app) | Point at a GitHub URL or local folder; the flag SDK and in-house flag functions (`useUiFlag`, …) are detected; add flag state from your provider or work code-only; pick how your agent connects. |
 | `flaggraph stale` | Flags that serve one value and have not changed in 30+ days, ranked by how much dead code their removal deletes, with owning teams. Also flags read in code but deleted from the flag service, and flags nothing reads. |
 | `flaggraph plan <flag>` | The removal plan: what to inline, which branch dies, which parameters and config fields go, which functions lose their last caller, which tests change, and what blocks a full cleanup. `--assume true` plans a retirement before you flip the switch (and is how code-only mode works). |
-| `flaggraph verify <flag> --after <repo>` | Re-indexes the changed code and checks it against the original graph, deterministically ([below](#verification-without-an-llm)). |
+| `flaggraph verify <flag> --after <repo>` | Re-indexes the changed code and checks it against the original graph, deterministically ([below](#verification-without-an-llm)). The web app does the same for any GitHub pull request. |
 | `flaggraph setup` | Registers FlagGraph's MCP server with your coding agents, auto-detected ([below](#use-it-from-your-coding-agent)). |
 | `flaggraph import <provider> export.json` | Converts a LaunchDarkly, GrowthBook or Unleash export into `flags.json`. |
 | `flaggraph mcp` | The MCP server: `stale_flags`, `cleanup_plan`, `function_context`, `verify_cleanup`, `graph_query`. |
@@ -109,6 +109,17 @@ flaggraph import launchdarkly ld.json --environment production      # also: grow
 ```
 
 The converters follow each provider's documented API shape and are covered by fixture tests; anything they cannot classify (targeting rules, partial rollouts) is treated as still varying and never cleaned up. Any other source works too: write `flags.json` in the format of [`examples/acme-shop/flags.json`](examples/acme-shop/flags.json).
+
+## Verify any flag-removal pull request
+
+Open **Verify a PR** in the [web app](https://saumopal97.github.io/flaggraph/#/verify) and paste a pull request URL. FlagGraph downloads the base branch and only the files the PR changed, builds both graphs in Relate in your tab, works out which flag the PR removed and the value it retired it at, and runs the nine checks below. No install, no LLM.
+
+Unleash has merged dozens of AI- and bot-written "flag cleanup" PRs. Two of them, checked this way:
+
+* [#11686](https://github.com/Unleash/unleash/pull/11686) (Copilot, removes `inlineFavoriteInNameColumn`): every check passes except one. The PR removed the last use of `FavoriteIconCell` but left the component, which is still in Unleash's code with no callers.
+* [#11739](https://github.com/Unleash/unleash/pull/11739) (`chore(AI)`, removes `strategyFormConsolidation`, −2,419 lines): the PR left `StrategyVariants`, now used only by its own test. FlagGraph also lists the functions the PR changed outside the flag's blast radius, for a reviewer to look at.
+
+(These components could in principle be used from Unleash's closed-source enterprise code; FlagGraph sees only the public repository.)
 
 ## Use it from your coding agent
 
