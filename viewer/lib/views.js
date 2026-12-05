@@ -60,7 +60,7 @@ function overviewWithState() {
             <td><span class="chip">${serves(s.value)}</span></td>
             <td class="num">${s.status === "missing" ? "–" : `${s.days_unchanged}d`}</td>
             <td class="num"><div class="bar-cell">${num(s.dead_lines)}<div class="bar-track"><div class="bar" style="width:${(100 * s.dead_lines) / max}%"></div></div></div></td>
-            <td class="num">${s.files}</td><td class="muted">${esc(s.owners.join(", ") || "–")}</td></tr>`).join("") || `<tr><td colspan="6" class="empty">No stale flags.</td></tr>`}</tbody>
+            <td class="num">${s.files}</td><td class="muted owners" title="${esc(s.owners.join(", "))}">${esc(s.owners.length > 1 ? `${s.owners[0]} +${s.owners.length - 1}` : s.owners[0] || "–")}</td></tr>`).join("") || `<tr><td colspan="6" class="empty">No stale flags.</td></tr>`}</tbody>
         </table></div>
       </section>
       <section class="card">
@@ -141,7 +141,7 @@ export function renderFlags() {
     $("#rows").innerHTML = list.map((r) => `<tr class="click" data-flag="${esc(r.key)}">
       <td><span class="key">${esc(r.key)}</span></td><td>${badge(r.st)}</td><td><span class="chip">${serves(r.value)}</span></td>
       <td class="num">${r.rollout == null ? "–" : `${r.rollout}%`}</td><td class="num">${r.days_unchanged == null ? "–" : `${r.days_unchanged}d`}</td>
-      <td class="num">${r.reads}</td><td class="num">${r.dead == null ? "–" : num(r.dead)}</td><td class="muted">${esc(r.owners.join(", ") || "–")}</td></tr>`).join("")
+      <td class="num">${r.reads}</td><td class="num">${r.dead == null ? "–" : num(r.dead)}</td><td class="muted owners" title="${esc(r.owners.join(", "))}">${esc(r.owners.length > 1 ? `${r.owners[0]} +${r.owners.length - 1}` : r.owners[0] || "–")}</td></tr>`).join("")
       || `<tr><td colspan="8" class="empty">No flags match.</td></tr>`;
     bindRowClicks();
   };
@@ -198,7 +198,7 @@ export function renderFlag(key, tab = "plan", assumeArg) {
       ${stat("Unchanged for", p.days_unchanged != null ? `${p.days_unchanged} days` : p.in_service === false ? "not in service" : "–")}
       ${stat("Dead lines removed", num(p.dead_lines || 0))}
       ${stat("Files touched", (p.files || []).length)}
-      ${stat("Owners", (p.owners || []).join(", ") || "–")}
+      ${stat("Owners", (p.owners || []).length > 2 ? `${p.owners.slice(0, 2).join(", ")} +${p.owners.length - 2} more` : (p.owners || []).join(", ") || "–")}
     </div></section>
     <div class="tabs">${[["plan", "Plan", steps.length], ["flow", "Value flow"], ["code", "Affected code", (p.files || []).length]].map(([id, label, n]) =>
       `<a data-tab="${id}" class="${tab === id ? "on" : ""}" href="${base}/${id}${suffix}">${label}${n != null ? `<span class="count">${n}</span>` : ""}</a>`).join("")}</div>
