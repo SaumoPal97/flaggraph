@@ -28,12 +28,28 @@ from tree_sitter import Language, Node, Parser
 TS = Language(tsts.language_typescript())
 TSX = Language(tsts.language_tsx())
 
-# Call names that read a boolean flag: isEnabled("key", fallback?)
-DEFAULT_ACCESSORS = ["isEnabled", "isFeatureEnabled", "getBool", "boolVariation", "variation", "useFlag"]
+# Call names that read a boolean flag as `name("flag-key", fallback?)`, covering the common SDKs.
+# Add your own wrapper with --accessor (for example Unleash's frontend uses `useUiFlag`).
+DEFAULT_ACCESSORS = [
+    "isEnabled",
+    "useFlag",  # Unleash
+    "boolVariation",
+    "variation",  # LaunchDarkly
+    "isOn",
+    "useFeatureIsOn",  # GrowthBook
+    "isFeatureEnabled",
+    "useFeatureFlagEnabled",  # PostHog
+    "checkGate",  # Statsig
+    "getBooleanValue",
+    "useBooleanFlagValue",  # OpenFeature
+    "hasFeature",  # Flagsmith
+    "getBool",
+]
 SKIP_DIRS = {"node_modules", ".git", "dist", "build", ".next", "coverage"}
 
 
 # ---------------------------------------------------------------- data model
+
 
 @dataclass
 class Fn:
@@ -52,7 +68,7 @@ class Fn:
 @dataclass
 class Graph:
     nodes: dict[str, list[dict]] = field(default_factory=dict)  # label -> rows
-    rels: dict[str, list[dict]] = field(default_factory=dict)   # type -> rows {s, t, ...}
+    rels: dict[str, list[dict]] = field(default_factory=dict)  # type -> rows {s, t, ...}
     warnings: list[str] = field(default_factory=list)
 
     def node(self, label: str, **props) -> None:
@@ -70,6 +86,18 @@ def _line(n: Node) -> int:
     return n.start_point[0] + 1
 
 
+def _exits(n: Node | None) -> bool:
+    """Does this block always leave the function (ends in return / throw)?"""
+    if n is None:
+        return False
+    if n.type in ("return_statement", "throw_statement"):
+        return True
+    if n.type == "statement_block":
+        body = [c for c in n.named_children if c.type != "comment"]
+        return bool(body) and body[-1].type in ("return_statement", "throw_statement")
+    return False
+
+
 def _string_value(n: Node | None) -> str | None:
     if n is None or n.type not in ("string", "template_string"):
         return None
@@ -79,6 +107,7 @@ def _string_value(n: Node | None) -> str | None:
 
 
 # ---------------------------------------------------------------- flags + owners
+
 
 def load_flags(path: Path, today: date | None, stale_days: int) -> dict[str, dict]:
     data = json.loads(path.read_text())
@@ -144,46 +173,71 @@ def owner_of(path: str, rules: list[tuple[str, str]]) -> str | None:
 
 # ---------------------------------------------------------------- indexer
 
+
 class Indexer:
-    def __init__(self, repo: Path, flags: dict[str, dict], accessors: list[str] | None = None):
+    def __init__(
+        self, repo: Path, flags: dict[str, dict], accessors: list[str] | None = None, include: list[str] | None = None
+    ):
         self.repo = repo
+        self.include = include or ["."]
         self.flags = flags
         self.accessors = set(accessors or DEFAULT_ACCESSORS)
         self.g = Graph()
         self.files: dict[str, tuple[bytes, Node, bool]] = {}
         self.fns: dict[str, Fn] = {}
         self.by_name: dict[str, list[str]] = {}
-        self.imports: dict[str, dict[str, str]] = {}  # file -> name -> file it comes from
+        self.imports: dict[str, dict[str, tuple[str, bool]]] = {}  # file -> local name -> (source file, is default)
+        self.default_export: dict[str, str] = {}  # file -> name of its default-exported function
+        self.lazy_alias: dict[tuple[str, str], tuple[str, str | None]] = {}  # (file, name) -> (file, export)
+        self.by_stem: dict[str, list[str]] = {}  # "hooks/useX/useX" -> files, for non-relative imports
         self.config_fields: set[str] = set()
+        self._in_condition = 0
         self.seen_flags: dict[str, bool] = {}  # key -> fallback seen in code
         self.branch_seq = 0
         self.param_args: dict[str, list[dict]] = {}  # param id -> one entry per call site
 
     # -- discovery
     def discover(self) -> None:
-        for root, dirs, files in os.walk(self.repo):
-            dirs[:] = [d for d in dirs if d not in SKIP_DIRS]
-            for name in files:
-                if not name.endswith((".ts", ".tsx")) or name.endswith(".d.ts"):
-                    continue
-                full = Path(root) / name
-                rel = full.relative_to(self.repo).as_posix()
-                src = full.read_bytes()
-                parser = Parser(TSX if name.endswith(".tsx") else TS)
-                tree = parser.parse(src)
-                is_test = (".test." in name or ".spec." in name or "/__tests__/" in rel
-                           or rel.startswith("tests/") or "/tests/" in rel)
-                self.files[rel] = (src, tree.root_node, is_test)
+        ts, tsx = Parser(TS), Parser(TSX)
+        for sub in self.include:
+            for root, dirs, files in os.walk(self.repo / sub):
+                dirs[:] = [d for d in dirs if d not in SKIP_DIRS]
+                for name in files:
+                    if name.endswith((".ts", ".tsx")) and not name.endswith(".d.ts"):
+                        self._add_file(Path(root) / name, tsx if name.endswith(".tsx") else ts)
+
+    def _add_file(self, full: Path, parser: Parser) -> None:
+        rel = full.relative_to(self.repo).as_posix()
+        src = full.read_bytes()
+        name = full.name
+        is_test = (
+            ".test." in name or ".spec." in name or "/__tests__/" in rel or rel.startswith("tests/") or "/tests/" in rel
+        )
+        self.files[rel] = (src, parser.parse(src).root_node, is_test)
+        stem = rel.rsplit(".", 1)[0]
+        if stem.endswith("/index"):
+            stem = stem[: -len("/index")]
+        parts = stem.split("/")
+        for i in range(len(parts)):
+            self.by_stem.setdefault("/".join(parts[i:]), []).append(rel)
 
     def is_test(self, file: str) -> bool:
         return self.files[file][2]
 
     # -- pass 1: functions, imports, config fields
     def collect(self) -> None:
-        for rel, (src, root, is_test) in self.files.items():
+        for rel, (_src, root, _is_test) in self.files.items():
             self.imports[rel] = {}
-            module = Fn(id=f"{rel}::<module>", name="<module>", file=rel, start=1,
-                        end=root.end_point[0] + 1, exported=False, node=None, is_module=True)
+            module = Fn(
+                id=f"{rel}::<module>",
+                name="<module>",
+                file=rel,
+                start=1,
+                end=root.end_point[0] + 1,
+                exported=False,
+                node=None,
+                is_module=True,
+            )
             self._add_fn(module)
             for child in root.named_children:
                 self._collect_top(rel, child, exported=False)
@@ -195,16 +249,29 @@ class Indexer:
 
     def _collect_top(self, rel: str, n: Node, exported: bool) -> None:
         if n.type == "export_statement":
+            is_default = any(c.type == "default" for c in n.children)
             for c in n.named_children:
+                if is_default:
+                    if c.type == "identifier":
+                        self.default_export[rel] = _text(c)
+                    elif c.type in ("function_declaration", "class_declaration") and c.child_by_field_name("name"):
+                        self.default_export[rel] = _text(c.child_by_field_name("name"))
                 self._collect_top(rel, c, exported=True)
         elif n.type == "import_statement":
             source = next((c for c in n.named_children if c.type == "string"), None)
             target = self._resolve_import(rel, _string_value(source) or "")
             if target:
+                for clause in n.named_children:
+                    if clause.type != "import_clause":
+                        continue
+                    for c in clause.named_children:
+                        if c.type == "identifier":  # import Foo from "./Foo"
+                            self.imports[rel][_text(c)] = (target, True)
                 for spec in self._walk(n):
                     if spec.type == "import_specifier":
                         name = spec.child_by_field_name("alias") or spec.child_by_field_name("name")
-                        self.imports[rel][_text(name)] = target
+                        orig = _text(spec.child_by_field_name("name"))
+                        self.imports[rel][_text(name)] = (target, orig == "default")
         elif n.type in ("function_declaration", "generator_function_declaration"):
             self._fn_from(rel, _text(n.child_by_field_name("name")), n, exported)
         elif n.type == "lexical_declaration":
@@ -213,6 +280,21 @@ class Indexer:
                     v = d.child_by_field_name("value")
                     if v is not None and v.type in ("arrow_function", "function_expression", "function"):
                         self._fn_from(rel, _text(d.child_by_field_name("name")), v, exported)
+                    elif v is not None and v.type == "call_expression" and self._callee_name(v) == "lazy":
+                        for sub in self._walk(v):
+                            if sub.type == "call_expression" and _text(sub.child_by_field_name("function")) == "import":
+                                a = sub.child_by_field_name("arguments")
+                                spec = _string_value(a.named_children[0]) if a and a.named_children else None
+                                target = self._resolve_import(rel, spec or "")
+                                if target:
+                                    named = None  # .then((m) => ({ default: m.Named }))
+                                    for pr in self._walk(v):
+                                        if pr.type == "pair" and _text(pr.child_by_field_name("key")) == "default":
+                                            val = pr.child_by_field_name("value")
+                                            if val is not None and val.type == "member_expression":
+                                                named = _text(val.child_by_field_name("property"))
+                                    self.lazy_alias[(rel, _text(d.child_by_field_name("name")))] = (target, named)
+                                break
         elif n.type == "class_declaration":
             body = n.child_by_field_name("body")
             for m in body.named_children if body else []:
@@ -230,9 +312,17 @@ class Indexer:
             for p in fp.named_children:
                 pat = p.child_by_field_name("pattern")
                 params.append(_text(pat) if pat is not None else _text(p))
-        fn = Fn(id=f"{rel}::{name}", name=name, file=rel, start=_line(n), end=n.end_point[0] + 1,
-                exported=exported, node=n, params=params,
-                body_hash=hashlib.sha1(n.text).hexdigest()[:12])
+        fn = Fn(
+            id=f"{rel}::{name}",
+            name=name,
+            file=rel,
+            start=_line(n),
+            end=n.end_point[0] + 1,
+            exported=exported,
+            node=n,
+            params=params,
+            body_hash=hashlib.sha1(n.text).hexdigest()[:12],
+        )
         self._add_fn(fn)
 
     def _add_fn(self, fn: Fn) -> None:
@@ -241,8 +331,14 @@ class Indexer:
             self.by_name.setdefault(fn.name, []).append(fn.id)
 
     def _resolve_import(self, rel: str, spec: str) -> str | None:
+        for ext in (".js", ".jsx", ".mjs", ".tsx", ".ts"):  # "./x.js" (ESM) or "./x.tsx" pointing at x.ts(x)
+            if spec.endswith(ext):
+                spec = spec[: -len(ext)]
         if not spec.startswith("."):
-            return None
+            # baseUrl / path-alias imports ("hooks/useX", "@/lib/x"): match by unique path suffix
+            spec = spec.split("/", 1)[1] if spec.startswith(("@/", "~/")) else spec
+            hits = self.by_stem.get(spec, [])
+            return hits[0] if len(hits) == 1 else None
         base = (Path(rel).parent / spec).as_posix()
         parts = []
         for seg in base.split("/"):
@@ -264,12 +360,33 @@ class Indexer:
         same = [c for c in cands if self.fns[c].file == file]
         if same:
             return same[0]
-        src = self.imports.get(file, {}).get(name)
-        if src:
+        imp = self.imports.get(file, {}).get(name)
+        if imp:
+            src, _is_default = imp
             for c in cands:
                 if self.fns[c].file == src:
                     return c
         return cands[0] if len(cands) == 1 else None
+
+    def resolve_name(self, file: str, name: str) -> str | None:
+        """Like resolve_call, but also follows default imports whose local name differs."""
+        hit = self.resolve_call(file, name)
+        if hit:
+            return hit
+        imp = self.imports.get(file, {}).get(name)
+        lazy = self.lazy_alias.get((file, name))
+        if lazy:
+            target, named = lazy
+            if named:
+                fid = f"{target}::{named}"
+                return fid if fid in self.fns else None
+            imp = (target, True)
+        if imp and imp[1]:
+            real = self.default_export.get(imp[0])
+            if real:
+                fid = f"{imp[0]}::{real}"
+                return fid if fid in self.fns else None
+        return None
 
     # -- helpers
     def _walk(self, n: Node):
@@ -303,7 +420,7 @@ class Indexer:
 
     # -- pass 2: data flow inside each function
     def analyze(self) -> None:
-        for rel, (src, root, _) in self.files.items():
+        for rel, (_src, root, _) in self.files.items():
             module_id = f"{rel}::<module>"
             for child in root.named_children:
                 if self._is_decl(child):
@@ -316,16 +433,25 @@ class Indexer:
                     self._scan(rel, fn.id, body, taint={}, params=params, arms=[])
 
     def _is_decl(self, n: Node) -> bool:
-        if n.type in ("import_statement", "function_declaration", "interface_declaration",
-                      "type_alias_declaration", "class_declaration", "comment", "enum_declaration"):
+        if n.type in (
+            "import_statement",
+            "function_declaration",
+            "interface_declaration",
+            "type_alias_declaration",
+            "class_declaration",
+            "comment",
+            "enum_declaration",
+        ):
             return True
         if n.type == "export_statement":
             return all(self._is_decl(c) for c in n.named_children)
         if n.type == "lexical_declaration":
             return all(
-                d.type == "variable_declarator" and d.child_by_field_name("value") is not None
+                d.type == "variable_declarator"
+                and d.child_by_field_name("value") is not None
                 and d.child_by_field_name("value").type in ("arrow_function", "function_expression")
-                for d in n.named_children)
+                for d in n.named_children
+            )
         return False
 
     def source_of(self, file: str, fn_id: str, n: Node, taint: dict, params: dict) -> tuple[str, bool] | None:
@@ -363,7 +489,8 @@ class Indexer:
                     found.append(s)
         return found
 
-    def _scan(self, file: str, fn_id: str, n: Node, taint: dict, params: dict, arms: list[str]) -> None:
+    def _scan(self, file: str, fn_id: str, n: Node, taint: dict, params: dict, arms: list[str]) -> str | None:
+        """Walk one node; returns a branch id when `n` is a flag-guarded early return."""
         t = n.type
         if t == "variable_declarator":
             name_n, value = n.child_by_field_name("name"), n.child_by_field_name("value")
@@ -378,8 +505,10 @@ class Indexer:
             then = n.child_by_field_name("consequence")
             alt = n.child_by_field_name("alternative")
             if cond is not None:
+                self._in_condition += 1
                 self._scan(file, fn_id, cond, taint, params, arms)
-            bid = None
+                self._in_condition -= 1
+            bid = early = None
             if cond is not None:
                 direct = self.source_of(file, fn_id, cond, taint, params)
                 srcs = [direct] if direct else self._sources_within(file, fn_id, cond, taint, params)
@@ -389,13 +518,27 @@ class Indexer:
                     alt_body = alt
                     if alt is not None and alt.type == "else_clause" and alt.named_children:
                         alt_body = alt.named_children[0]
-                    self.g.node("Branch", id=bid, fn=fn_id, file=file, line=_line(n),
-                                kind="if" if t == "if_statement" else "ternary",
-                                condition=_text(cond)[:120], simple=direct is not None,
-                                then_start=_line(then) if then is not None else None,
-                                then_end=then.end_point[0] + 1 if then is not None else None,
-                                else_start=_line(alt_body) if alt_body is not None else None,
-                                else_end=alt_body.end_point[0] + 1 if alt_body is not None else None)
+                    kind = "if" if t == "if_statement" else "ternary"
+                    else_start = _line(alt_body) if alt_body is not None else None
+                    else_end = alt_body.end_point[0] + 1 if alt_body is not None else None
+                    rest = self._rest_of_block(n) if t == "if_statement" and alt is None and _exits(then) else []
+                    if rest:  # the code after an early return is the implicit else
+                        kind, early = "early_return", bid
+                        else_start, else_end = _line(rest[0]), rest[-1].end_point[0] + 1
+                    self.g.node(
+                        "Branch",
+                        id=bid,
+                        fn=fn_id,
+                        file=file,
+                        line=_line(n),
+                        kind=kind,
+                        condition=_text(cond)[:120],
+                        simple=direct is not None,
+                        then_start=_line(then) if then is not None else None,
+                        then_end=then.end_point[0] + 1 if then is not None else None,
+                        else_start=else_start,
+                        else_end=else_end,
+                    )
                     self.g.rel("IN", bid, fn_id)
                     for sid, neg in srcs:
                         self.g.rel("GUARDS", sid, bid, neg=neg, line=_line(n))
@@ -403,6 +546,78 @@ class Indexer:
                 if part is not None:
                     sub_arms = arms + ([f"{bid}:{arm_name}"] if bid else [])
                     self._scan(file, fn_id, part, dict(taint), params, sub_arms)
+            return early
+        if t == "binary_expression" and self._in_condition == 0:
+            # `flag && <NewThing />` / `flag && doIt()`: a conditional without an else
+            op = n.child_by_field_name("operator")
+            left, right = n.child_by_field_name("left"), n.child_by_field_name("right")
+            direct = self.source_of(file, fn_id, left, taint, params) if left is not None else None
+            if op is not None and _text(op) == "&&" and direct and right is not None:
+                self._scan(file, fn_id, left, taint, params, arms)
+                bid = f"{fn_id}@{_line(n)}:{n.start_point[1]}"
+                self.g.node(
+                    "Branch",
+                    id=bid,
+                    fn=fn_id,
+                    file=file,
+                    line=_line(n),
+                    kind="and",
+                    condition=_text(left)[:120],
+                    simple=True,
+                    then_start=_line(right),
+                    then_end=right.end_point[0] + 1,
+                    else_start=None,
+                    else_end=None,
+                )
+                self.g.rel("IN", bid, fn_id)
+                self.g.rel("GUARDS", direct[0], bid, neg=direct[1], line=_line(n))
+                self._scan(file, fn_id, right, dict(taint), params, [*arms, f"{bid}:then"])
+                return
+        if t in ("jsx_opening_element", "jsx_self_closing_element"):
+            name_n = n.child_by_field_name("name")
+            if name_n is not None and name_n.type == "identifier" and _text(name_n)[:1].isupper():
+                callee = self.resolve_name(file, _text(name_n))
+                if callee and callee != fn_id:
+                    self.g.rel(
+                        "CALLS",
+                        fn_id,
+                        callee,
+                        line=_line(n),
+                        arms=list(arms),
+                        args=[],
+                        from_test=self.is_test(file),
+                        jsx=True,
+                    )
+        if t == "identifier":
+            name = _text(n)
+            parent = n.parent
+            if (
+                (name in self.by_name or name in self.imports.get(file, {}) or (file, name) in self.lazy_alias)
+                and parent is not None
+                and not (
+                    (
+                        parent.type == "call_expression"
+                        and parent.child_by_field_name("function") is not None
+                        and parent.child_by_field_name("function").id == n.id
+                    )
+                    or parent.type
+                    in (
+                        "jsx_opening_element",
+                        "jsx_self_closing_element",
+                        "jsx_closing_element",
+                        "import_specifier",
+                        "import_clause",
+                        "function_declaration",
+                        "variable_declarator",
+                        "method_definition",
+                        "export_statement",
+                        "export_specifier",
+                    )
+                )
+            ):
+                target = self.resolve_name(file, name)
+                if target and target != fn_id:
+                    self.g.rel("REFERENCES", fn_id, target, line=_line(n), arms=list(arms))
             return
         if t == "pair":
             key, value = n.child_by_field_name("key"), n.child_by_field_name("value")
@@ -410,8 +625,16 @@ class Indexer:
                 self._scan(file, fn_id, value, taint, params, arms)
                 s = self.source_of(file, fn_id, value, taint, params)
                 if s and key is not None and _text(key) in self.config_fields:
-                    self.g.rel("FLOWS_TO", s[0], f"field:{_text(key)}", neg=s[1], line=_line(n),
-                               via="config field", file=file, fn=fn_id)
+                    self.g.rel(
+                        "FLOWS_TO",
+                        s[0],
+                        f"field:{_text(key)}",
+                        neg=s[1],
+                        line=_line(n),
+                        via="config field",
+                        file=file,
+                        fn=fn_id,
+                    )
             return
         if t == "member_expression":
             prop = _text(n.child_by_field_name("property"))
@@ -422,8 +645,15 @@ class Indexer:
             if fc:
                 key, fallback = fc
                 self.seen_flags.setdefault(key, fallback)
-                self.g.rel("READS_FLAG", fn_id, f"flag:{key}", line=_line(n), expr=_text(n)[:120],
-                           fallback=fallback, arms=list(arms))
+                self.g.rel(
+                    "READS_FLAG",
+                    fn_id,
+                    f"flag:{key}",
+                    line=_line(n),
+                    expr=_text(n)[:120],
+                    fallback=fallback,
+                    arms=list(arms),
+                )
             else:
                 callee = self.resolve_call(file, self._callee_name(n))
                 args_n = n.child_by_field_name("arguments")
@@ -442,19 +672,48 @@ class Indexer:
                         arg_kinds.append(kind)
                         if i < len(self.fns[callee].params):
                             self.param_args.setdefault(pid, []).append(
-                                {"caller": fn_id, "line": _line(n), "kind": kind, "test": self.is_test(file)})
+                                {"caller": fn_id, "line": _line(n), "kind": kind, "test": self.is_test(file)}
+                            )
                             if s:
-                                self.g.rel("FLOWS_TO", s[0], f"param:{pid}", neg=s[1], line=_line(n),
-                                           via="call argument", file=file, fn=fn_id)
-                    self.g.rel("CALLS", fn_id, callee, line=_line(n), arms=list(arms), args=arg_kinds,
-                               from_test=self.is_test(file))
+                                self.g.rel(
+                                    "FLOWS_TO",
+                                    s[0],
+                                    f"param:{pid}",
+                                    neg=s[1],
+                                    line=_line(n),
+                                    via="call argument",
+                                    file=file,
+                                    fn=fn_id,
+                                )
+                    self.g.rel(
+                        "CALLS",
+                        fn_id,
+                        callee,
+                        line=_line(n),
+                        arms=list(arms),
+                        args=arg_kinds,
+                        from_test=self.is_test(file),
+                    )
+        extra: list[str] = []  # arms opened by an early return earlier in this block
         for c in n.named_children:
             if c.type in ("arrow_function", "function_expression") and n.type == "arguments":
                 body = c.child_by_field_name("body")
                 if body is not None:
-                    self._scan(file, fn_id, body, dict(taint), params, arms)
+                    self._scan(file, fn_id, body, dict(taint), params, arms + extra)
                 continue
-            self._scan(file, fn_id, c, taint, params, arms)
+            early = self._scan(file, fn_id, c, taint, params, arms + extra)
+            if early:
+                extra = [*extra, f"{early}:else"]
+        return None
+
+    @staticmethod
+    def _rest_of_block(n: Node) -> list[Node]:
+        rest, sib = [], n.next_named_sibling
+        while sib is not None:
+            if sib.type != "comment":
+                rest.append(sib)
+            sib = sib.next_named_sibling
+        return rest
 
     # -- emit
     def emit(self) -> Graph:
@@ -476,17 +735,34 @@ class Indexer:
         for t in sorted(teams):
             g.node("Team", id=f"team:{t}", name=t)
         for fn in self.fns.values():
-            g.node("Function", id=fn.id, name=fn.name, file=fn.file, start=fn.start, end=fn.end,
-                   loc=fn.end - fn.start + 1, exported=fn.exported, is_module=fn.is_module,
-                   is_test=self.is_test(fn.file), body_hash=fn.body_hash, params=fn.params)
+            g.node(
+                "Function",
+                id=fn.id,
+                name=fn.name,
+                file=fn.file,
+                start=fn.start,
+                end=fn.end,
+                loc=fn.end - fn.start + 1,
+                exported=fn.exported,
+                is_module=fn.is_module,
+                is_test=self.is_test(fn.file),
+                body_hash=fn.body_hash,
+                params=fn.params,
+            )
             g.rel("DEFINES", fn.file, fn.id)
             for i, p in enumerate(fn.params):
                 pid = f"{fn.id}#{i}"
                 calls = self.param_args.get(pid, [])
-                g.node("Param", id=f"param:{pid}", name=p, index=i, fn=fn.id,
-                       callsites=len([c for c in calls if not c["test"]]),
-                       test_callsites=len([c for c in calls if c["test"]]),
-                       arg_kinds=[c["kind"] for c in calls if not c["test"]])
+                g.node(
+                    "Param",
+                    id=f"param:{pid}",
+                    name=p,
+                    index=i,
+                    fn=fn.id,
+                    callsites=len([c for c in calls if not c["test"]]),
+                    test_callsites=len([c for c in calls if c["test"]]),
+                    arg_kinds=[c["kind"] for c in calls if not c["test"]],
+                )
                 g.rel("PARAM_OF", f"param:{pid}", fn.id)
         for name in sorted(self.config_fields):
             g.node("ConfigField", id=f"field:{name}", name=name)
@@ -495,9 +771,17 @@ class Indexer:
             f = self.flags.get(key)
             if f is None:
                 fallback = self.seen_flags.get(key, False)
-                f = {"key": key, "description": "Referenced in code but missing from the flag service",
-                     "in_service": False, "on": None, "rollout_percent": None, "served_value": fallback,
-                     "last_changed": None, "days_unchanged": None, "status": "missing"}
+                f = {
+                    "key": key,
+                    "description": "Referenced in code but missing from the flag service",
+                    "in_service": False,
+                    "on": None,
+                    "rollout_percent": None,
+                    "served_value": fallback,
+                    "last_changed": None,
+                    "days_unchanged": None,
+                    "status": "missing",
+                }
             g.node("Flag", id=f"flag:{key}", referenced=key in self.seen_flags, **f)
         self._prune_to_flag_reachable()
         # drop edges pointing at things we never created (e.g. params of unknown arity)
@@ -526,10 +810,9 @@ class Indexer:
         live_branches = {r["t"] for r in g.rels["GUARDS"]}
         g.nodes["Branch"] = [b for b in g.nodes.get("Branch", []) if b["id"] in live_branches]
         g.rels["IN"] = [r for r in g.rels.get("IN", []) if r["s"] in live_branches]
-        for c in g.rels.get("CALLS", []):
-            c["arms"] = [a for a in c["arms"] if a.rsplit(":", 1)[0] in live_branches]
-        for c in g.rels.get("READS_FLAG", []):
-            c["arms"] = [a for a in c["arms"] if a.rsplit(":", 1)[0] in live_branches]
+        for rtype in ("CALLS", "REFERENCES", "READS_FLAG"):
+            for c in g.rels.get(rtype, []):
+                c["arms"] = [a for a in c["arms"] if a.rsplit(":", 1)[0] in live_branches]
 
     def run(self) -> Graph:
         self.discover()
@@ -538,8 +821,19 @@ class Indexer:
         return self.emit()
 
 
-def build_graph(repo: str | Path, flags_path: str | Path, stale_days: int = 30,
-                today: date | None = None, accessors: list[str] | None = None) -> Graph:
+def build_graph(
+    repo: str | Path,
+    flags_path: str | Path,
+    stale_days: int = 30,
+    today: date | None = None,
+    accessors: list[str] | None = None,
+    include: list[str] | None = None,
+) -> Graph:
     repo = Path(repo)
     flags = load_flags(Path(flags_path), today, stale_days)
-    return Indexer(repo, flags, accessors).run()
+    return Indexer(repo, flags, accessors, include).run()
+
+
+def build_from_settings(s) -> Graph:
+    """Build from a config.Settings (kept duck-typed to avoid an import cycle)."""
+    return build_graph(s.repo, s.flags, stale_days=s.stale_days, accessors=s.accessors, include=s.include)

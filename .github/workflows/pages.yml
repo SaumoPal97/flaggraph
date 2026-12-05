@@ -1,0 +1,49 @@
+name: Pages
+
+# Publishes viewer/ (the browser app) with freshly exported demo data.
+on:
+  push:
+    branches: [main]
+    paths: ["viewer/**", "flaggraph/**", "examples/**", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+env:
+  DO_NOT_TRACK: "1"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install .
+      - name: Export the demo workspace
+        run: |
+          flaggraph --repo examples/acme-shop index
+          flaggraph --repo examples/acme-shop export --out viewer/data/acme-shop.json --name "acme-shop (demo)"
+      # viewer/data/unleash.json is committed: rebuilding it needs a clone of Unleash (see examples/unleash).
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: viewer
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

@@ -4,11 +4,11 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "flaggraph"
-version = "0.1.0"
+version = "0.2.0"
 description = "Find stale feature flags and plan their safe removal with a code graph in Relate"
 readme = "README.md"
 license = "Apache-2.0"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 dependencies = [
   "relate-db==1.5.0",
   "tree-sitter>=0.25,<0.28",
@@ -17,8 +17,34 @@ dependencies = [
   "mcp>=2,<3",
 ]
 
+[project.optional-dependencies]
+dev = ["ruff==0.17.*", "pytest>=8"]
+
+[project.urls]
+Homepage = "https://github.com/SaumoPal97/flaggraph"
+Issues = "https://github.com/SaumoPal97/flaggraph/issues"
+Changelog = "https://github.com/SaumoPal97/flaggraph/blob/main/CHANGELOG.md"
+
 [project.scripts]
 flaggraph = "flaggraph.cli:main"
 
 [tool.setuptools]
 packages = ["flaggraph"]
+
+[tool.setuptools.package-data]
+flaggraph = ["templates/*"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = ["examples"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+ignore = ["E501", "RUF001", "RUF002", "RUF003", "SIM108"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["B011"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

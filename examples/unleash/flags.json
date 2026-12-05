@@ -1,0 +1,638 @@
+{
+  "source": "Unleash OSS defaults, src/lib/types/experimental.ts",
+  "exported_at": "2026-12-06",
+  "flags": [
+    {
+      "key": "accountTokenType",
+      "description": "Open-source default: false (src/lib/types/experimental.ts:425)",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-11-24"
+    },
+    {
+      "key": "anonymiseEventLog",
+      "description": "Open-source default: false (src/lib/types/experimental.ts:104)",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2022-12-20"
+    },
+    {
+      "key": "applicationOverview",
+      "description": "Open-source default: false (src/lib/types/experimental.ts:413)",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-11-16"
+    },
+    {
+      "key": "auditEventUserAgent",
+      "description": "Open-source default: false (src/lib/types/experimental.ts:353)",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-09-09"
+    },
+    {
+      "key": "billingByProject",
+      "description": "Open-source default: false (src/lib/types/experimental.ts:437)",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-12-02"
+    },
+    {
+      "key": "cacheFeatureSerialization",
+      "description": "Open-source default: false (src/lib/types/experimental.ts:260)",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-10-15"
+    },
+    {
+      "key": "celebrateUnleash",
+      "description": "Open-source default: false (src/lib/types/experimental.ts:158)",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2023-12-21"
+    },
+    {
+      "key": "consumptionModel",
+      "description": "Open-source default: false (src/lib/types/experimental.ts:268)",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2025-02-27"
+    },
+    {
+      "key": "deltaApi",
+      "description": "Open-source default: false (src/lib/types/experimental.ts:252)",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2024-12-12"
+    },
+    {
+      "key": "demo",
+      "description": "Open-source default: false (src/lib/types/experimental.ts:141)",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2023-04-13"
+    },
+    {
+      "key": "disableClearSiteDataOnTimeout",
+      "description": "Open-source default: false (src/lib/types/experimental.ts:107)",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-11-11"
+    },
+    {
+      "key": "disableImpactMetrics",
+      "description": "Open-source default: false (src/lib/types/experimental.ts:276)",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-06-02"
+    },
+    {
+      "key": "disableMetrics",
+      "description": "Open-source default: false (src/lib/types/experimental.ts:154)",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2023-09-26"
+    },
+    {
+      "key": "disablePublishUnannouncedEvents",
+      "description": "Open-source default: false (src/lib/types/experimental.ts:199)",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2024-02-27"
+    },
+    {
+      "key": "disableShowContextFieldSelectionValues",
+      "description": "Open-source default: false (src/lib/types/experimental.ts:207)",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2024-04-03"
+    },
+    {
+      "key": "disableUpdateMaxRevisionId",
+      "description": "Open-source default: false (src/lib/types/experimental.ts:195)",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2024-02-21"
+    },
+    {
+      "key": "enableLegacyVariants",
+      "description": "Open-source default: false (src/lib/types/experimental.ts:216)",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2024-05-16"
+    },
+    {
+      "key": "enableLicense",
+      "description": "Open-source default: false (src/lib/types/experimental.ts:105)",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-11-11"
+    },
+    {
+      "key": "encryptEmails",
+      "description": "Open-source default: false (src/lib/types/experimental.ts:166)",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2024-01-05"
+    },
+    {
+      "key": "extendedMetrics",
+      "description": "Open-source default: false (src/lib/types/experimental.ts:220)",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2024-07-04"
+    },
+    {
+      "key": "extendedUsageMetrics",
+      "description": "Open-source default: false (src/lib/types/experimental.ts:170)",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2024-01-08"
+    },
+    {
+      "key": "feedbackComments",
+      "description": "Open-source default: false (src/lib/types/experimental.ts:178)",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2024-01-22"
+    },
+    {
+      "key": "feedbackModule",
+      "description": "Open-source default: false (src/lib/types/experimental.ts:393)",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-10-13"
+    },
+    {
+      "key": "feedbackModuleDisplaySurvey",
+      "description": "Open-source default: false (src/lib/types/experimental.ts:397)",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-10-15"
+    },
+    {
+      "key": "feedbackModuleSubmitResponses",
+      "description": "Open-source default: false (src/lib/types/experimental.ts:401)",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-10-20"
+    },
+    {
+      "key": "feedbackPosting",
+      "description": "Open-source default: false (src/lib/types/experimental.ts:162)",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2024-11-14"
+    },
+    {
+      "key": "filterInvalidClientMetrics",
+      "description": "Open-source default: false (src/lib/types/experimental.ts:150)",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2023-07-25"
+    },
+    {
+      "key": "flightRecorderAdminEvents",
+      "description": "Open-source default: false (src/lib/types/experimental.ts:284)",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-06-22"
+    },
+    {
+      "key": "flightRecorderFrontend",
+      "description": "Open-source default: false (src/lib/types/experimental.ts:288)",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-06-25"
+    },
+    {
+      "key": "flightRecorderSdk",
+      "description": "Open-source default: false (src/lib/types/experimental.ts:280)",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-06-01"
+    },
+    {
+      "key": "githubIntegration",
+      "description": "Open-source default: false (src/lib/types/experimental.ts:361)",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-09-28"
+    },
+    {
+      "key": "helpMenuRelocationHint",
+      "description": "Open-source default: false (src/lib/types/experimental.ts:357)",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-09-10"
+    },
+    {
+      "key": "impactViews",
+      "description": "Open-source default: false (src/lib/types/experimental.ts:272)",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-06-02"
+    },
+    {
+      "key": "improvedSidebarNavigation",
+      "description": "Open-source default: false (src/lib/types/experimental.ts:409)",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-11-10"
+    },
+    {
+      "key": "integrationParamKvpEditor",
+      "description": "Open-source default: false (src/lib/types/experimental.ts:377)",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-09-29"
+    },
+    {
+      "key": "interactiveDemoKillSwitch",
+      "description": "Open-source default: false (src/lib/types/experimental.ts:146)",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-02-25"
+    },
+    {
+      "key": "ipConstraintOperator",
+      "description": "Open-source default: false (src/lib/types/experimental.ts:305)",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-09-22"
+    },
+    {
+      "key": "learningLab",
+      "description": "Open-source default: false (src/lib/types/experimental.ts:322)",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-06-18"
+    },
+    {
+      "key": "logRocketEnabled",
+      "description": "Open-source default: false (src/lib/types/experimental.ts:318)",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-05-08"
+    },
+    {
+      "key": "maintenanceMode",
+      "description": "Open-source default: false (src/lib/types/experimental.ts:116)",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2025-11-11"
+    },
+    {
+      "key": "manyStrategiesPagination",
+      "description": "Open-source default: false (src/lib/types/experimental.ts:212)",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2024-05-08"
+    },
+    {
+      "key": "messageBanner",
+      "description": "Open-source default: false (src/lib/types/experimental.ts:120)",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2023-05-18"
+    },
+    {
+      "key": "migrationLock",
+      "description": "Open-source default: true (src/lib/types/experimental.ts:140)",
+      "on": true,
+      "rollout_percent": 100,
+      "served_value": true,
+      "last_changed": "2023-08-15"
+    },
+    {
+      "key": "multiMetricChart",
+      "description": "Open-source default: false (src/lib/types/experimental.ts:314)",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-04-15"
+    },
+    {
+      "key": "onboardingIntroTourAdvancedTopics",
+      "description": "Open-source default: false (src/lib/types/experimental.ts:142)",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-08-12"
+    },
+    {
+      "key": "outdatedSdksBanner",
+      "description": "Open-source default: false (src/lib/types/experimental.ts:174)",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2024-03-14"
+    },
+    {
+      "key": "payloadSchemas",
+      "description": "Open-source default: false (src/lib/types/experimental.ts:385)",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-10-07"
+    },
+    {
+      "key": "perFlagLifetime",
+      "description": "Open-source default: false (src/lib/types/experimental.ts:381)",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-09-30"
+    },
+    {
+      "key": "personalAccessTokensKillSwitch",
+      "description": "Open-source default: false (src/lib/types/experimental.ts:136)",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2023-04-05"
+    },
+    {
+      "key": "playgroundFeatureEvaluation",
+      "description": "Open-source default: false (src/lib/types/experimental.ts:405)",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-10-14"
+    },
+    {
+      "key": "productivityReportEmail",
+      "description": "Open-source default: false (src/lib/types/experimental.ts:236)",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2024-10-23"
+    },
+    {
+      "key": "productivityReportUnsubscribers",
+      "description": "Open-source default: false (src/lib/types/experimental.ts:240)",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2025-02-05"
+    },
+    {
+      "key": "projectRoleAssignment",
+      "description": "Open-source default: false (src/lib/types/experimental.ts:228)",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2024-09-10"
+    },
+    {
+      "key": "recordSdkFlavorMetrics",
+      "description": "Open-source default: false (src/lib/types/experimental.ts:337)",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-07-15"
+    },
+    {
+      "key": "redactFeatureLabelInMetrics",
+      "description": "Open-source default: false (src/lib/types/experimental.ts:369)",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-10-30"
+    },
+    {
+      "key": "redactProjectLabelInMetrics",
+      "description": "Open-source default: false (src/lib/types/experimental.ts:373)",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-11-27"
+    },
+    {
+      "key": "regexConstraintOperator",
+      "description": "Open-source default: false (src/lib/types/experimental.ts:301)",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-02-19"
+    },
+    {
+      "key": "removeUnsafeInlineStyleSrc",
+      "description": "Open-source default: false (src/lib/types/experimental.ts:224)",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2024-07-10"
+    },
+    {
+      "key": "responseTimeMetricsFix",
+      "description": "Open-source default: false (src/lib/types/experimental.ts:203)",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2024-03-05"
+    },
+    {
+      "key": "responseTimeWithAppNameKillSwitch",
+      "description": "Open-source default: false (src/lib/types/experimental.ts:112)",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2023-02-22"
+    },
+    {
+      "key": "restrictMcpToken",
+      "description": "Open-source default: false (src/lib/types/experimental.ts:429)",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-11-26"
+    },
+    {
+      "key": "sdkProtocolV3",
+      "description": "Open-source default: false (src/lib/types/experimental.ts:256)",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-11-26"
+    },
+    {
+      "key": "searchDocsWidget",
+      "description": "Open-source default: false (src/lib/types/experimental.ts:345)",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-07-22"
+    },
+    {
+      "key": "sectionedIntegrationForm",
+      "description": "Open-source default: false (src/lib/types/experimental.ts:433)",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-11-25"
+    },
+    {
+      "key": "secureAccountTokenStorage",
+      "description": "Open-source default: false (src/lib/types/experimental.ts:341)",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-10-15"
+    },
+    {
+      "key": "semverBuildMetadata",
+      "description": "Open-source default: false (src/lib/types/experimental.ts:349)",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-08-31"
+    },
+    {
+      "key": "serviceNowIntegration",
+      "description": "Open-source default: false (src/lib/types/experimental.ts:333)",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-06-23"
+    },
+    {
+      "key": "sessionTimeouts",
+      "description": "Open-source default: false (src/lib/types/experimental.ts:108)",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-10-01"
+    },
+    {
+      "key": "showUserDeviceCount",
+      "description": "Open-source default: false (src/lib/types/experimental.ts:248)",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2024-11-18"
+    },
+    {
+      "key": "singlePageStrategyForm",
+      "description": "Open-source default: false (src/lib/types/experimental.ts:389)",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-10-08"
+    },
+    {
+      "key": "slackAppAuthV2",
+      "description": "Open-source default: false (src/lib/types/experimental.ts:365)",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-10-29"
+    },
+    {
+      "key": "strictSchemaValidation",
+      "description": "Open-source default: false (src/lib/types/experimental.ts:132)",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2023-02-09"
+    },
+    {
+      "key": "tokenExpiryNotifications",
+      "description": "Open-source default: false (src/lib/types/experimental.ts:244)",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-07-30"
+    },
+    {
+      "key": "uniqueSdkTracking",
+      "description": "Open-source default: false (src/lib/types/experimental.ts:264)",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2025-01-08"
+    },
+    {
+      "key": "usePromiseTokenCache",
+      "description": "Open-source default: false (src/lib/types/experimental.ts:191)",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-08-31"
+    },
+    {
+      "key": "userSettings",
+      "description": "Open-source default: false (src/lib/types/experimental.ts:417)",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-11-24"
+    },
+    {
+      "key": "userSettingsCopyLocalValues",
+      "description": "Open-source default: false (src/lib/types/experimental.ts:421)",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-12-01"
+    },
+    {
+      "key": "userTokenWithClientApiLoggingKillSwitch",
+      "description": "Open-source default: false (src/lib/types/experimental.ts:309)",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2026-03-13"
+    },
+    {
+      "key": "webhookDomainLogging",
+      "description": "Open-source default: false (src/lib/types/experimental.ts:232)",
+      "on": true,
+      "rollout_percent": 0,
+      "served_value": false,
+      "last_changed": "2024-10-10"
+    }
+  ]
+}

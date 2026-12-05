@@ -14,7 +14,8 @@ from pathlib import Path
 from mcp.server.mcpserver import MCPServer
 
 from . import analysis
-from .indexer import build_graph
+from .config import Settings
+from .indexer import build_from_settings
 from .store import open_db, rows, write_graph
 from .verify import verify
 
@@ -29,10 +30,10 @@ Use graph_query(cypher) for anything else (read-only Cypher over the graph)."""
 WRITE_WORDS = re.compile(r"\b(CREATE|MERGE|SET|DELETE|DETACH|REMOVE|DROP|INSERT|FOREACH|LOAD)\b", re.I)
 
 
-def build_server(repo: Path, db_path: Path, flags_path: Path | None = None) -> MCPServer:
-    flags_path = flags_path or repo / "flags.json"
+def build_server(settings: Settings, db_path: Path) -> MCPServer:
+    repo = settings.repo
     if not db_path.exists():
-        write_graph(build_graph(repo, flags_path), db_path).close()
+        write_graph(build_from_settings(settings), db_path).close()
     db = open_db(db_path)
     server = MCPServer(name="flaggraph", instructions=INSTRUCTIONS)
 
@@ -55,7 +56,9 @@ def build_server(repo: Path, db_path: Path, flags_path: Path | None = None) -> M
     @server.tool()
     async def function_context(name: str) -> list[dict]:
         """Callers, callees, flags read, owning team and tests for every function with this name."""
-        return rows(db, """
+        return rows(
+            db,
+            """
             MATCH (f:Function {name: $name})
             OPTIONAL MATCH (c:Function)-[k:CALLS]->(f)
             WITH f, collect(DISTINCT {caller: c.name, file: c.file, line: k.line, args: k.args,
@@ -67,14 +70,16 @@ def build_server(repo: Path, db_path: Path, flags_path: Path | None = None) -> M
             OPTIONAL MATCH (:File {path: f.file})-[:OWNED_BY]->(t:Team)
             RETURN f.id AS id, f.file AS file, f.start AS start, f.end AS end, f.params AS params,
                    f.exported AS exported, t.name AS owner, flags, callees,
-                   [c IN callers WHERE c.caller IS NOT NULL] AS callers""", {"name": name})
+                   [c IN callers WHERE c.caller IS NOT NULL] AS callers""",
+            {"name": name},
+        )
 
     @server.tool()
     async def verify_cleanup(flag: str) -> dict:
         """Re-index the working tree and check the cleanup of `flag` against the original graph:
         flag gone, other flags untouched, edits inside the blast radius, nothing half-done."""
         tmp = Path(tempfile.mkdtemp(prefix="flaggraph-")) / "after.rl"
-        after = write_graph(build_graph(repo, flags_path), tmp)
+        after = write_graph(build_from_settings(settings), tmp)
         try:
             return verify(db, after, repo, flag)
         finally:
@@ -87,11 +92,16 @@ def build_server(repo: Path, db_path: Path, flags_path: Path | None = None) -> M
         OWNED_BY, MENTIONS_FLAG."""
         if WRITE_WORDS.search(cypher):
             raise ValueError("graph_query is read-only")
-        return [{k: (str(v) if not isinstance(v, (str, int, float, bool, list, dict, type(None))) else v)
-                 for k, v in r.items()} for r in rows(db, cypher)][:200]
+        return [
+            {
+                k: (str(v) if not isinstance(v, (str, int, float, bool, list, dict, type(None))) else v)
+                for k, v in r.items()
+            }
+            for r in rows(db, cypher)
+        ][:200]
 
     return server
 
 
-def serve(repo: Path, db_path: Path) -> None:
-    build_server(repo, db_path).run("stdio")
+def serve(settings: Settings, db_path: Path) -> None:
+    build_server(settings, db_path).run("stdio")

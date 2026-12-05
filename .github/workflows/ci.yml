@@ -1,0 +1,82 @@
+name: CI
+
+# One run per ref: a new push cancels the superseded run instead of stacking them.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  # CI is not a user session: keep every tool's anonymous usage metrics off.
+  DO_NOT_TRACK: "1"
+  RELATE_TELEMETRY: "0"
+
+jobs:
+  lint:
+    name: Lint and format
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e ".[dev]"
+      - run: ruff check .
+      - run: ruff format --check flaggraph tests
+
+  test:
+    name: Tests (${{ matrix.os }}, py${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - run: pip install -e ".[dev]"
+      - run: pytest -q
+
+  install-smoke:
+    name: Fresh install runs the README quickstart (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install from a built wheel, not the checkout
+        run: |
+          python -m pip install build
+          python -m build --wheel --outdir dist
+          python -m venv /tmp/judge && /tmp/judge/bin/pip install dist/*.whl
+      - name: Quickstart
+        run: |
+          F=/tmp/judge/bin/flaggraph
+          $F --version
+          $F --repo examples/acme-shop index
+          $F --repo examples/acme-shop stale | tee stale.txt
+          grep -q legacy-tax-engine stale.txt
+          $F --repo examples/acme-shop plan legacy-tax-engine | tee plan.txt
+          grep -q "11 dead lines" plan.txt
+          $F --repo examples/acme-shop export --out /tmp/data.json
+          mkdir -p /tmp/scratch && $F --repo /tmp/scratch setup claude-code --portable
+          test -f /tmp/scratch/.claude/skills/flag-cleanup/SKILL.md

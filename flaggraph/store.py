@@ -25,16 +25,15 @@ def write_graph(g: Graph, path: str | Path, fresh: bool = True):
     db.execute("CREATE INDEX entity_id IF NOT EXISTS FOR (n:Entity) ON (n.id)")
     for label, rows in g.nodes.items():
         for i in range(0, len(rows), BATCH):
-            db.execute(f"UNWIND $rows AS r CREATE (n:Entity:{label}) SET n = r",
-                       {"rows": rows[i:i + BATCH]})
+            db.execute(f"UNWIND $rows AS r CREATE (n:Entity:{label}) SET n = r", {"rows": rows[i : i + BATCH]})
     for rtype, rows in g.rels.items():
-        payload = [{"s": r["s"], "t": r["t"],
-                    "p": {k: v for k, v in r.items() if k not in ("s", "t")}} for r in rows]
+        payload = [{"s": r["s"], "t": r["t"], "p": {k: v for k, v in r.items() if k not in ("s", "t")}} for r in rows]
         for i in range(0, len(payload), BATCH):
             db.execute(
                 f"UNWIND $rows AS r MATCH (a:Entity {{id: r.s}}), (b:Entity {{id: r.t}}) "
                 f"CREATE (a)-[x:{rtype}]->(b) SET x = r.p",
-                {"rows": payload[i:i + BATCH]})
+                {"rows": payload[i : i + BATCH]},
+            )
     return db
 
 
