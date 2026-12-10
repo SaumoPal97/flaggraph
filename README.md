@@ -35,6 +35,32 @@ The browser engine ([`viewer/engine/`](viewer/engine/)) and the CLI engine ([`fl
 
 ![Under the hood: Relate 1.5.0 running as WebAssembly in the tab, the pipeline timings, and the three surfaces](docs/images/under-the-hood.jpg)
 
+### Which Relate mode, and why
+
+| Surface | Mode | Why |
+|---|---|---|
+| CLI and MCP server | **single file**: `<repo>/.flaggraph/graph.rl` | One repository, one graph, one file next to the code. `flaggraph verify` indexes the edited copy into a second file and compares the two graphs; the agent's MCP server reopens the same file without re-indexing. Nothing to run or administer. |
+| Web app | **in memory** (`@relate/relate-wasm`) | The graph is built from code fetched into the tab and thrown away when the tab closes, so nothing about your code is stored anywhere. |
+
+**What the graph models:** how a flag's value reaches code. `(:Flag)-[:FLOWS_TO]->(:ConfigField|:Param)-[:GUARDS]->(:Branch)-[:IN]->(:Function)`,
+plus `CALLS` (with which branch arm each call sits in), `READS_FLAG`, `PARAM_OF`, `REFERENCES`, `DEFINES` and
+`OWNED_BY` (CODEOWNERS teams). The full schema is [below](#how-the-graph-works).
+
+### Where the data lives
+
+A persistent store is committed for judges to inspect: [`examples/acme-shop/.flaggraph/graph.rl`](examples/acme-shop/.flaggraph/graph.rl)
+(the demo repo, 107 nodes). Open it with Relate directly:
+
+```python
+import relate
+db = relate.connect("examples/acme-shop/.flaggraph/graph.rl")
+for r in db.execute("""MATCH (:Flag {key: "new-checkout-pipeline"})-[:FLOWS_TO*0..12]->()-[:GUARDS]->(b:Branch)-[:IN]->(f:Function)
+                       RETURN f.name AS function, b.line AS line"""):
+    print(dict(r))        # {'function': 'processOrder', 'line': 15}
+```
+
+`flaggraph --repo examples/acme-shop index` rebuilds it; any repository you index gets its own `.flaggraph/graph.rl`.
+
 ## Where it runs
 
 | | Web app (browser) | CLI | Coding agent |

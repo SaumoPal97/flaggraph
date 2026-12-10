@@ -3,3 +3,4 @@ out/
 public/recordings/
 public/voice/
 src/voice.json
+.env

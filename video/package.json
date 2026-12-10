@@ -7,7 +7,8 @@
     "record": "node scripts/record.mjs",
     "voice": "node scripts/voice.mjs",
     "studio": "remotion studio src/index.jsx",
-    "render": "node scripts/render.mjs"
+    "render": "node scripts/render.mjs",
+    "voice:ai": "node scripts/voice-ai.mjs"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.548",
