@@ -9,6 +9,8 @@
 [saumopal97.github.io/flaggraph/github.com/Unleash/unleash/tree/main/frontend/src](https://saumopal97.github.io/flaggraph/github.com/Unleash/unleash/tree/main/frontend/src),
 or open the [web app](https://saumopal97.github.io/flaggraph/) and use **Set up**. The code is fetched from GitHub, parsed with tree-sitter and analysed by Relate, all compiled to WebAssembly and running in your tab.
 
+**Demo video (2 min):** [youtu.be/1hgLnWzmEm0](https://youtu.be/1hgLnWzmEm0)
+
 ![FlagGraph overview of Grafana's frontend: 30 shipped toggles still read in code, 876 removable dead lines, owners from CODEOWNERS](docs/images/overview-grafana.jpg)
 
 Feature flags are how teams ship safely: wrap a feature in `if (flags.isEnabled("new-checkout"))`, roll it out, roll back if it breaks. After the rollout, the flag and the dead code path behind it usually stay in the codebase for good. Uber [wrote about this](https://www.uber.com/us/en/blog/ai-code-cleanup/): their in-house AutoClean has removed more than 16,000 stale flags and over 1,000,000 lines of code.

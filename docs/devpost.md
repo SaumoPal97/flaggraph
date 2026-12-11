@@ -9,7 +9,7 @@ flag's value to every branch it decides, then verifies the cleanup, with no LLM.
 
 * Live app (no install): https://saumopal97.github.io/flaggraph/
 * Code: https://github.com/SaumoPal97/flaggraph (Apache-2.0, topic `relate`)
-* Video: _YouTube/Vimeo link, public or unlisted_
+* Video: https://youtu.be/1hgLnWzmEm0
 
 **Built with:** relate-db, @relate/relate-wasm, cypher, python, typescript, javascript, tree-sitter, webassembly, mcp,
 github-pages, github-actions, remotion, playwright
