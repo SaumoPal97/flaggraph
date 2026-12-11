@@ -1,6 +1,7 @@
 // FlagGraph demo: real screen recordings (scripts/record.mjs) + voice-over (scripts/voice.mjs).
 import { AbsoluteFill, Audio, interpolate, OffthreadVideo, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import marks from "../public/recordings/marks.json";
+import graph from "./graph.json";
 import { LINES } from "./script.js";
 import terminal from "./terminal.json";
 import voice from "./voice.json";
@@ -16,6 +17,7 @@ const SCENES = [
   { id: "intro", kind: "intro" },
   { id: "analyze", kind: "rec", clips: [["analyze", Math.max(0, marks.analyze.analyze - 4.5), marks.analyze.duration - 0.3]], title: "Any GitHub repo, analysed in your browser", zoom: [1.12, 1.2] },
   { id: "flag", kind: "rec", clips: [["flag", 2.5, marks.flag.duration - 0.3]], title: "Where a flag's value goes, and what dies", zoom: [1.18, 1.3], origin: "50% 38%" },
+  { id: "graph", kind: "graph", title: "The graph, in Relate" },
   { id: "grafana", kind: "rec", clips: [["grafana", marks.grafana.overview + 0.2, marks.grafana.duration - 0.3]], title: "Grafana, with its real flag registry", zoom: [1.12, 1.2] },
   { id: "agent", kind: "terminal", title: "Any agent edits, FlagGraph verifies" },
   { id: "verify", kind: "rec", clips: [["verify", marks.verify.click - 1.2, marks.verify.started + 2.5], ["verify", marks.verify.result - 1.5, marks.verify.duration - 0.5]],
@@ -53,6 +55,7 @@ export const FlagGraphVideo = () => {
 function Scene({ scene, len }) {
   if (scene.kind === "intro") return <Intro len={len} />;
   if (scene.kind === "outro") return <Outro />;
+  if (scene.kind === "graph") return <><GraphScene len={len} /><Title text={scene.title} /></>;
   if (scene.kind === "terminal") return <><Terminal len={len} /><Title text={scene.title} /></>;
   return <><Recording scene={scene} len={len} /><Title text={scene.title} />{scene.id === "analyze" ? <PrefixHint len={len} /> : null}</>;
 }
@@ -225,6 +228,123 @@ function PrefixHint({ len }) {
       <div style={{ fontSize: 20, color: "#5b6475", marginBottom: 6 }}>or open it directly:</div>
       <span style={{ fontFamily: MONO, color: BLUE, fontWeight: 700 }}>saumopal97.github.io/flaggraph/</span>
       <span style={{ fontFamily: MONO }}>github.com/owner/repo</span>
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------- the graph itself (exported from the committed Relate store)
+const COLORS = { Flag: "#215bd6", Function: "#8b93a7", Branch: "#475467", Param: "#7a5af8", ConfigField: "#0b7a75", File: "#c4cad6", Team: "#d9a514" };
+const FLOW_Q = `MATCH p = (:Flag {key: "legacy-tax-engine"})
+      -[:FLOWS_TO*0..12]->(x)-[:GUARDS]->(b:Branch)
+      -[:IN]->(fn:Function)
+RETURN nodes(p)`;
+const ORPHAN_Q = `MATCH (c:Function)-[k:CALLS|REFERENCES]->(g:Function)
+WITH g, collect({caller: c.id, arms: k.arms}) AS calls
+WHERE all(x IN calls WHERE x.caller IN $dead
+      OR any(a IN x.arms WHERE a IN $dead_arms))
+RETURN g          // repeated until nothing changes`;
+
+const clamp01 = (x) => Math.max(0, Math.min(1, x));
+const ramp = (p, a, b) => clamp01((p - a) / (b - a));
+
+function GraphScene({ len }) {
+  const frame = useCurrentFrame();
+  const p = frame / len;
+  const byId = Object.fromEntries(graph.nodes.map((n) => [n.id, n]));
+  const flow = new Set(graph.flow);
+  const orphanAt = Object.fromEntries(graph.orphans.map((id, i) => [id, 0.76 + i * 0.08]));
+  const show = (i) => ramp(p, 0.01 + (i / graph.nodes.length) * 0.12, 0.03 + (i / graph.nodes.length) * 0.12);
+  const flowOn = ramp(p, 0.34, 0.39);
+  const red = (id) => (orphanAt[id] != null ? ramp(p, orphanAt[id], orphanAt[id] + 0.03) : 0);
+  const anyFocus = Math.max(flowOn, ramp(p, 0.54, 0.58));
+  const focus = (id) => flow.has(id) || orphanAt[id] != null;
+  const edgeIn = ramp(p, 0.08, 0.18);
+  const OX = 820, OY = 110, SC = 0.98;
+  const fnodes = graph.nodes.filter((n) => focus(n.id));
+  const cx = fnodes.reduce((a, n) => a + n.x, 0) / fnodes.length, cy = fnodes.reduce((a, n) => a + n.y, 0) / fnodes.length;
+  const k = anyFocus;
+  const z = 1 + 1.3 * k;
+  const mx = graph.width / 2 + (cx - graph.width / 2) * k, my = graph.height / 2 + (cy - graph.height / 2) * k;
+  const cam = `translate(${graph.width / 2},${graph.height / 2}) scale(${z}) translate(${-mx},${-my})`;
+  const label = (n) => (n.label === "Branch" ? `branch @ line ${n.id.split("@")[1]}` : n.name.split("::").pop());
+  const typed = (q, a, b) => q.slice(0, Math.floor(q.length * ramp(p, a, b)));
+  return (
+    <AbsoluteFill style={{ background: "#0b1220" }}>
+      {/* left: the store and the queries */}
+      <div style={{ position: "absolute", left: 60, top: 130, width: 720, fontFamily: MONO, color: "#d9e1ee" }}>
+        <Panel title="Python · relate-db" o={ramp(p, 0.0, 0.04)}>
+          <div><span style={{ color: "#c792ea" }}>import</span> relate</div>
+          <div>db = relate.connect(<span style={{ color: "#9fe3dd" }}>"examples/acme-shop/.flaggraph/graph.rl"</span>)</div>
+          <div style={{ color: "#7ee2a8", marginTop: 8, opacity: ramp(p, 0.1, 0.14) }}>→ {graph.nodes.length} nodes · {graph.edges.length} relationships · one file</div>
+        </Panel>
+        <Panel title="Cypher · follow the value" o={ramp(p, 0.22, 0.25)} hl={flowOn * (1 - ramp(p, 0.52, 0.56))}>
+          <pre style={{ margin: 0, fontFamily: MONO, whiteSpace: "pre-wrap" }}>{typed(FLOW_Q, 0.25, 0.34)}</pre>
+        </Panel>
+        <Panel title="Cypher · who loses their last caller" o={ramp(p, 0.5, 0.53)} hl={ramp(p, 0.74, 0.77)} red>
+          <pre style={{ margin: 0, fontFamily: MONO, whiteSpace: "pre-wrap" }}>{typed(ORPHAN_Q, 0.53, 0.66)}</pre>
+        </Panel>
+        <div style={{ opacity: ramp(p, 0.9, 0.94), marginTop: 14, fontFamily: FONT, fontSize: 30, color: "#fff", fontWeight: 700 }}>
+          2 functions lose their last caller · {graph.dead_lines} dead lines
+        </div>
+      </div>
+      {/* right: the graph */}
+      <svg style={{ position: "absolute", left: OX, top: OY }} width={graph.width * SC} height={graph.height * SC} viewBox={`0 0 ${graph.width} ${graph.height}`}>
+        <g transform={cam}>
+        {graph.edges.map((e, i) => {
+          const a = byId[e.source], b = byId[e.target];
+          if (!a || !b) return null;
+          const inFlow = flow.has(e.source) && flow.has(e.target);
+          const dead = orphanAt[e.target] != null && e.type === "CALLS";
+          const r = dead ? red(e.target) : 0;
+          const base = 0.55 * edgeIn * (1 - 0.45 * anyFocus);
+          const stroke = r > 0 ? "#f04452" : inFlow && flowOn > 0 ? "#5b8def" : "#5a6478";
+          const op = r > 0 ? r : inFlow ? Math.max(base, flowOn) : base;
+          return <line key={i} x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={stroke} strokeOpacity={op} strokeWidth={(inFlow || r > 0 ? 5 : 2) / z} />;
+        })}
+        {graph.nodes.map((n, i) => {
+          const s = show(i);
+          const f = focus(n.id);
+          const r = red(n.id);
+          const isFlow = flow.has(n.id) && flowOn > 0;
+          const dim = f ? 1 : 1 - 0.55 * anyFocus;
+          const rad = (n.label === "Flag" ? 15 : n.label === "Function" ? 12 : n.label === "File" || n.label === "Team" ? 9 : 10) / Math.sqrt(z);
+          const fill = r > 0 ? "#f04452" : COLORS[n.label] || "#8b93a7";
+          const grow = (isFlow ? 1 + 0.5 * flowOn : 1) + 0.6 * r;
+          return (
+            <g key={n.id} opacity={s * dim} transform={`translate(${n.x},${n.y}) scale(${(0.4 + 0.6 * s) * grow})`}>
+              {(isFlow || r > 0) && <circle r={rad + 8} fill={r > 0 ? "#f04452" : "#5b8def"} opacity={0.25} />}
+              <circle r={rad} fill={fill} stroke="#0b1220" strokeWidth={2} />
+            </g>
+          );
+        })}
+        {graph.nodes.filter((n) => focus(n.id)).map((n) => {
+          const o = flow.has(n.id) ? flowOn : red(n.id);
+          const left = n.x < cx;
+          const dy = n.y < cy ? -14 : 30;
+          return (
+            <text key={`t${n.id}`} x={n.x + (left ? -20 : 20) / z} y={n.y + dy / z} opacity={o} fill="#fff" fontSize={26 / z} fontFamily={MONO} fontWeight={700}
+              textAnchor={left ? "end" : "start"} style={{ paintOrder: "stroke", stroke: "#0b1220", strokeWidth: 6 / z }}>{label(n)}</text>
+          );
+        })}
+        </g>
+      </svg>
+      {/* legend */}
+      <div style={{ position: "absolute", right: 50, top: 40, display: "flex", gap: 22, opacity: ramp(p, 0.12, 0.18), fontSize: 20, color: "#b9c4d8", fontFamily: FONT }}>
+        {Object.entries(COLORS).map(([k, c]) => (
+          <span key={k} style={{ display: "flex", alignItems: "center", gap: 7 }}><span style={{ width: 13, height: 13, borderRadius: 7, background: c }} />{k}</span>
+        ))}
+      </div>
+    </AbsoluteFill>
+  );
+}
+
+function Panel({ title, o, hl = 0, red, children }) {
+  const c = red ? "240,68,82" : "91,141,239";
+  return (
+    <div style={{ opacity: o, marginBottom: 18, background: "#121a2b", borderRadius: 12, padding: "14px 18px", fontSize: 19, lineHeight: 1.45,
+      border: `2px solid rgba(${c},${0.15 + 0.85 * hl})`, boxShadow: hl ? `0 0 ${30 * hl}px rgba(${c},.35)` : "none" }}>
+      <div style={{ fontFamily: FONT, fontSize: 16, color: "#8b93a7", marginBottom: 8, textTransform: "uppercase", letterSpacing: 1 }}>{title}</div>
+      {children}
     </div>
   );
 }

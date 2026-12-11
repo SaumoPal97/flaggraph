@@ -1,0 +1,1473 @@
+{
+ "store": "examples/acme-shop/.flaggraph/graph.rl",
+ "flag": "legacy-tax-engine",
+ "flag_id": "flag:legacy-tax-engine",
+ "nodes": [
+  {
+   "id": "src/ui/banner.ts::shippingBanner@5",
+   "label": "Branch",
+   "name": "src/ui/banner.ts::shippingBanner@5",
+   "x": 813,
+   "y": 596
+  },
+  {
+   "id": "src/payments/methods.ts::availableMethods@5",
+   "label": "Branch",
+   "name": "src/payments/methods.ts::availableMethods@5",
+   "x": 441,
+   "y": 739
+  },
+  {
+   "id": "src/recs/recommend.ts::rankItems@16",
+   "label": "Branch",
+   "name": "src/recs/recommend.ts::rankItems@16",
+   "x": 640,
+   "y": 552
+  },
+  {
+   "id": "src/tax/calculate.ts::calculateTax@5",
+   "label": "Branch",
+   "name": "src/tax/calculate.ts::calculateTax@5",
+   "x": 452,
+   "y": 231
+  },
+  {
+   "id": "src/checkout/order.ts::processOrder@15",
+   "label": "Branch",
+   "name": "src/checkout/order.ts::processOrder@15",
+   "x": 325,
+   "y": 341
+  },
+  {
+   "id": "src/search/autocomplete.ts::suggestions@5",
+   "label": "Branch",
+   "name": "src/search/autocomplete.ts::suggestions@5",
+   "x": 118,
+   "y": 654
+  },
+  {
+   "id": "src/cart/reorder.ts::reorderButton@5",
+   "label": "Branch",
+   "name": "src/cart/reorder.ts::reorderButton@5",
+   "x": 654,
+   "y": 85
+  },
+  {
+   "id": "src/promo/holiday.ts::promoBanner@5",
+   "label": "Branch",
+   "name": "src/promo/holiday.ts::promoBanner@5",
+   "x": 257,
+   "y": 798
+  },
+  {
+   "id": "tests/order.test.ts",
+   "label": "File",
+   "name": "tests/order.test.ts",
+   "x": 522,
+   "y": 335
+  },
+  {
+   "id": "tests/banner.test.ts",
+   "label": "File",
+   "name": "tests/banner.test.ts",
+   "x": 695,
+   "y": 426
+  },
+  {
+   "id": "tests/tax.test.ts",
+   "label": "File",
+   "name": "tests/tax.test.ts",
+   "x": 565,
+   "y": 307
+  },
+  {
+   "id": "src/config.ts",
+   "label": "File",
+   "name": "src/config.ts",
+   "x": 408,
+   "y": 622
+  },
+  {
+   "id": "src/ui/banner.ts",
+   "label": "File",
+   "name": "src/ui/banner.ts",
+   "x": 668,
+   "y": 675
+  },
+  {
+   "id": "src/payments/methods.ts",
+   "label": "File",
+   "name": "src/payments/methods.ts",
+   "x": 571,
+   "y": 711
+  },
+  {
+   "id": "src/flags/client.ts",
+   "label": "File",
+   "name": "src/flags/client.ts",
+   "x": 516,
+   "y": 481
+  },
+  {
+   "id": "src/recs/recommend.ts",
+   "label": "File",
+   "name": "src/recs/recommend.ts",
+   "x": 687,
+   "y": 474
+  },
+  {
+   "id": "src/admin/replay.ts",
+   "label": "File",
+   "name": "src/admin/replay.ts",
+   "x": 329,
+   "y": 411
+  },
+  {
+   "id": "src/tax/calculate.ts",
+   "label": "File",
+   "name": "src/tax/calculate.ts",
+   "x": 362,
+   "y": 235
+  },
+  {
+   "id": "src/checkout/pipeline.ts",
+   "label": "File",
+   "name": "src/checkout/pipeline.ts",
+   "x": 168,
+   "y": 434
+  },
+  {
+   "id": "src/checkout/order.ts",
+   "label": "File",
+   "name": "src/checkout/order.ts",
+   "x": 310,
+   "y": 458
+  },
+  {
+   "id": "src/search/autocomplete.ts",
+   "label": "File",
+   "name": "src/search/autocomplete.ts",
+   "x": 318,
+   "y": 587
+  },
+  {
+   "id": "src/cart/reorder.ts",
+   "label": "File",
+   "name": "src/cart/reorder.ts",
+   "x": 526,
+   "y": 66
+  },
+  {
+   "id": "src/promo/holiday.ts",
+   "label": "File",
+   "name": "src/promo/holiday.ts",
+   "x": 422,
+   "y": 781
+  },
+  {
+   "id": "team:@acme/cart",
+   "label": "Team",
+   "name": "@acme/cart",
+   "x": 470,
+   "y": 40
+  },
+  {
+   "id": "team:@acme/checkout",
+   "label": "Team",
+   "name": "@acme/checkout",
+   "x": 249,
+   "y": 438
+  },
+  {
+   "id": "team:@acme/discovery",
+   "label": "Team",
+   "name": "@acme/discovery",
+   "x": 524,
+   "y": 526
+  },
+  {
+   "id": "team:@acme/payments",
+   "label": "Team",
+   "name": "@acme/payments",
+   "x": 605,
+   "y": 768
+  },
+  {
+   "id": "team:@acme/platform",
+   "label": "Team",
+   "name": "@acme/platform",
+   "x": 452,
+   "y": 553
+  },
+  {
+   "id": "team:@acme/qa",
+   "label": "Team",
+   "name": "@acme/qa",
+   "x": 624,
+   "y": 345
+  },
+  {
+   "id": "team:@acme/tax",
+   "label": "Team",
+   "name": "@acme/tax",
+   "x": 291,
+   "y": 219
+  },
+  {
+   "id": "team:@acme/web",
+   "label": "Team",
+   "name": "@acme/web",
+   "x": 552,
+   "y": 741
+  },
+  {
+   "id": "tests/order.test.ts::<module>",
+   "label": "Function",
+   "name": "<module>",
+   "x": 375,
+   "y": 345
+  },
+  {
+   "id": "tests/banner.test.ts::<module>",
+   "label": "Function",
+   "name": "<module>",
+   "x": 657,
+   "y": 496
+  },
+  {
+   "id": "tests/tax.test.ts::<module>",
+   "label": "Function",
+   "name": "<module>",
+   "x": 494,
+   "y": 354
+  },
+  {
+   "id": "src/config.ts::<module>",
+   "label": "Function",
+   "name": "<module>",
+   "x": 449,
+   "y": 659
+  },
+  {
+   "id": "src/config.ts::loadConfig",
+   "label": "Function",
+   "name": "loadConfig",
+   "x": 433,
+   "y": 581
+  },
+  {
+   "id": "src/ui/banner.ts::<module>",
+   "label": "Function",
+   "name": "<module>",
+   "x": 724,
+   "y": 707
+  },
+  {
+   "id": "src/ui/banner.ts::shippingBanner",
+   "label": "Function",
+   "name": "shippingBanner",
+   "x": 731,
+   "y": 594
+  },
+  {
+   "id": "src/payments/methods.ts::<module>",
+   "label": "Function",
+   "name": "<module>",
+   "x": 630,
+   "y": 736
+  },
+  {
+   "id": "src/payments/methods.ts::availableMethods",
+   "label": "Function",
+   "name": "availableMethods",
+   "x": 518,
+   "y": 741
+  },
+  {
+   "id": "src/payments/methods.ts::renderPaymentStep",
+   "label": "Function",
+   "name": "renderPaymentStep",
+   "x": 513,
+   "y": 663
+  },
+  {
+   "id": "src/flags/client.ts::<module>",
+   "label": "Function",
+   "name": "<module>",
+   "x": 483,
+   "y": 528
+  },
+  {
+   "id": "src/flags/client.ts::setFlagsForTest",
+   "label": "Function",
+   "name": "setFlagsForTest",
+   "x": 558,
+   "y": 419
+  },
+  {
+   "id": "src/recs/recommend.ts::<module>",
+   "label": "Function",
+   "name": "<module>",
+   "x": 753,
+   "y": 445
+  },
+  {
+   "id": "src/recs/recommend.ts::homeFeed",
+   "label": "Function",
+   "name": "homeFeed",
+   "x": 731,
+   "y": 391
+  },
+  {
+   "id": "src/recs/recommend.ts::buildFeed",
+   "label": "Function",
+   "name": "buildFeed",
+   "x": 720,
+   "y": 451
+  },
+  {
+   "id": "src/recs/recommend.ts::rankItems",
+   "label": "Function",
+   "name": "rankItems",
+   "x": 699,
+   "y": 528
+  },
+  {
+   "id": "src/recs/recommend.ts::rankByPopularity",
+   "label": "Function",
+   "name": "rankByPopularity",
+   "x": 751,
+   "y": 503
+  },
+  {
+   "id": "src/recs/recommend.ts::fetchCandidates",
+   "label": "Function",
+   "name": "fetchCandidates",
+   "x": 775,
+   "y": 472
+  },
+  {
+   "id": "src/admin/replay.ts::<module>",
+   "label": "Function",
+   "name": "<module>",
+   "x": 402,
+   "y": 411
+  },
+  {
+   "id": "src/admin/replay.ts::replayOrder",
+   "label": "Function",
+   "name": "replayOrder",
+   "x": 394,
+   "y": 374
+  },
+  {
+   "id": "src/tax/calculate.ts::<module>",
+   "label": "Function",
+   "name": "<module>",
+   "x": 308,
+   "y": 190
+  },
+  {
+   "id": "src/tax/calculate.ts::calculateTax",
+   "label": "Function",
+   "name": "calculateTax",
+   "x": 414,
+   "y": 307
+  },
+  {
+   "id": "src/tax/calculate.ts::legacyTax",
+   "label": "Function",
+   "name": "legacyTax",
+   "x": 404,
+   "y": 215
+  },
+  {
+   "id": "src/tax/calculate.ts::taxV2",
+   "label": "Function",
+   "name": "taxV2",
+   "x": 323,
+   "y": 261
+  },
+  {
+   "id": "src/tax/calculate.ts::roundCents",
+   "label": "Function",
+   "name": "roundCents",
+   "x": 342,
+   "y": 170
+  },
+  {
+   "id": "src/checkout/pipeline.ts::<module>",
+   "label": "Function",
+   "name": "<module>",
+   "x": 115,
+   "y": 470
+  },
+  {
+   "id": "src/checkout/pipeline.ts::newPipeline",
+   "label": "Function",
+   "name": "newPipeline",
+   "x": 218,
+   "y": 425
+  },
+  {
+   "id": "src/checkout/pipeline.ts::legacyPipeline",
+   "label": "Function",
+   "name": "legacyPipeline",
+   "x": 201,
+   "y": 385
+  },
+  {
+   "id": "src/checkout/pipeline.ts::validateOrder",
+   "label": "Function",
+   "name": "validateOrder",
+   "x": 174,
+   "y": 489
+  },
+  {
+   "id": "src/checkout/pipeline.ts::lockInventory",
+   "label": "Function",
+   "name": "lockInventory",
+   "x": 117,
+   "y": 418
+  },
+  {
+   "id": "src/checkout/pipeline.ts::manualFraudCheck",
+   "label": "Function",
+   "name": "manualFraudCheck",
+   "x": 123,
+   "y": 385
+  },
+  {
+   "id": "src/checkout/order.ts::<module>",
+   "label": "Function",
+   "name": "<module>",
+   "x": 280,
+   "y": 515
+  },
+  {
+   "id": "src/checkout/order.ts::handleOrder",
+   "label": "Function",
+   "name": "handleOrder",
+   "x": 383,
+   "y": 449
+  },
+  {
+   "id": "src/checkout/order.ts::processOrder",
+   "label": "Function",
+   "name": "processOrder",
+   "x": 299,
+   "y": 396
+  },
+  {
+   "id": "src/search/autocomplete.ts::<module>",
+   "label": "Function",
+   "name": "<module>",
+   "x": 259,
+   "y": 623
+  },
+  {
+   "id": "src/search/autocomplete.ts::suggestions",
+   "label": "Function",
+   "name": "suggestions",
+   "x": 194,
+   "y": 611
+  },
+  {
+   "id": "src/cart/reorder.ts::<module>",
+   "label": "Function",
+   "name": "<module>",
+   "x": 466,
+   "y": 76
+  },
+  {
+   "id": "src/cart/reorder.ts::reorderButton",
+   "label": "Function",
+   "name": "reorderButton",
+   "x": 583,
+   "y": 90
+  },
+  {
+   "id": "src/promo/holiday.ts::<module>",
+   "label": "Function",
+   "name": "<module>",
+   "x": 377,
+   "y": 820
+  },
+  {
+   "id": "src/promo/holiday.ts::promoBanner",
+   "label": "Function",
+   "name": "promoBanner",
+   "x": 335,
+   "y": 778
+  },
+  {
+   "id": "param:src/payments/methods.ts::availableMethods#0",
+   "label": "Param",
+   "name": "cfg",
+   "x": 455,
+   "y": 770
+  },
+  {
+   "id": "param:src/flags/client.ts::setFlagsForTest#0",
+   "label": "Param",
+   "name": "values",
+   "x": 588,
+   "y": 483
+  },
+  {
+   "id": "param:src/recs/recommend.ts::homeFeed#0",
+   "label": "Param",
+   "name": "userId",
+   "x": 796,
+   "y": 335
+  },
+  {
+   "id": "param:src/recs/recommend.ts::buildFeed#0",
+   "label": "Param",
+   "name": "userId",
+   "x": 789,
+   "y": 402
+  },
+  {
+   "id": "param:src/recs/recommend.ts::buildFeed#1",
+   "label": "Param",
+   "name": "useV2",
+   "x": 689,
+   "y": 379
+  },
+  {
+   "id": "param:src/recs/recommend.ts::rankItems#0",
+   "label": "Param",
+   "name": "items",
+   "x": 701,
+   "y": 609
+  },
+  {
+   "id": "param:src/recs/recommend.ts::rankItems#1",
+   "label": "Param",
+   "name": "useV2Ranking",
+   "x": 652,
+   "y": 462
+  },
+  {
+   "id": "param:src/recs/recommend.ts::rankByPopularity#0",
+   "label": "Param",
+   "name": "items",
+   "x": 832,
+   "y": 537
+  },
+  {
+   "id": "param:src/recs/recommend.ts::fetchCandidates#0",
+   "label": "Param",
+   "name": "userId",
+   "x": 856,
+   "y": 458
+  },
+  {
+   "id": "param:src/admin/replay.ts::replayOrder#0",
+   "label": "Param",
+   "name": "order",
+   "x": 444,
+   "y": 292
+  },
+  {
+   "id": "param:src/admin/replay.ts::replayOrder#1",
+   "label": "Param",
+   "name": "forceLegacy",
+   "x": 478,
+   "y": 322
+  },
+  {
+   "id": "param:src/tax/calculate.ts::calculateTax#0",
+   "label": "Param",
+   "name": "order",
+   "x": 338,
+   "y": 292
+  },
+  {
+   "id": "param:src/tax/calculate.ts::legacyTax#0",
+   "label": "Param",
+   "name": "order",
+   "x": 414,
+   "y": 141
+  },
+  {
+   "id": "param:src/tax/calculate.ts::taxV2#0",
+   "label": "Param",
+   "name": "order",
+   "x": 233,
+   "y": 241
+  },
+  {
+   "id": "param:src/tax/calculate.ts::roundCents#0",
+   "label": "Param",
+   "name": "n",
+   "x": 278,
+   "y": 119
+  },
+  {
+   "id": "param:src/checkout/pipeline.ts::newPipeline#0",
+   "label": "Param",
+   "name": "order",
+   "x": 163,
+   "y": 366
+  },
+  {
+   "id": "param:src/checkout/pipeline.ts::legacyPipeline#0",
+   "label": "Param",
+   "name": "order",
+   "x": 147,
+   "y": 320
+  },
+  {
+   "id": "param:src/checkout/pipeline.ts::validateOrder#0",
+   "label": "Param",
+   "name": "order",
+   "x": 153,
+   "y": 559
+  },
+  {
+   "id": "param:src/checkout/pipeline.ts::lockInventory#0",
+   "label": "Param",
+   "name": "order",
+   "x": 40,
+   "y": 431
+  },
+  {
+   "id": "param:src/checkout/pipeline.ts::manualFraudCheck#0",
+   "label": "Param",
+   "name": "order",
+   "x": 52,
+   "y": 353
+  },
+  {
+   "id": "param:src/checkout/order.ts::handleOrder#0",
+   "label": "Param",
+   "name": "order",
+   "x": 378,
+   "y": 525
+  },
+  {
+   "id": "param:src/checkout/order.ts::processOrder#0",
+   "label": "Param",
+   "name": "order",
+   "x": 359,
+   "y": 376
+  },
+  {
+   "id": "param:src/checkout/order.ts::processOrder#1",
+   "label": "Param",
+   "name": "useNewPipeline",
+   "x": 369,
+   "y": 418
+  },
+  {
+   "id": "param:src/search/autocomplete.ts::suggestions#0",
+   "label": "Param",
+   "name": "prefix",
+   "x": 115,
+   "y": 576
+  },
+  {
+   "id": "param:src/cart/reorder.ts::reorderButton#0",
+   "label": "Param",
+   "name": "orderId",
+   "x": 526,
+   "y": 124
+  },
+  {
+   "id": "field:enablePaypal",
+   "label": "ConfigField",
+   "name": "enablePaypal",
+   "x": 480,
+   "y": 793
+  },
+  {
+   "id": "field:useNewPipeline",
+   "label": "ConfigField",
+   "name": "useNewPipeline",
+   "x": 446,
+   "y": 477
+  },
+  {
+   "id": "flag:express-shipping-banner",
+   "label": "Flag",
+   "name": "express-shipping-banner",
+   "x": 778,
+   "y": 524
+  },
+  {
+   "id": "flag:holiday-promo-2026",
+   "label": "Flag",
+   "name": "holiday-promo-2026",
+   "x": 263,
+   "y": 739
+  },
+  {
+   "id": "flag:legacy-tax-engine",
+   "label": "Flag",
+   "name": "legacy-tax-engine",
+   "x": 501,
+   "y": 271
+  },
+  {
+   "id": "flag:new-checkout-pipeline",
+   "label": "Flag",
+   "name": "new-checkout-pipeline",
+   "x": 501,
+   "y": 557
+  },
+  {
+   "id": "flag:old-cart-merge",
+   "label": "Flag",
+   "name": "old-cart-merge",
+   "x": 922,
+   "y": 333
+  },
+  {
+   "id": "flag:one-click-reorder",
+   "label": "Flag",
+   "name": "one-click-reorder",
+   "x": 635,
+   "y": 144
+  },
+  {
+   "id": "flag:paypal-wallet",
+   "label": "Flag",
+   "name": "paypal-wallet",
+   "x": 438,
+   "y": 691
+  },
+  {
+   "id": "flag:recommendations-v2",
+   "label": "Flag",
+   "name": "recommendations-v2",
+   "x": 735,
+   "y": 313
+  },
+  {
+   "id": "flag:search-autocomplete",
+   "label": "Flag",
+   "name": "search-autocomplete",
+   "x": 93,
+   "y": 602
+  }
+ ],
+ "edges": [
+  {
+   "source": "src/ui/banner.ts::shippingBanner@5",
+   "type": "IN",
+   "target": "src/ui/banner.ts::shippingBanner"
+  },
+  {
+   "source": "src/payments/methods.ts::availableMethods@5",
+   "type": "IN",
+   "target": "src/payments/methods.ts::availableMethods"
+  },
+  {
+   "source": "src/recs/recommend.ts::rankItems@16",
+   "type": "IN",
+   "target": "src/recs/recommend.ts::rankItems"
+  },
+  {
+   "source": "src/tax/calculate.ts::calculateTax@5",
+   "type": "IN",
+   "target": "src/tax/calculate.ts::calculateTax"
+  },
+  {
+   "source": "src/checkout/order.ts::processOrder@15",
+   "type": "IN",
+   "target": "src/checkout/order.ts::processOrder"
+  },
+  {
+   "source": "src/search/autocomplete.ts::suggestions@5",
+   "type": "IN",
+   "target": "src/search/autocomplete.ts::suggestions"
+  },
+  {
+   "source": "src/cart/reorder.ts::reorderButton@5",
+   "type": "IN",
+   "target": "src/cart/reorder.ts::reorderButton"
+  },
+  {
+   "source": "src/promo/holiday.ts::promoBanner@5",
+   "type": "IN",
+   "target": "src/promo/holiday.ts::promoBanner"
+  },
+  {
+   "source": "tests/order.test.ts",
+   "type": "OWNED_BY",
+   "target": "team:@acme/qa"
+  },
+  {
+   "source": "tests/order.test.ts",
+   "type": "DEFINES",
+   "target": "tests/order.test.ts::<module>"
+  },
+  {
+   "source": "tests/banner.test.ts",
+   "type": "OWNED_BY",
+   "target": "team:@acme/qa"
+  },
+  {
+   "source": "tests/banner.test.ts",
+   "type": "MENTIONS_FLAG",
+   "target": "flag:express-shipping-banner"
+  },
+  {
+   "source": "tests/banner.test.ts",
+   "type": "DEFINES",
+   "target": "tests/banner.test.ts::<module>"
+  },
+  {
+   "source": "tests/tax.test.ts",
+   "type": "OWNED_BY",
+   "target": "team:@acme/qa"
+  },
+  {
+   "source": "tests/tax.test.ts",
+   "type": "MENTIONS_FLAG",
+   "target": "flag:legacy-tax-engine"
+  },
+  {
+   "source": "tests/tax.test.ts",
+   "type": "MENTIONS_FLAG",
+   "target": "flag:legacy-tax-engine"
+  },
+  {
+   "source": "tests/tax.test.ts",
+   "type": "DEFINES",
+   "target": "tests/tax.test.ts::<module>"
+  },
+  {
+   "source": "src/config.ts",
+   "type": "OWNED_BY",
+   "target": "team:@acme/platform"
+  },
+  {
+   "source": "src/config.ts",
+   "type": "DEFINES",
+   "target": "src/config.ts::loadConfig"
+  },
+  {
+   "source": "src/config.ts",
+   "type": "DEFINES",
+   "target": "src/config.ts::<module>"
+  },
+  {
+   "source": "src/ui/banner.ts",
+   "type": "OWNED_BY",
+   "target": "team:@acme/web"
+  },
+  {
+   "source": "src/ui/banner.ts",
+   "type": "DEFINES",
+   "target": "src/ui/banner.ts::shippingBanner"
+  },
+  {
+   "source": "src/ui/banner.ts",
+   "type": "DEFINES",
+   "target": "src/ui/banner.ts::<module>"
+  },
+  {
+   "source": "src/payments/methods.ts",
+   "type": "OWNED_BY",
+   "target": "team:@acme/payments"
+  },
+  {
+   "source": "src/payments/methods.ts",
+   "type": "DEFINES",
+   "target": "src/payments/methods.ts::renderPaymentStep"
+  },
+  {
+   "source": "src/payments/methods.ts",
+   "type": "DEFINES",
+   "target": "src/payments/methods.ts::availableMethods"
+  },
+  {
+   "source": "src/payments/methods.ts",
+   "type": "DEFINES",
+   "target": "src/payments/methods.ts::<module>"
+  },
+  {
+   "source": "src/flags/client.ts",
+   "type": "OWNED_BY",
+   "target": "team:@acme/platform"
+  },
+  {
+   "source": "src/flags/client.ts",
+   "type": "DEFINES",
+   "target": "src/flags/client.ts::setFlagsForTest"
+  },
+  {
+   "source": "src/flags/client.ts",
+   "type": "DEFINES",
+   "target": "src/flags/client.ts::<module>"
+  },
+  {
+   "source": "src/recs/recommend.ts",
+   "type": "OWNED_BY",
+   "target": "team:@acme/discovery"
+  },
+  {
+   "source": "src/recs/recommend.ts",
+   "type": "DEFINES",
+   "target": "src/recs/recommend.ts::fetchCandidates"
+  },
+  {
+   "source": "src/recs/recommend.ts",
+   "type": "DEFINES",
+   "target": "src/recs/recommend.ts::rankByPopularity"
+  },
+  {
+   "source": "src/recs/recommend.ts",
+   "type": "DEFINES",
+   "target": "src/recs/recommend.ts::rankItems"
+  },
+  {
+   "source": "src/recs/recommend.ts",
+   "type": "DEFINES",
+   "target": "src/recs/recommend.ts::buildFeed"
+  },
+  {
+   "source": "src/recs/recommend.ts",
+   "type": "DEFINES",
+   "target": "src/recs/recommend.ts::homeFeed"
+  },
+  {
+   "source": "src/recs/recommend.ts",
+   "type": "DEFINES",
+   "target": "src/recs/recommend.ts::<module>"
+  },
+  {
+   "source": "src/admin/replay.ts",
+   "type": "OWNED_BY",
+   "target": "team:@acme/checkout"
+  },
+  {
+   "source": "src/admin/replay.ts",
+   "type": "DEFINES",
+   "target": "src/admin/replay.ts::replayOrder"
+  },
+  {
+   "source": "src/admin/replay.ts",
+   "type": "DEFINES",
+   "target": "src/admin/replay.ts::<module>"
+  },
+  {
+   "source": "src/tax/calculate.ts",
+   "type": "OWNED_BY",
+   "target": "team:@acme/tax"
+  },
+  {
+   "source": "src/tax/calculate.ts",
+   "type": "DEFINES",
+   "target": "src/tax/calculate.ts::roundCents"
+  },
+  {
+   "source": "src/tax/calculate.ts",
+   "type": "DEFINES",
+   "target": "src/tax/calculate.ts::taxV2"
+  },
+  {
+   "source": "src/tax/calculate.ts",
+   "type": "DEFINES",
+   "target": "src/tax/calculate.ts::legacyTax"
+  },
+  {
+   "source": "src/tax/calculate.ts",
+   "type": "DEFINES",
+   "target": "src/tax/calculate.ts::calculateTax"
+  },
+  {
+   "source": "src/tax/calculate.ts",
+   "type": "DEFINES",
+   "target": "src/tax/calculate.ts::<module>"
+  },
+  {
+   "source": "src/checkout/pipeline.ts",
+   "type": "OWNED_BY",
+   "target": "team:@acme/checkout"
+  },
+  {
+   "source": "src/checkout/pipeline.ts",
+   "type": "DEFINES",
+   "target": "src/checkout/pipeline.ts::manualFraudCheck"
+  },
+  {
+   "source": "src/checkout/pipeline.ts",
+   "type": "DEFINES",
+   "target": "src/checkout/pipeline.ts::lockInventory"
+  },
+  {
+   "source": "src/checkout/pipeline.ts",
+   "type": "DEFINES",
+   "target": "src/checkout/pipeline.ts::validateOrder"
+  },
+  {
+   "source": "src/checkout/pipeline.ts",
+   "type": "DEFINES",
+   "target": "src/checkout/pipeline.ts::legacyPipeline"
+  },
+  {
+   "source": "src/checkout/pipeline.ts",
+   "type": "DEFINES",
+   "target": "src/checkout/pipeline.ts::newPipeline"
+  },
+  {
+   "source": "src/checkout/pipeline.ts",
+   "type": "DEFINES",
+   "target": "src/checkout/pipeline.ts::<module>"
+  },
+  {
+   "source": "src/checkout/order.ts",
+   "type": "OWNED_BY",
+   "target": "team:@acme/checkout"
+  },
+  {
+   "source": "src/checkout/order.ts",
+   "type": "DEFINES",
+   "target": "src/checkout/order.ts::processOrder"
+  },
+  {
+   "source": "src/checkout/order.ts",
+   "type": "DEFINES",
+   "target": "src/checkout/order.ts::handleOrder"
+  },
+  {
+   "source": "src/checkout/order.ts",
+   "type": "DEFINES",
+   "target": "src/checkout/order.ts::<module>"
+  },
+  {
+   "source": "src/search/autocomplete.ts",
+   "type": "OWNED_BY",
+   "target": "team:@acme/discovery"
+  },
+  {
+   "source": "src/search/autocomplete.ts",
+   "type": "DEFINES",
+   "target": "src/search/autocomplete.ts::suggestions"
+  },
+  {
+   "source": "src/search/autocomplete.ts",
+   "type": "DEFINES",
+   "target": "src/search/autocomplete.ts::<module>"
+  },
+  {
+   "source": "src/cart/reorder.ts",
+   "type": "OWNED_BY",
+   "target": "team:@acme/cart"
+  },
+  {
+   "source": "src/cart/reorder.ts",
+   "type": "DEFINES",
+   "target": "src/cart/reorder.ts::reorderButton"
+  },
+  {
+   "source": "src/cart/reorder.ts",
+   "type": "DEFINES",
+   "target": "src/cart/reorder.ts::<module>"
+  },
+  {
+   "source": "src/promo/holiday.ts",
+   "type": "OWNED_BY",
+   "target": "team:@acme/web"
+  },
+  {
+   "source": "src/promo/holiday.ts",
+   "type": "DEFINES",
+   "target": "src/promo/holiday.ts::promoBanner"
+  },
+  {
+   "source": "src/promo/holiday.ts",
+   "type": "DEFINES",
+   "target": "src/promo/holiday.ts::<module>"
+  },
+  {
+   "source": "tests/order.test.ts::<module>",
+   "type": "CALLS",
+   "target": "src/checkout/order.ts::processOrder"
+  },
+  {
+   "source": "tests/order.test.ts::<module>",
+   "type": "CALLS",
+   "target": "src/checkout/order.ts::processOrder"
+  },
+  {
+   "source": "tests/banner.test.ts::<module>",
+   "type": "CALLS",
+   "target": "src/ui/banner.ts::shippingBanner"
+  },
+  {
+   "source": "tests/banner.test.ts::<module>",
+   "type": "CALLS",
+   "target": "src/flags/client.ts::setFlagsForTest"
+  },
+  {
+   "source": "tests/tax.test.ts::<module>",
+   "type": "CALLS",
+   "target": "src/tax/calculate.ts::calculateTax"
+  },
+  {
+   "source": "tests/tax.test.ts::<module>",
+   "type": "CALLS",
+   "target": "src/flags/client.ts::setFlagsForTest"
+  },
+  {
+   "source": "tests/tax.test.ts::<module>",
+   "type": "CALLS",
+   "target": "src/tax/calculate.ts::calculateTax"
+  },
+  {
+   "source": "tests/tax.test.ts::<module>",
+   "type": "CALLS",
+   "target": "src/flags/client.ts::setFlagsForTest"
+  },
+  {
+   "source": "src/config.ts::loadConfig",
+   "type": "READS_FLAG",
+   "target": "flag:paypal-wallet"
+  },
+  {
+   "source": "src/config.ts::loadConfig",
+   "type": "READS_FLAG",
+   "target": "flag:new-checkout-pipeline"
+  },
+  {
+   "source": "src/ui/banner.ts::shippingBanner",
+   "type": "READS_FLAG",
+   "target": "flag:express-shipping-banner"
+  },
+  {
+   "source": "src/payments/methods.ts::availableMethods",
+   "type": "READS_FIELD",
+   "target": "field:enablePaypal"
+  },
+  {
+   "source": "src/payments/methods.ts::renderPaymentStep",
+   "type": "CALLS",
+   "target": "src/config.ts::loadConfig"
+  },
+  {
+   "source": "src/payments/methods.ts::renderPaymentStep",
+   "type": "CALLS",
+   "target": "src/payments/methods.ts::availableMethods"
+  },
+  {
+   "source": "src/recs/recommend.ts::homeFeed",
+   "type": "CALLS",
+   "target": "src/recs/recommend.ts::buildFeed"
+  },
+  {
+   "source": "src/recs/recommend.ts::homeFeed",
+   "type": "READS_FLAG",
+   "target": "flag:recommendations-v2"
+  },
+  {
+   "source": "src/recs/recommend.ts::buildFeed",
+   "type": "CALLS",
+   "target": "src/recs/recommend.ts::rankItems"
+  },
+  {
+   "source": "src/recs/recommend.ts::buildFeed",
+   "type": "CALLS",
+   "target": "src/recs/recommend.ts::fetchCandidates"
+  },
+  {
+   "source": "src/recs/recommend.ts::rankItems",
+   "type": "CALLS",
+   "target": "src/recs/recommend.ts::rankByPopularity"
+  },
+  {
+   "source": "src/admin/replay.ts::replayOrder",
+   "type": "CALLS",
+   "target": "src/checkout/order.ts::processOrder"
+  },
+  {
+   "source": "src/tax/calculate.ts::calculateTax",
+   "type": "CALLS",
+   "target": "src/tax/calculate.ts::taxV2"
+  },
+  {
+   "source": "src/tax/calculate.ts::calculateTax",
+   "type": "CALLS",
+   "target": "src/tax/calculate.ts::legacyTax"
+  },
+  {
+   "source": "src/tax/calculate.ts::calculateTax",
+   "type": "READS_FLAG",
+   "target": "flag:legacy-tax-engine"
+  },
+  {
+   "source": "src/tax/calculate.ts::legacyTax",
+   "type": "CALLS",
+   "target": "src/tax/calculate.ts::roundCents"
+  },
+  {
+   "source": "src/checkout/pipeline.ts::newPipeline",
+   "type": "CALLS",
+   "target": "src/checkout/pipeline.ts::validateOrder"
+  },
+  {
+   "source": "src/checkout/pipeline.ts::legacyPipeline",
+   "type": "CALLS",
+   "target": "src/checkout/pipeline.ts::manualFraudCheck"
+  },
+  {
+   "source": "src/checkout/pipeline.ts::legacyPipeline",
+   "type": "CALLS",
+   "target": "src/checkout/pipeline.ts::lockInventory"
+  },
+  {
+   "source": "src/checkout/order.ts::handleOrder",
+   "type": "CALLS",
+   "target": "src/checkout/order.ts::processOrder"
+  },
+  {
+   "source": "src/checkout/order.ts::handleOrder",
+   "type": "CALLS",
+   "target": "src/tax/calculate.ts::calculateTax"
+  },
+  {
+   "source": "src/checkout/order.ts::handleOrder",
+   "type": "CALLS",
+   "target": "src/config.ts::loadConfig"
+  },
+  {
+   "source": "src/checkout/order.ts::handleOrder",
+   "type": "READS_FIELD",
+   "target": "field:useNewPipeline"
+  },
+  {
+   "source": "src/checkout/order.ts::processOrder",
+   "type": "CALLS",
+   "target": "src/checkout/pipeline.ts::legacyPipeline"
+  },
+  {
+   "source": "src/checkout/order.ts::processOrder",
+   "type": "CALLS",
+   "target": "src/checkout/pipeline.ts::newPipeline"
+  },
+  {
+   "source": "src/search/autocomplete.ts::suggestions",
+   "type": "READS_FLAG",
+   "target": "flag:search-autocomplete"
+  },
+  {
+   "source": "src/cart/reorder.ts::reorderButton",
+   "type": "READS_FLAG",
+   "target": "flag:one-click-reorder"
+  },
+  {
+   "source": "src/promo/holiday.ts::promoBanner",
+   "type": "READS_FLAG",
+   "target": "flag:holiday-promo-2026"
+  },
+  {
+   "source": "param:src/payments/methods.ts::availableMethods#0",
+   "type": "PARAM_OF",
+   "target": "src/payments/methods.ts::availableMethods"
+  },
+  {
+   "source": "param:src/flags/client.ts::setFlagsForTest#0",
+   "type": "PARAM_OF",
+   "target": "src/flags/client.ts::setFlagsForTest"
+  },
+  {
+   "source": "param:src/recs/recommend.ts::homeFeed#0",
+   "type": "PARAM_OF",
+   "target": "src/recs/recommend.ts::homeFeed"
+  },
+  {
+   "source": "param:src/recs/recommend.ts::buildFeed#0",
+   "type": "PARAM_OF",
+   "target": "src/recs/recommend.ts::buildFeed"
+  },
+  {
+   "source": "param:src/recs/recommend.ts::buildFeed#1",
+   "type": "FLOWS_TO",
+   "target": "param:src/recs/recommend.ts::rankItems#1"
+  },
+  {
+   "source": "param:src/recs/recommend.ts::buildFeed#1",
+   "type": "PARAM_OF",
+   "target": "src/recs/recommend.ts::buildFeed"
+  },
+  {
+   "source": "param:src/recs/recommend.ts::rankItems#0",
+   "type": "PARAM_OF",
+   "target": "src/recs/recommend.ts::rankItems"
+  },
+  {
+   "source": "param:src/recs/recommend.ts::rankItems#1",
+   "type": "GUARDS",
+   "target": "src/recs/recommend.ts::rankItems@16"
+  },
+  {
+   "source": "param:src/recs/recommend.ts::rankItems#1",
+   "type": "PARAM_OF",
+   "target": "src/recs/recommend.ts::rankItems"
+  },
+  {
+   "source": "param:src/recs/recommend.ts::rankByPopularity#0",
+   "type": "PARAM_OF",
+   "target": "src/recs/recommend.ts::rankByPopularity"
+  },
+  {
+   "source": "param:src/recs/recommend.ts::fetchCandidates#0",
+   "type": "PARAM_OF",
+   "target": "src/recs/recommend.ts::fetchCandidates"
+  },
+  {
+   "source": "param:src/admin/replay.ts::replayOrder#0",
+   "type": "PARAM_OF",
+   "target": "src/admin/replay.ts::replayOrder"
+  },
+  {
+   "source": "param:src/admin/replay.ts::replayOrder#1",
+   "type": "PARAM_OF",
+   "target": "src/admin/replay.ts::replayOrder"
+  },
+  {
+   "source": "param:src/tax/calculate.ts::calculateTax#0",
+   "type": "PARAM_OF",
+   "target": "src/tax/calculate.ts::calculateTax"
+  },
+  {
+   "source": "param:src/tax/calculate.ts::legacyTax#0",
+   "type": "PARAM_OF",
+   "target": "src/tax/calculate.ts::legacyTax"
+  },
+  {
+   "source": "param:src/tax/calculate.ts::taxV2#0",
+   "type": "PARAM_OF",
+   "target": "src/tax/calculate.ts::taxV2"
+  },
+  {
+   "source": "param:src/tax/calculate.ts::roundCents#0",
+   "type": "PARAM_OF",
+   "target": "src/tax/calculate.ts::roundCents"
+  },
+  {
+   "source": "param:src/checkout/pipeline.ts::newPipeline#0",
+   "type": "PARAM_OF",
+   "target": "src/checkout/pipeline.ts::newPipeline"
+  },
+  {
+   "source": "param:src/checkout/pipeline.ts::legacyPipeline#0",
+   "type": "PARAM_OF",
+   "target": "src/checkout/pipeline.ts::legacyPipeline"
+  },
+  {
+   "source": "param:src/checkout/pipeline.ts::validateOrder#0",
+   "type": "PARAM_OF",
+   "target": "src/checkout/pipeline.ts::validateOrder"
+  },
+  {
+   "source": "param:src/checkout/pipeline.ts::lockInventory#0",
+   "type": "PARAM_OF",
+   "target": "src/checkout/pipeline.ts::lockInventory"
+  },
+  {
+   "source": "param:src/checkout/pipeline.ts::manualFraudCheck#0",
+   "type": "PARAM_OF",
+   "target": "src/checkout/pipeline.ts::manualFraudCheck"
+  },
+  {
+   "source": "param:src/checkout/order.ts::handleOrder#0",
+   "type": "PARAM_OF",
+   "target": "src/checkout/order.ts::handleOrder"
+  },
+  {
+   "source": "param:src/checkout/order.ts::processOrder#0",
+   "type": "PARAM_OF",
+   "target": "src/checkout/order.ts::processOrder"
+  },
+  {
+   "source": "param:src/checkout/order.ts::processOrder#1",
+   "type": "GUARDS",
+   "target": "src/checkout/order.ts::processOrder@15"
+  },
+  {
+   "source": "param:src/checkout/order.ts::processOrder#1",
+   "type": "PARAM_OF",
+   "target": "src/checkout/order.ts::processOrder"
+  },
+  {
+   "source": "param:src/search/autocomplete.ts::suggestions#0",
+   "type": "PARAM_OF",
+   "target": "src/search/autocomplete.ts::suggestions"
+  },
+  {
+   "source": "param:src/cart/reorder.ts::reorderButton#0",
+   "type": "PARAM_OF",
+   "target": "src/cart/reorder.ts::reorderButton"
+  },
+  {
+   "source": "field:enablePaypal",
+   "type": "GUARDS",
+   "target": "src/payments/methods.ts::availableMethods@5"
+  },
+  {
+   "source": "field:useNewPipeline",
+   "type": "FLOWS_TO",
+   "target": "param:src/checkout/order.ts::processOrder#1"
+  },
+  {
+   "source": "flag:express-shipping-banner",
+   "type": "GUARDS",
+   "target": "src/ui/banner.ts::shippingBanner@5"
+  },
+  {
+   "source": "flag:holiday-promo-2026",
+   "type": "GUARDS",
+   "target": "src/promo/holiday.ts::promoBanner@5"
+  },
+  {
+   "source": "flag:legacy-tax-engine",
+   "type": "GUARDS",
+   "target": "src/tax/calculate.ts::calculateTax@5"
+  },
+  {
+   "source": "flag:new-checkout-pipeline",
+   "type": "FLOWS_TO",
+   "target": "field:useNewPipeline"
+  },
+  {
+   "source": "flag:one-click-reorder",
+   "type": "GUARDS",
+   "target": "src/cart/reorder.ts::reorderButton@5"
+  },
+  {
+   "source": "flag:paypal-wallet",
+   "type": "FLOWS_TO",
+   "target": "field:enablePaypal"
+  },
+  {
+   "source": "flag:recommendations-v2",
+   "type": "FLOWS_TO",
+   "target": "param:src/recs/recommend.ts::buildFeed#1"
+  },
+  {
+   "source": "flag:search-autocomplete",
+   "type": "GUARDS",
+   "target": "src/search/autocomplete.ts::suggestions@5"
+  }
+ ],
+ "flow": [
+  "flag:legacy-tax-engine",
+  "src/tax/calculate.ts::calculateTax",
+  "src/tax/calculate.ts::calculateTax@5"
+ ],
+ "readers": [
+  "src/tax/calculate.ts::calculateTax"
+ ],
+ "orphans": [
+  "src/tax/calculate.ts::legacyTax",
+  "src/tax/calculate.ts::roundCents"
+ ],
+ "dead_lines": 11,
+ "width": 1060,
+ "height": 860
+}

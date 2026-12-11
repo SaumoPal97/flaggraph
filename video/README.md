@@ -10,6 +10,7 @@ cd video && npm install
 npm run record                     # Playwright drives the app at 1920x1080 → public/recordings/*.mp4 + marks.json
 npm run voice:ai                   # narration (src/script.js) → public/voice/*.wav via OpenAI gpt-audio on OpenRouter
                                    #   (OPENROUTER_API_KEY or OPENAI_API_KEY in video/.env); `npm run voice` uses macOS `say`
+npm run graph                      # graph scene data: read from examples/acme-shop/.flaggraph/graph.rl, laid out with d3-force
 npm run render                     # → out/flaggraph-demo.mp4
 npm run studio                     # optional: preview and tweak in Remotion Studio
 ```

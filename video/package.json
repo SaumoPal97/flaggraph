@@ -8,11 +8,13 @@
     "voice": "node scripts/voice.mjs",
     "studio": "remotion studio src/index.jsx",
     "render": "node scripts/render.mjs",
-    "voice:ai": "node scripts/voice-ai.mjs"
+    "voice:ai": "node scripts/voice-ai.mjs",
+    "graph": "cd .. && .venv/bin/python video/scripts/graph_export.py && cd video && node scripts/graph_layout.mjs"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.548",
     "@remotion/media-utils": "^4.0.548",
+    "d3-force": "^3.0.1",
     "playwright": "^1.65.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
