@@ -92,10 +92,16 @@ await scene("flag", async ({ page, mark, pause, click }) => {
   await click(page.locator(".tabs a[data-tab='flow']"));
   await page.waitForSelector(".diagram svg");
   mark("flow");
-  await pause(5);
-  await click(page.locator(".tabs a[data-tab='plan']"));
-  mark("plan");
+  await pause(2.5);
+  // the interactive graph: click the parameter the cleanup must keep
+  await click(page.locator('.diagram g.node[aria-label="Param useNewPipeline"]'));
+  await page.waitForSelector(".inspector.open .insp-issues");
+  await page.waitForSelector(".inspector.open pre.code", { timeout: 15000 }).catch(() => {});
+  mark("inspect");
   await pause(4.5);
+  await click(page.locator('.diagram g.node[aria-label="Function replayOrder"]'));
+  await page.waitForSelector(".inspector.open pre.code", { timeout: 15000 }).catch(() => {});
+  await pause(4);
 });
 
 // 3. Grafana: real flag state, 876 dead lines, the old toolbar
@@ -103,18 +109,26 @@ await scene("grafana", async ({ page, mark, pause, click }) => {
   await page.goto(`${BASE}?ws=grafana#/overview`);
   await page.waitForSelector("tr[data-flag='dashboardNewLayouts']", { timeout: 60000 });
   mark("overview");
-  await pause(8);
+  await pause(7);
   await click(page.locator("tr[data-flag='dashboardNewLayouts'] .key"));
   await page.waitForSelector(".tabs");
   mark("flag");
   await pause(2.5);
-  await page.mouse.wheel(0, 500);
+  await click(page.locator(".tabs a[data-tab='flow']"));
+  await page.waitForSelector(".diagram svg");
+  await page.evaluate(() => document.querySelector(".diagram").scrollIntoView({ block: "start", behavior: "smooth" }));
+  mark("flow");
+  await pause(2.5);
+  // hover traces a deleted component's callers, click opens its real code
+  await page.locator('.diagram g.node[aria-label="Function ToolbarActions"]').hover();
+  await pause(1.2);
+  await click(page.locator('.diagram g.node[aria-label="Function ToolbarActions"]'));
+  await page.waitForSelector(".inspector.open pre.code", { timeout: 20000 }).catch(() => {});
+  mark("inspect");
   await pause(3);
-  await click(page.locator(".tabs a[data-tab='code']"));
-  mark("code");
-  await pause(1.5);
-  await page.mouse.wheel(0, 700);
-  await pause(3.5);
+  const gh = page.locator(".inspector.open a", { hasText: "Open on GitHub" });
+  await gh.hover();
+  await pause(2.5);
 });
 
 // 4. verify a real merged pull request (Copilot's Unleash #11686)

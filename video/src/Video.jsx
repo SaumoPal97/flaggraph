@@ -16,9 +16,9 @@ const MONO = "JetBrains Mono, SFMono-Regular, Menlo, monospace";
 const SCENES = [
   { id: "intro", kind: "intro" },
   { id: "analyze", kind: "rec", clips: [["analyze", Math.max(0, marks.analyze.analyze - 4.5), marks.analyze.duration - 0.3]], title: "Any GitHub repo, analysed in your browser", zoom: [1.12, 1.2] },
-  { id: "flag", kind: "rec", clips: [["flag", 2.5, marks.flag.duration - 0.3]], title: "Where a flag's value goes, and what dies", zoom: [1.18, 1.3], origin: "50% 38%" },
+  { id: "flag", kind: "rec", clips: [["flag", marks.flag.flow - 2, marks.flag.duration - 0.3]], title: "Where a flag's value goes, and what it keeps", zoom: [1.12, 1.2], origin: "50% 45%" },
   { id: "graph", kind: "graph", title: "The graph, in Relate" },
-  { id: "grafana", kind: "rec", clips: [["grafana", marks.grafana.overview + 0.2, marks.grafana.duration - 0.3]], title: "Grafana, with its real flag registry", zoom: [1.12, 1.2] },
+  { id: "grafana", kind: "rec", clips: [["grafana", marks.grafana.overview + 0.2, marks.grafana.duration - 0.3]], title: "Grafana, with its real flag registry: click any box for its code", zoom: [1.1, 1.18], origin: "50% 40%" },
   { id: "agent", kind: "terminal", title: "Any agent edits, FlagGraph verifies" },
   { id: "verify", kind: "rec", clips: [["verify", marks.verify.click - 1.2, marks.verify.started + 2.5], ["verify", marks.verify.result - 1.5, marks.verify.duration - 0.5]],
     gap: "≈50 s later · 3,801 files downloaded, both graphs built in Relate", title: "Verify a real pull request: Unleash #11686", zoom: [1.12, 1.22] },
