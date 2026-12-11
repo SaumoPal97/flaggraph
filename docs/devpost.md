@@ -50,6 +50,11 @@ It runs in three places on the same engine and the same Cypher:
 * **In any coding agent over MCP**: Cursor, VS Code/Copilot, Codex, Windsurf, Claude Code. `flaggraph setup`
   detects the agent. The agent edits; FlagGraph plans and checks. No model is used inside FlagGraph itself.
 
+**Explore the graph itself**: each flag's value flow is an interactive Relate graph. Drag and zoom it, hover a box
+to trace its connections, and click one to see its real source with the deleted, edited and flag-reading lines
+highlighted, the plan steps that touch it, its relationships in Relate, and a link to those exact lines on GitHub at
+the analysed commit.
+
 **Verify a pull request**: paste a PR link and FlagGraph builds the graph before and after it in the browser,
 infers which flag was retired and at which value, and runs the same checks.
 
