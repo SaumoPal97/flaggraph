@@ -1,6 +1,6 @@
 # Demo video
 
-The ~1:45 hackathon video: real screen recordings of the web app, a voice-over, and the real `flaggraph`
+The 2:19 demo video: real screen recordings of the web app, a voice-over, and the real `flaggraph`
 CLI output, composed with [Remotion](https://www.remotion.dev).
 
 ```bash

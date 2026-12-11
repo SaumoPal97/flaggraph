@@ -9,7 +9,7 @@
 [saumopal97.github.io/flaggraph/github.com/Unleash/unleash/tree/main/frontend/src](https://saumopal97.github.io/flaggraph/github.com/Unleash/unleash/tree/main/frontend/src),
 or open the [web app](https://saumopal97.github.io/flaggraph/) and use **Set up**. The code is fetched from GitHub, parsed with tree-sitter and analysed by Relate, all compiled to WebAssembly and running in your tab.
 
-**Demo video (2:14):** [youtu.be/1hgLnWzmEm0](https://youtu.be/1hgLnWzmEm0)
+**Demo video (2:19):** [youtu.be/A_auUIzg1S4](https://youtu.be/A_auUIzg1S4)
 
 ![FlagGraph overview of Grafana's frontend: 30 shipped toggles still read in code, 876 removable dead lines, owners from CODEOWNERS](docs/images/overview-grafana.jpg)
 
@@ -50,7 +50,7 @@ plus `CALLS` (with which branch arm each call sits in), `READS_FLAG`, `PARAM_OF`
 
 ### Where the data lives
 
-A persistent store is committed for judges to inspect: [`examples/acme-shop/.flaggraph/graph.rl`](examples/acme-shop/.flaggraph/graph.rl)
+A persistent store is committed for reviewers to inspect: [`examples/acme-shop/.flaggraph/graph.rl`](examples/acme-shop/.flaggraph/graph.rl)
 (the demo repo, 107 nodes). Open it with Relate directly:
 
 ```python

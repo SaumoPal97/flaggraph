@@ -1,7 +1,7 @@
 {
   "name": "flaggraph-video",
   "private": true,
-  "description": "FlagGraph hackathon demo video: real screen recordings (Playwright) + voice-over, composed with Remotion",
+  "description": "FlagGraph demo video: real screen recordings (Playwright) + voice-over, composed with Remotion",
   "type": "module",
   "scripts": {
     "record": "node scripts/record.mjs",
