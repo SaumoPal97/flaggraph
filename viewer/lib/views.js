@@ -1,5 +1,5 @@
 // Overview, Flags, flag detail and Query views. All data comes from Cypher against Relate (S.store).
-import { diagram, FLOW_QUERIES } from "./diagram.js";
+import { FLOW_QUERIES, mountFlow } from "./diagram.js";
 import { getPlan, q, S, statusOf } from "./state.js";
 import { $, $$, badge, bindCopies, copy, esc, icon, md, ms, num, serves, shareLink, short, STATUS_LABEL } from "./ui.js";
 
@@ -209,12 +209,13 @@ export function renderFlag(key, tab = "plan", assumeArg) {
 
   const el = $("#tab");
   if (tab === "flow") {
-    el.innerHTML = `<section class="card"><div class="card-head"><h2>Where the value goes</h2><span class="sub">every box is a node in the Relate graph, drawn from live Cypher</span></div>
-      <div class="diagram">${diagram(key, p)}</div>
+    el.innerHTML = `<section class="card"><div class="card-head"><h2>Where the value goes</h2><span class="sub">every box is a node in the Relate graph, drawn from live Cypher · drag, zoom, click to inspect</span></div>
+      <div id="flow"></div>
       <div class="legend-row"><span><span class="sw" style="background:var(--primary)"></span>Flag</span><span><span class="sw" style="background:#0f8b8d"></span>Config field</span>
         <span><span class="sw" style="background:#7a4fd6"></span>Parameter</span><span><span class="sw" style="background:#8b93a3"></span>Branch / function</span>
         <span><span class="sw" style="background:var(--danger)"></span>Deleted by the cleanup</span><span><span class="sw" style="background:#d9a400"></span>Kept: another caller passes a different value</span></div>
       <details class="cypher"><summary>Cypher behind this view</summary><pre>${esc(FLOW_QUERIES)}</pre></details></section>`;
+    mountFlow($("#flow"), key, p);
   } else if (tab === "code") {
     el.innerHTML = affected(p, steps.filter((s) => s.kind === "delete_function"));
   } else {
