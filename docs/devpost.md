@@ -67,9 +67,9 @@ infers which flag was retired and at which value, and runs the same checks.
 
 ## How we built it, and how it uses Relate
 
-The graph is the product. Nodes: `Flag`, `File`, `Function`, `Branch`, `ConfigField`, `Param`, `Test`, `Team`.
+The graph is the product. Nodes: `Flag`, `File`, `Function`, `Branch`, `ConfigField`, `Param`, `Team`.
 Relationships: `READS_FLAG`, `FLOWS_TO`, `GUARDS`, `IN`, `CALLS {arms, args}`, `REFERENCES`, `PARAM_OF`,
-`READS_FIELD`, `OWNED_BY` (CODEOWNERS).
+`READS_FIELD`, `DEFINES`, `MENTIONS_FLAG` (tests that set a flag), `OWNED_BY` (CODEOWNERS).
 
 * **Embedded, in-process**: the CLI and MCP server use `relate-db` (Python); the web app uses `@relate/relate-wasm`.
   One single-file store per repo (`.flaggraph/graph.rl`), no database server.
@@ -115,5 +115,5 @@ and live flag state from more providers.
 
 FlagGraph's analysis uses no LLM. The project was built with Claude Code (Anthropic) as a coding assistant: it wrote
 most of the code, tests and docs under the author's direction, and drove the headless dry runs in which a coding
-agent applied FlagGraph's plans. The demo video's voice-over uses the macOS built-in text-to-speech voice. No
+agent applied FlagGraph's plans. The demo video's narration is synthesized text-to-speech; the screen recordings are of the real app. No
 employer, client or production data was used; the real-world runs use public open-source repositories.
