@@ -6,7 +6,7 @@ import terminal from "./terminal.json";
 import voice from "./voice.json";
 
 const FPS = 30;
-const PAD = 0.7; // seconds of air after each line
+const PAD = 0.5; // seconds of air after each line
 const BLUE = "#215bd6", TEAL = "#0b7a75", INK = "#0f1520";
 const FONT = "Public Sans, Inter, -apple-system, Helvetica, Arial, sans-serif";
 const MONO = "JetBrains Mono, SFMono-Regular, Menlo, monospace";

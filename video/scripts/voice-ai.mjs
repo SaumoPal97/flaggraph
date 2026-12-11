@@ -28,25 +28,31 @@ async function openrouter(text) {
     method: "POST",
     headers: { Authorization: `Bearer ${process.env.OPENROUTER_API_KEY}`, "Content-Type": "application/json" },
     body: JSON.stringify({
-      model: process.env.OR_MODEL || "openai/gpt-4o-audio-preview", stream: true,
+      model: process.env.OR_MODEL || "openai/gpt-audio", stream: true,
       modalities: ["text", "audio"], audio: { voice: VOICE, format: "pcm16" },
-      messages: [{ role: "system", content: `${STYLE} Read the user's text aloud exactly, word for word, adding nothing.` },
-        { role: "user", content: text }],
+      messages: [{ role: "system", content: `You are a professional voice actor recording narration for a software product demo video. The user sends one line of the script. Speak exactly that line, word for word. ${STYLE} Do not add, answer, comment on or change anything.` },
+        { role: "user", content: `Script line:\n${text}` }],
     }),
   });
   if (!r.ok) throw new Error(`OpenRouter ${r.status}: ${(await r.text()).slice(0, 300)}`);
   const chunks = [];
-  let rest = "";
+  let rest = "", transcript = "";
   for await (const part of r.body) {
     rest += Buffer.from(part).toString();
     const lines = rest.split("\n"); rest = lines.pop();
     for (const l of lines) {
       if (!l.startsWith("data: ") || l === "data: [DONE]") continue;
-      const a = JSON.parse(l.slice(6)).choices?.[0]?.delta?.audio?.data;
-      if (a) chunks.push(Buffer.from(a, "base64"));
+      const a = JSON.parse(l.slice(6)).choices?.[0]?.delta?.audio;
+      if (a?.data) chunks.push(Buffer.from(a.data, "base64"));
+      if (a?.transcript) transcript += a.transcript;
     }
   }
   if (!chunks.length) throw new Error("OpenRouter returned no audio");
+  // the audio model is a chat model: make sure it read the line rather than answering it
+  const words = (t) => t.toLowerCase().replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter(Boolean);
+  const want = words(text), got = new Set(words(transcript));
+  const hit = want.filter((w) => got.has(w)).length / want.length;
+  if (hit < 0.9 || words(transcript).length > want.length * 1.15) throw new Error(`transcript mismatch: ${transcript.slice(0, 120)}`);
   return { buf: Buffer.concat(chunks), fmt: "pcm" };
 }
 
@@ -55,7 +61,11 @@ if (!tts) { console.error("Set OPENAI_API_KEY or OPENROUTER_API_KEY (environment
 fs.mkdirSync("public/voice", { recursive: true });
 const out = {};
 for (const [id, text] of Object.entries(LINES)) {
-  const { buf, fmt } = await tts(say(text));
+  let res;
+  for (let attempt = 1; !res; attempt++) {
+    try { res = await tts(say(text)); } catch (e) { if (attempt >= 4) throw e; console.log(id, "retry:", e.message); }
+  }
+  const { buf, fmt } = res;
   const raw = `public/voice/${id}.raw`, wav = `public/voice/${id}.wav`;
   fs.writeFileSync(raw, buf);
   const inArgs = fmt === "pcm" ? ["-f", "s16le", "-ar", "24000", "-ac", "1", "-i", raw] : ["-i", raw];

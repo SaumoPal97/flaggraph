@@ -8,7 +8,8 @@ cd video && npm install
 (cd ../viewer && python3 -m http.server 8765 --bind 127.0.0.1) &   # the web app being recorded
 
 npm run record                     # Playwright drives the app at 1920x1080 → public/recordings/*.mp4 + marks.json
-npm run voice                      # narration (src/script.js) → public/voice/*.wav via macOS `say`
+npm run voice:ai                   # narration (src/script.js) → public/voice/*.wav via OpenAI gpt-audio on OpenRouter
+                                   #   (OPENROUTER_API_KEY or OPENAI_API_KEY in video/.env); `npm run voice` uses macOS `say`
 npm run render                     # → out/flaggraph-demo.mp4
 npm run studio                     # optional: preview and tweak in Remotion Studio
 ```
