@@ -54,7 +54,7 @@ function Scene({ scene, len }) {
   if (scene.kind === "intro") return <Intro len={len} />;
   if (scene.kind === "outro") return <Outro />;
   if (scene.kind === "terminal") return <><Terminal len={len} /><Title text={scene.title} /></>;
-  return <><Recording scene={scene} len={len} /><Title text={scene.title} /></>;
+  return <><Recording scene={scene} len={len} /><Title text={scene.title} />{scene.id === "analyze" ? <PrefixHint len={len} /> : null}</>;
 }
 
 // ---------------------------------------------------------------- recordings
@@ -212,5 +212,19 @@ function Logo({ size }) {
       <rect width="32" height="32" rx="8" fill={BLUE} />
       <path d="M10 9v14M10 9h10l-3 4 3 4H10" stroke="white" strokeWidth="2.4" fill="none" strokeLinejoin="round" />
     </svg>
+  );
+}
+
+// both ways in: paste a URL into Set up (what the recording shows), or prefix the GitHub URL with our address
+function PrefixHint({ len }) {
+  const frame = useCurrentFrame();
+  const o = interpolate(frame, [12, 24, len * 0.45, len * 0.45 + 12], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  return (
+    <div style={{ position: "absolute", right: 60, top: 48, opacity: o, background: "#fff", border: "2px solid #215bd6", borderRadius: 12,
+      padding: "14px 22px", boxShadow: "0 10px 30px rgba(0,0,0,.18)", fontSize: 26, color: INK }}>
+      <div style={{ fontSize: 20, color: "#5b6475", marginBottom: 6 }}>or open it directly:</div>
+      <span style={{ fontFamily: MONO, color: BLUE, fontWeight: 700 }}>saumopal97.github.io/flaggraph/</span>
+      <span style={{ fontFamily: MONO }}>github.com/owner/repo</span>
+    </div>
   );
 }

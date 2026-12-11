@@ -60,7 +60,10 @@ const tts = process.env.OPENAI_API_KEY ? openai : process.env.OPENROUTER_API_KEY
 if (!tts) { console.error("Set OPENAI_API_KEY or OPENROUTER_API_KEY (environment or video/.env)"); process.exit(1); }
 fs.mkdirSync("public/voice", { recursive: true });
 const out = {};
+const only = process.env.ONLY ? process.env.ONLY.split(",") : null;
+const prev = fs.existsSync("src/voice.json") ? JSON.parse(fs.readFileSync("src/voice.json", "utf8")).durations : {};
 for (const [id, text] of Object.entries(LINES)) {
+  if (only && !only.includes(id)) { out[id] = prev[id]; continue; }
   let res;
   for (let attempt = 1; !res; attempt++) {
     try { res = await tts(say(text)); } catch (e) { if (attempt >= 4) throw e; console.log(id, "retry:", e.message); }
@@ -69,7 +72,7 @@ for (const [id, text] of Object.entries(LINES)) {
   const raw = `public/voice/${id}.raw`, wav = `public/voice/${id}.wav`;
   fs.writeFileSync(raw, buf);
   const inArgs = fmt === "pcm" ? ["-f", "s16le", "-ar", "24000", "-ac", "1", "-i", raw] : ["-i", raw];
-  execFileSync("ffmpeg", ["-y", "-loglevel", "error", ...inArgs, "-af", "loudnorm=I=-16:TP=-1.5", "-ar", "48000", "-ac", "2", wav]);
+  execFileSync("ffmpeg", ["-y", "-loglevel", "error", ...inArgs, "-af", `${process.env.TEMPO ? `atempo=${process.env.TEMPO},` : ""}silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,loudnorm=I=-16:TP=-1.5`, "-ar", "48000", "-ac", "2", wav]);
   fs.unlinkSync(raw);
   out[id] = Number(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", wav]).toString().trim());
   console.log(id, out[id].toFixed(1), "s");
